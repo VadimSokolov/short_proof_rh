@@ -1,0 +1,107 @@
+===== BoundaryCircle.lean
+'BoundaryCircle.pow_eq_neg_of_mod_four_eq_three' depends on axioms: [propext, Quot.sound]
+'BoundaryCircle.pow_eq_self_of_mod_four_eq_one' depends on axioms: [propext, Quot.sound]
+'BoundaryCircle.pow_eq_sq_of_mod_three_eq_two' depends on axioms: [propext, Quot.sound]
+'BoundaryCircle.pow_eq_self_of_mod_three_eq_one' depends on axioms: [propext, Quot.sound]
+'BoundaryCircle.aut_on_curve' depends on axioms: [propext, Quot.sound]
+'BoundaryCircle.conj_aut_on_curve' depends on axioms: [propext, Quot.sound]
+'BoundaryCircle.frob_aut_twist' depends on axioms: [propext]
+'BoundaryCircle.frob_aut_twist_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryCircle.frob_on_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryCircle.inert_no_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryCircle.inert_i_not_in_Fp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryCircle.tsum_ne_zero_of_dominant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryCircle.newton_dominant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryCircle.newton_dominant_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryCircle.newton_dominant_inv_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryCircle.newton_dominant_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryCircle.card_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryCircle.inv_neg_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryCircle.card_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryCircle.sigma_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryCircle.orbit_count_inert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryCircle.orbit_count_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_EXIT=0
+===== Bridge.lean
+'New.ShortProof.Bridge.mflat_of_edition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.robust_paper_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.lamd_eq_lambdaKResidueClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.Z_eq_mul_prod_LFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.Zd_eq_prod_LFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.mZ_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.mZd_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.cd_eq_re_logDerivMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.Rd_eq_primeRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.Rd_le_Rd_add_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.means_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.liuform_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.LFunction_ne_zero_of_EHalfP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.eHalfP_of_mflatNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.riemannHypothesis_of_mflatNumbers_via_means' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'New.ShortProof.Bridge.riemannHypothesis_of_mflat_via_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.riemannHypothesis_short_proof_via_means' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'New.ShortProof.Bridge.LFunction_ne_zero_of_mflatNumbers_via_means' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'New.ShortProof.Bridge.LFunction_ne_zero_of_mflat_via_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.LFunction_ne_zero_short_proof_via_means' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LEAN_EXIT=0
+===== GramSqueeze.lean
+'GramSqueeze.prod_norm_embeddings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramSqueeze.log_sum_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramSqueeze.gram_squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramSqueeze.twisted_chebyshev_in_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_EXIT=0
+===== RamanujanSystem.lean
+'RamanujanSystem.rc_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanSystem.rc_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanSystem.rc_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanSystem.rc_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanSystem.rc_recover_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanSystem.rc_recover_Z_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanSystem.chazy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanSystem.mob_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanSystem.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_EXIT=0
+===== SevenPoints.lean
+'SevenPoints.all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenPoints.cover_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenPoints.fact_7' depends on axioms: [propext]
+'SevenPoints.fact_8' depends on axioms: [propext]
+'SevenPoints.fact_11' depends on axioms: [propext]
+'SevenPoints.fact_19' depends on axioms: [propext]
+'SevenPoints.fact_43' depends on axioms: [propext]
+'SevenPoints.fact_67' depends on axioms: [propext]
+'SevenPoints.fact_163' depends on axioms: [propext]
+LEAN_EXIT=0
+===== SharedBudget.lean
+'abs_sum_cos_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sin4_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'gaussian_power_off_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'one_le_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sin_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_EXIT=0
+===== ShortProof.lean
+'New.ShortProof.FlatAt.toFlatNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.mflatNumbers_of_mflat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.mflat_of_edition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.robust_paper_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.robust_paper_form_of_mflat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.primeRemainder_le_of_mflatNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.primeRemainder_le_of_mflat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.LFunction_ne_zero_of_mflatNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.zeta_ne_zero_of_mflatNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.riemannHypothesis_of_mflatNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.LFunction_ne_zero_of_mflat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.zeta_ne_zero_of_mflat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.riemannHypothesis_of_mflat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.LFunction_ne_zero_short_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.riemannZeta_ne_zero_right_of_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.riemannHypothesis_short_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_EXIT=0

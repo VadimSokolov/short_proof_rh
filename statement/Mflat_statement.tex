@@ -1,0 +1,111 @@
+\documentclass[10pt]{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0.65in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \sloppy
+\titleformat{\section}{\normalfont\large\scshape}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\itshape}{\thesubsection}{0.6em}{}
+\DeclareMathOperator{\re}{Re}
+\newcommand{\rem}{\mathrm{rem}}
+\newcommand{\main}{\mathrm{main}}
+\newcommand{\Mflat}{(M$^\flat$)}
+\setlength{\parskip}{3pt}
+
+\begin{document}
+
+\begin{center}
+{\large\scshape The Weakened Depth Inequality (M$^\flat$)}\\[4pt]
+N. G. Polson and V. Sokolov\\[2pt]
+{\small A note to \emph{A Short Proof of the Riemann Hypothesis}, version 90.2 \cite{paper}, 4 December 2026}
+\end{center}
+
+\noindent \Mflat\ is the one input of the proof in \cite{paper} that is neither proved there nor classical; we cite it. It is a weakened form of Alp\"oge's depth inequality (M) \cite{alpoge}. This note states it in full, says in what sense its data exist, explains what the twisted Chebyshev inequality of \cite{paper} does, and records what is proved and what is open in our reduction of it.
+
+\section{The statement}
+
+\emph{The modulus and the twist.} Put
+\[
+q_0=18480=2^4\cdot3\cdot5\cdot7\cdot11,\qquad \varphi(q_0)=2^3\cdot2\cdot4\cdot6\cdot10=3840 .
+\]
+Let $d$ be a prime with $d\equiv9239\bmod18480$, $K=\mathbb Q(\sqrt{-d})$ and $\psi_d=(\cdot/d)$. Here $9239=q_0/2-1$, and $9239$ is itself prime: it has no prime factor up to $96$, and $97^2>9239$. Since $9239=16\cdot577+7$ and $9240=2^3\cdot3\cdot5\cdot7\cdot11$, the congruence $d\equiv9239\bmod18480$ says exactly, by the Chinese remainder theorem, that $d\equiv7\bmod16$ and $d\equiv-1$ modulo $3$, $5$, $7$ and $11$. In particular $d\equiv7\bmod8$, so $-d\equiv1\bmod8$ and $2$ splits in $K$. Such primes exist: $d=9239$ is the least of them, and by Dirichlet's theorem there are infinitely many, since $\gcd(9239,18480)=1$.
+
+\emph{The twisted remainders.} With $\Lambda$ the von Mangoldt function, put
+\begin{gather*}
+\lambda_d(n)=\mathbb I\{n\equiv1\bmod q_0\}\,\Lambda(n)\bigl(1-\psi_d(n)\bigr),\\
+R_{q_0}(x)=\sum_{n\le x}\lambda_d(n)\Bigl(\frac1n-\frac1x\Bigr)-\frac{\log x}{\varphi(q_0)}-c_d,
+\end{gather*}
+where the constant $c_d$ is the one for which $R_{q_0}(x)\to0$ (in \cite{paper}, $c_d=(D_d(1)-1)/\varphi(q_0)$ with $D_d$ a difference of logarithmic derivatives of products of Dirichlet $L$ functions). The weights count only the primes $p\equiv1\bmod q_0$ with $\psi_d(p)=-1$, that is the primes of the class that are inert in $K$. The classical remainder is $R_1(x)=\sum_{n\le x}\Lambda(n)(\frac1n-\frac1x)-\log x+1+\gamma$, with $\gamma$ Euler's constant. Up to the smoothing, $xR_{q_0}(x)$ is Chebyshev's sum $\sum\lambda_d(n)\lfloor x/n\rfloor$ less its main term.
+
+\emph{Admissible data.} Fix $\epsilon\in(0,\frac1{100})$. Admissible data are the objects of Alp\"oge's construction, in the notation of Paper I of Seo's account \cite{seo}, which our account in Volume III of \cite{book} follows. They are fixed by arithmetic before any bound is proved, and consist of: a CM field with $f$ infinite places (in the source, $E=K(\zeta_{q_1})$ for a multiple $q_1$ of $q_0$); scales $x<x_1$ and $b$, with $L=\log b$ and $a=xb$; two sets $\Phi_a$, $\Phi_b$ of infinite places of $E$ (in the source, places over the classes $1$ and $-1$ modulo $q_0$); a chain of $m$ theta lifts between unitary groups over $E$, the number $m$ being the \emph{depth}; and a main amount $\main\ge0$, the size of a theta jet less its divisibility at the non split primes. The remainder of the data is
+\[
+\rem=a\Bigl(\#\Phi_b\bigl(R_{q_0}(x)-R_{q_0}(x_1)\bigr)+\#\Phi_a\,R_1(x_1)\Bigr).
+\]
+
+\emph{The statement.} Fix $C\ge12$, independent of $d$, $\epsilon$ and $x$.
+\begin{itemize}
+\item[\Mflat] For $q_0=18480$, the prime $d\equiv9239\bmod18480$, and every large integer $x$, there are admissible data with $m\ge\sqrt x\,L^{-C}$, $\log b\le x^{C\epsilon}$, $\log x_1\ge x^{\epsilon/C}$, $f\le\varphi(q_0)L^C\#\Phi_b$, $\#\Phi_a\le L^C\#\Phi_b$, and $m\,\rem\le faL^C$.
+\end{itemize}
+Alp\"oge's inequality (M) asks, for every large integer $x$, for admissible data with $m\ge\sqrt x$, $\log b\le2x^\epsilon$, $\log x_1\ge x^{\epsilon/12}$, $f=\varphi(q_0)\#\Phi_a$, $\#\Phi_a\le L\#\Phi_b$ and $m\,\rem\le faL^5$; it implies \Mflat. So \Mflat\ is (M) for one class of prime twists; from one side, as an upper bound for $R_{q_0}(x)$; at the integers $x$; and in shape only, with every constant weakened by a fixed power of $L$ and every exponent by the fixed factor $C$.
+
+\emph{What it gives.} If \Mflat\ holds for $d$ and $\epsilon$, then $R_{q_0}(x)\le x^{-1/2+4C^2\epsilon}$ for every large integer $x$ (divide $m\,\rem\le faL^C$ by $ma\#\Phi_b$ and bound $R_{q_0}(x_1)$ and $R_1(x_1)$ by the prime number theorem). This is the weak form of the inequality (E), and the deduction of \cite{paper}, from classical theorems, turns it into the statement: given \Mflat\ for every prime $d\equiv9239\bmod18480$ and every $\epsilon\in(0,\frac1{100})$, no Dirichlet $L$ function modulo $18480$ vanishes in $\re s>\frac12$; in particular the Riemann Hypothesis holds. Depth $m\ge x^\eta L^{-C}$ in place of $m\ge\sqrt x\,L^{-C}$ gives the half plane $\re s>1-\eta$ (Volume III of \cite{book}).
+
+\subsection*{Do such data exist?}
+
+The arithmetic part of the data, step S1 of Seo's account (the scales, the field $E$ and its places, the auxiliary primes and the level prime), is constructed in our account in Volume III of \cite{book}, and these data are proved to exist for every large $x$; our check extends this to every depth $x^\eta$, $0<\eta\le\frac12$ (it also asks for one further normalisation of the level prime, which the prime ideal theorem for ray classes supplies). The chain of theta lifts itself is another matter. As Seo defines it, it passes through unitary groups $U(Y_j)$, $1\le j\le m-2$, which are isotropic, so their adelic quotients are not compact, and the inputs of these theta integrals are not known to be cuspidal. Seo's account justifies convergence only by the compactness of the last group, and we found no argument that the intermediate theta integrals converge. So the existence of the chain as Seo defines it is open; our check lists repairs (for instance, projecting to the cuspidal part after each step), each at a cost to later steps.
+
+There is also a logical point. Read with the data left free, \Mflat\ says no more than the bound it gives: if $m\,\rem$ is already small, trivial data (the standard lattice, $\main=0$) satisfy every hypothesis of the squeeze below. For a given $d$, \Mflat\ for every $\epsilon$ is equivalent to $R_{q_0}(x)\le x^{-1/2+\eta}$ for every $\eta>0$ and every large integer $x$ \cite{paper}. The content of \Mflat\ is therefore the existence of such data defined by arithmetic in advance, theta lifts with their main amount fixed before any bound is proved. Neither Alp\"oge's Lean formalisation \cite{alpoge,sernau}, nor Seo's account (AI assisted), nor ours has been refereed; the proof of \cite{paper} is a proof of the Riemann Hypothesis relative to \Mflat.
+
+\section{What the twisted Chebyshev inequality does}
+
+\emph{Chebyshev's idea.} Measure one integer in two ways. For $\lfloor x\rfloor!$ Stirling's formula gives the size, and the factorisation $\log\lfloor x\rfloor!=\sum_n\Lambda(n)\lfloor x/n\rfloor$ gives the primes; comparing the two gives $\psi(x)\asymp x$.
+
+\emph{The twisted version} \cite[Section 6]{paper}. Replace $\lfloor x\rfloor!$ by the derivatives at $0$ of an entire function built from a theta function of an elliptic curve with complex multiplication by the integers of $K$ (for instance $y^2=x^3-x$ over $\mathbb Q(i)$). Its derivative of order $j$ is an algebraic number, measured in two ways.
+\begin{itemize}
+\item \emph{Size.} An entire function with $|f(z)|\le Ce^{\tau|z|^2}$ has $\log|f^{(j)}(0)|\le\frac12\log j!+\frac j2\log2\tau+O(\log j)$ (the lemma on the cost of a jet in \cite[Section 6]{paper}). A jet costs only half of $\log j!$, as a row of a Gram matrix.
+\item \emph{Divisibility.} The average $H_q(w)=\prod_{k<q}\theta(\zeta^kw)$ over the $q$th roots of unity has, at every inert prime $p$ not exceptional for $q$, the Frobenius rate $v_p(H_q^{(j)}(0))\ge v_p(j!)-j/(p^2-1)$ (the theorem that the average has the Frobenius rate, in \cite[Section 6]{paper}, from the one curve normal form proved in Volume III of \cite{book}). At an exceptional prime the computed rate is far lower.
+\end{itemize}
+A nonzero algebraic number cannot be more divisible than its size allows (the product formula), so
+\[
+\sum_{\substack{p\ \mathrm{inert},\ p\nmid q\\ \mathrm{not\ exceptional}}}\Bigl(v_p(j!)-\frac{j}{p^2-1}\Bigr)\log p\ \le\ \tfrac12\log j!+\tfrac j2\log2q\tau+\log D_j+O(\log j),
+\]
+with $D_j=e^{O(j)}$ the denominator from the split primes. Only primes with $\chi_K(p)=-1$ appear on the left: this is a Chebyshev inequality twisted by $\chi_K$, the weights $1-\chi_K$ of $\lambda_d$.
+
+\emph{The main terms match.} Over all inert primes the left side is $\frac12\log j!+C_Kj+o(j)$, where $C_K$ contains $\frac{L'}L(1,\chi_K)$ (Volume III of \cite{book}). So the Stirling terms $\frac12\log j!$ cancel; and by the formula of Chowla and Selberg \cite{cs} the period in $\tau$ and $\frac{L'}L(1,\chi_K)$ are the same transcendental, so the terms in $j$ cancel up to the elementary constant $\frac12\log\frac{|D|}{2\pi e^\gamma}$ and the level. The exceptional primes have positive density; a prime level $r$ with $2^s\parallel r-1$ makes their density $2^{-s}$, and letting the level grow slowly matches the two sides up to $O(j\log\log j)$; along these jets the error is of exact order $j\log\log j$, by the theorem of Siegel and Walfisz.
+
+\emph{What it does at depth one.} As a statement about primes it has Chebyshev's strength and gives nothing new. Its value is that it comes from integrality alone with every main term identified, so that the remainder is the only quantity left for the budget to pay; nothing weaker than an exact match would survive division by the depth. It also has a limit: the average over roots of unity selects degrees, not primes, so it gives no Chebyshev bound for the class $1\bmod18480$. In the depth setting that class enters through the field $E$ and the places $\Phi_a$, $\Phi_b$.
+
+\emph{Depth.} The Gram squeeze of \cite{paper}, the twisted Chebyshev inequality in depth, takes a family in a twisted lattice whose size is at most $\exp(\main-m\,\rem+B)$ and whose divisibility matches the same $\main$; the main amount cancels and $m\,\rem\le3B+4\delta/d_T$. If $m$ lifts each carry one copy of the remainder while the budget $B$ is paid once, the remainder is divided by $m$; with $m\ge\sqrt x$ this is the weak form of (E). Producing those $m$ copies with one shared budget is exactly \Mflat. So the twisted Chebyshev inequality is the engine, proved in \cite{paper}; depth is the input we cite.
+
+\section{Our version of \Mflat: the reduction to minimal conditions}
+
+\emph{The chain.} The paper \cite{paper} proves \Mflat\ $\Rightarrow$ weak (E) $\Rightarrow$ RH. Volume III of \cite{book} proves that Seo's four statements S1 to S4 imply (M), there called the minimal input, and that the same holds when every constant and exponent is weakened as in \Mflat; it shows that depth $x^\eta$ gives $\re s>1-\eta$. Our account names the estimates of Seo's account it uses as cited inputs. We grouped these inputs as nine items and attacked each; every proof was checked by a second reader (December 2026; none is refereed). The status of each:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[1.] Common realisation (W), (Data): partial. Proved: S1 at every depth $x^\eta$; the Weil data from published theorems; the structural clauses of (Data). Open: the convergence of the intermediate theta integrals (see Section 1), and the algebraic structure of the target.
+\item[2.] Seesaw (SS), class expansion (Sum), equivariance (Eq): partial. The algebra of (Sum) and (Eq) is proved, relative to the convergence in item 1; the seesaw rests on an unfolding identity of Seo with no published counterpart and is open.
+\item[3.] Archimedean size of each kernel (CM), (Vac): partial. The complex multiplication core of (CM) is proved, and the averaged size bound at the account's period, apart from three inputs.
+\item[4.] Restriction (Br) and divisibility at the level prime: partial. The restriction bound is proved, with constant $1$; the divisibility at the level prime is open.
+\item[5.] Divisibility (D) at the non split primes: partial. The local divisibility of theta jets is proved from the theorems of Lubin and Tate and of Deuring with the normal form; (D) for the chain is open.
+\item[6.] Moments (N), (SM): partial. The operator norm clause of (N) is shown to be unnecessary; the near isometry and the second moment of the Poincar\'e series are open.
+\item[7.] Arithmetic pairings (Pair): proved.
+\item[8.] Reciprocal volume (F1) to (F3), (H): partial. The untwisted half follows from (CM) and the inner product formula; (H) is open, and we see no route to it from published theorems.
+\item[9.] Selection and completion (R), (Aux): partial. On the span of the translates it reduces to items 2, 4, 5 and 8; on the complement it is open.
+\end{itemize}
+The depth sits in items 3, 4, 5 and 8: the size of each kernel, the saving at the level prime with its price, the divisibility at the non split primes, and the reciprocal volume, each of which must gain in proportion to $m$ at a total loss independent of $m$. None of these is proved in full; this is the input that remains open. Items 1, 2, 6, 7 and 9 are structure and bookkeeping.
+
+\emph{A newer draft.} A newer draft by one of us claims a reduction of the remaining inputs to eight conditions ((D), (SS), (F2), (N), (M), (Aux), (H), (R)), the equality of multiplicities (F3) from the simple trace formula of Labesse and Shin, and smaller ranks than Seo's. They are claimed in that draft and are being checked now; we have not yet checked them.
+
+\emph{Rank one.} Our constructions in one variable and in rank one each pay the budget once per copy, so they give no depth. We do not claim that groups of growing rank are necessary.
+
+\begin{thebibliography}{9}\small
+\bibitem{paper} N. G. Polson and V. Sokolov, A short proof of the Riemann Hypothesis, version 90.2, Zenodo, December 2026, doi:10.5281/zenodo.24811425; not refereed.
+\bibitem{alpoge} L. Alp\"oge, Remark on the Riemann hypothesis, note, alpo.ge/remark.pdf, 20 November 2026, with a Lean~4 formalisation.
+\bibitem{sernau} L. Sernau, grh-lean: readable and compact Lean~4 editions of the proof of Alp\"oge and Claude, GitHub repository github.com/lsernau/grh-lean, commit 72fead1 of 25 November 2026; formally verified in Lean, not refereed.
+\bibitem{seo} J. Seo, The Riemann Hypothesis via the Alp\"oge and Claude method, Papers I to V, 2026, doi:10.5281/zenodo.24687142; AI assisted, not refereed.
+\bibitem{book} N. G. Polson and V. Sokolov, Computing the Riemann Hypothesis, three volumes, version 3.3.0, Zenodo, 2026, Volume III doi:10.5281/zenodo.24813361; not refereed.
+\bibitem{cs} S. Chowla and A. Selberg, On Epstein's zeta function, J. reine angew. Math. 227 (1967), 86 to 110.
+\end{thebibliography}
+
+\end{document}

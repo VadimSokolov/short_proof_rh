@@ -1,0 +1,271 @@
+\section{The weak form of (E): the twisted Chebyshev inequality in depth}\label{complete}
+
+The deduction needs (E) only in its weak form: case (P) of $(\mathrm E_{1/2})$, from one side, at points with gaps $y^{1/2}$, for the primes of one class. This section obtains it from the twisted Chebyshev inequality of Section~\ref{newresults}, carried to depth $m$. At depth one the inequality matches the size of a family of jets against its divisibility, and the Gram squeeze turns the match into a bound for one copy of the twisted remainder against one budget. At depth $m$ the same squeeze bounds $m$ copies against one budget, so the remainder is divided by $m$; with $m\ge\sqrt x$ this is the weak form of (E). The step from depth one to depth $m$ is the one we do not supply: it is Alp\"oge's depth inequality (M) \cite{alpoge}, which follows from statements formally verified in Lean \cite{sernau}, and also from Seo's account \cite{seo}, from which our account derives (M) (\cite{book}, Volume III); none of these sources has been refereed.
+
+\emph{Notation} (following Paper I of \cite{seo} and our account in \cite{book}). Fix $q_0$ a multiple of $18480$, a prime $d\equiv q_0/2-1\bmod q_0$, $K=\mathbb Q(\sqrt{-d})$ and $\epsilon\in(0,\frac1{100})$. Admissible data have a CM field with $f$ infinite places, scales $x<x_1$ and $b$, $L=\log b$, $a=xb$, sets of places $\Phi_a$ and $\Phi_b$ with $f=\varphi(q_0)\#\Phi_a$ and $\#\Phi_a\le L\#\Phi_b$, a chain of $m$ theta lifts, a main amount $\mathrm{main}\ge0$, and the remainder
+\[
+\mathrm{rem}=a\bigl(\#\Phi_b(R_{q_0}(x)-R_{q_0}(x_1))+\#\Phi_aR_1(x_1)\bigr)
+\]
+where $R_{q_0}$ is our $R_d$ for $q=q_0$, and $R_1$ is the remainder of the same form for the modulus $1$, with weights $\Lambda(n)(1-\psi_d(n))$, main term $\log x$ and constant $c_1=\frac{L'}{L}(1,\psi_d)-\gamma_{\mathrm E}-1$ (not the classical remainder $R$). The main amount is the size of a theta jet less its divisibility at the non split primes: the quantity that Section~\ref{newresults} matches at depth one, where the size of $H_q$ and its divisibility meet in the Stirling term and in the period.
+
+\subsection*{The one input has the shape of the twisted Chebyshev inequality at depth $m$}
+
+We show that the quantities of the data are, term for term, the two sides of the twisted Chebyshev inequality of Section~\ref{newresults}, doubled because the norm from $K$ counts both embeddings. Let $\Lambda_K(n)=\Lambda(n)(1-\chi_K(n))$, so that $\Lambda_K(p^e)=2\log p$ for $p$ inert and $e$ odd, $\log d$ for $p=d$, and $0$ otherwise.
+
+\begin{lemma}[twisted Legendre identity]\label{c:legendre}
+For $y\ge1$,
+\[
+\begin{gathered}
+\sum_{n\le y}\Lambda_K(n)\Bigl\lfloor\frac yn\Bigr\rfloor=2\sum_{p\ \mathrm{inert}}\Bigl(v_p(y!)-\frac y{p^2-1}\Bigr)\log p+v_d(y!)\log d+E(y),\\
+0\le E(y)\le11\sqrt y\ \ (y\ge1),\qquad E(y)\le8\sqrt y\ \ (y\ge10^4).
+\end{gathered}
+\]
+\end{lemma}
+
+\begin{proof}
+At an inert $p$, $\sum_{e\ \mathrm{odd}}\lfloor y/p^e\rfloor=v_p(y!)-\sum_{e\ \mathrm{even}}\lfloor y/p^e\rfloor$ and $\sum_{e\ \mathrm{even},\,e\ge2}y/p^e=y/(p^2-1)$, so $E(y)=2\sum_{p\ \mathrm{inert}}\log p\sum_{e\ \mathrm{even},\,e\ge2}(y/p^e-\lfloor y/p^e\rfloor)\ge0$. Write $\{u\}=u-\lfloor u\rfloor$ and drop the condition that $p$ be inert, which only enlarges the bound. For $p\le t=\sqrt y$ the even $e$ with $p^e\le y$ number at most $\log y/(2\log p)$ and each gives $\{y/p^e\}<1$, while those with $p^e>y$ give at most $\frac43$ in all; so these primes contribute at most $\frac12\pi(t)\log y+\frac43\theta(t)\le1.26t+1.36t$, by $\pi(t)\le1.26t/\log t$ and $\theta(t)\le1.02t$ (Rosser and Schoenfeld). For $p>t$ only $p^2>y$ occurs, and partial summation gives $\sum_{p>t}\log p/(p^2-1)\le1.01(2\cdot1.02-\theta(t)/t)/t\le1.28/t$ for $t\ge100$, using $\theta(t)\ge t(1-1/\log t)$ for $t\ge41$. Hence $E(y)\le2(2.62+1.28)\sqrt y\le8\sqrt y$ for $y\ge10^4$. For every $y\ge1$ the first two bounds hold as they stand, since they need only $t>1$, and in the third $\frac{p^2}{p^2-1}\le\frac43$ and dropping $-\theta(t)/t^2\le0$ in the partial summation give $\sum_{p>t}\log p/(p^2-1)\le\frac43\cdot2\cdot1.02/t\le2.72/t$; so $E(y)\le2(2.62+2.72)\sqrt y\le11\sqrt y$. At $d$ every power counts, giving $v_d(y!)\log d$; split primes contribute nothing. \emph{Computed}: for $d=7,23,9239$ and $y\le3\cdot10^5$, $E(y)/\sqrt y\in[1.2,1.7]$.
+\end{proof}
+
+So the divisibility side of the twisted Chebyshev inequality, at the Frobenius rate $v_p(y!)-y/(p^2-1)\approx y\gamma_p$ with $\gamma_p=\frac p{p^2-1}=\sum_{e\ \mathrm{odd}}p^{-e}$, is half the twisted Legendre sum. The data use the smoothed form
+\[
+s_{\mathrm{fin}}(y,\tau)=\sum_{n\le a}\Lambda_K(n)\Bigl(\frac yn-\kappa(-n\tau)\Bigr)_+,
+\]
+the divisibility asked of a jet of order $y$ at the place $\tau$, less what the coupling with the partner place $-n\tau$ absorbs, and the size $s_\infty(y)=\log y!+y\log(M/\Omega)$, twice Lemma~\ref{nr:focklem} at type $M/(2\Omega)$, with $\Omega=e^{\gamma_{\mathrm E}-\frac{L'}L(1,\chi_K)}\cdot2\pi/\mathrm{rd}_E$.
+
+\begin{lemma}[the main terms match in the normalisation of the data]\label{c:match}
+With $c_1=-\gamma_{\mathrm E}-1+\frac{L'}L(1,\chi_K)$, the expected divisibility of a jet of order $y$ is $y(\log y+c_1)$, and
+\[
+s_\infty(y)-y(\log y+c_1)=y\log\frac{M\,\mathrm{rd}_E}{2\pi}+\tfrac12\log(2\pi y)+O(1/y).
+\]
+\end{lemma}
+
+\begin{proof}
+Stirling gives $\log y!=y\log y-y+\frac12\log(2\pi y)+O(1/y)$, and $\log(M/\Omega)=\log M-\gamma_{\mathrm E}+\frac{L'}L(1,\chi_K)+\log(\mathrm{rd}_E/2\pi)$. The terms $y\log y$, $y$, $\gamma_{\mathrm E}y$ and $\frac{L'}L(1,\chi_K)y$ cancel.
+\end{proof}
+
+\noindent The normalisation of $\Omega$ in the data is chosen so that the constant $\frac{L'}L(1,\chi_K)$ of the expected divisibility cancels, as the period does in Corollary~\ref{nr:gap}, leaving only the level $M$ and the root discriminant. So in the data, as at depth one, every main term is matched, and only the twisted remainder is left.
+
+\begin{proposition}[the remainder is the twisted Chebyshev defect]\label{c:defect}
+With $s_{\mathrm{main}}=a(\log(a/\bar\kappa)+c_1)$, $\log\bar\kappa$ the mean of $\log\kappa(\tau)$, $\kappa=a/x$ on $\Phi_b$ and $a/x_1$ elsewhere, $f=\varphi(q_0)\#\Phi_a$, the places of $\Phi_a$ of class $1$ and those of $\Phi_b$ of class $-1$ modulo $q_0$, $\Phi_a\supseteq-n^{-1}\Phi_b$ for every $n\equiv1\bmod q_0$ prime to the conductor, and every prime that divides the conductor also divides $q_0$:
+\[
+\sum_{\tau\in\Phi_a}\bigl(s_{\mathrm{fin}}(a,\tau)-s_{\mathrm{main}}\bigr)=\mathrm{rem}=a\bigl(\#\Phi_b(R_{q_0}(x)-R_{q_0}(x_1))+\#\Phi_aR_1(x_1)\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+For $\tau\in\Phi_a$ and $n$ prime to the conductor, $-n\tau$ has class $-n$, so it can be a $b$ place only if $n\equiv1\bmod q_0$. For such $n$ the $\tau\in\Phi_a$ with $-n\tau\in\Phi_b$ are the images of $\sigma\mapsto-n^{-1}\sigma$, an injection of $\Phi_b$ into $\Phi_a$ by hypothesis, so there are exactly $\#\Phi_b$ of them (not $\#\Phi_a$: this is why the class $-1$ part carries $\#\Phi_b$). For every other pair $(\tau,n)$, $\kappa(-n\tau)=a/x_1$ (primes dividing the conductor divide $q_0$, so they split in $K$ as $d\equiv q_0/2-1\bmod q_0$, and $\Lambda_K$ vanishes there). Writing $(\frac an-\frac ax)_+=(\frac an-\frac a{x_1})_++[(\frac an-\frac ax)_+-(\frac an-\frac a{x_1})_+]$ on those $\#\Phi_b$ pairs, $\sum_{\tau\in\Phi_a}s_{\mathrm{fin}}(a,\tau)=\#\Phi_a\sum_n\lambda_1(n)(\frac an-\frac a{x_1})_++\#\Phi_b\sum_n\lambda_{q_0}(n)[(\frac an-\frac ax)_+-(\frac an-\frac a{x_1})_+]$, which by the definition of $R_q$ (with $\lambda_1=\Lambda_K$, $\varphi(1)=1$, and $c_d$ for $q=1$ equal to $c_1$, since $\sum_n\Lambda_K(n)n^{-s}=\frac1{s-1}-\gamma_{\mathrm E}+\frac{L'}L(1,\chi_K)+O(s-1)$) is $a\#\Phi_a(R_1(x_1)+\log x_1+c_1)+a\#\Phi_b(R_{q_0}(x)-R_{q_0}(x_1)+\log(x/x_1)/\varphi(q_0))$. And $\log(a/\bar\kappa)=\log x_1+\frac{\#\Phi_b}f\log\frac x{x_1}$ gives $\#\Phi_as_{\mathrm{main}}=a\#\Phi_a(\log x_1+c_1)+a\#\Phi_b\log(x/x_1)/\varphi(q_0)$. Subtract.
+\end{proof}
+
+\noindent So (M$^\flat$) below contains, as its inequality:
+\begin{itemize}
+\item[(TC$_m$)] \emph{the twisted Chebyshev inequality at depth $m$}: there are arithmetic data in which $m$ copies of the twisted Chebyshev defect $\sum_{\tau\in\Phi_a}(s_{\mathrm{fin}}(a,\tau)-s_{\mathrm{main}})$ are paid from one budget, $m\,\mathrm{rem}\le faL^C$, with $m\ge\sqrt x\,L^{-C}$.
+\end{itemize}
+At $m=1$ it has the shape of the inequality of Section~\ref{newresults}, with the residue class $1\bmod q_0$ in place of the inert primes (Section~\ref{newresults} proves the inert form only, Remark~\ref{nr:residue}), and its sides and its main terms are identified by Lemmas~\ref{c:legendre} and~\ref{c:match}. The defect splits into the class $-1$ part $\#\Phi_b(R_{q_0}(x)-R_{q_0}(x_1))$, which is what the deduction needs, and the class $1$ part $\#\Phi_aR_1(x_1)$, at the cutoff $x_1>x$, which the prime number theorem for the fixed modulus $q_0d$ controls. The exceptional primes of Theorem~\ref{nr:Hq}, $p^e\equiv-1\bmod q$, form at a dyadic level the single class $p\equiv-1$ (Proposition~\ref{nr:exc2}), and for the modulus $q_0$ the class $-1$ and fourteen other classes.
+
+\begin{proposition}[the twisted Chebyshev inequality in depth]\label{c:squeeze}
+Let $y_1,\dots,y_n$ be independent in a twisted lattice of dimension $d_T$, $\frac12d_T\le n\le d_T$, let $B\ge0$, $\delta\ge0$ and $\mathrm{main}\ge0$, and suppose:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[(size)] every conjugate of every $y_i$ has squared norm at most $\exp(\mathrm{main}-m\,\mathrm{rem}+B)$;
+\item[(integrality)] the family has index at most $\delta$, and $d_T(\mathrm{main}-B)\le c+2\delta$ whenever it has covolume at most $c$.
+\end{itemize}
+Then $m\,\mathrm{rem}\le3B+4\delta/d_T$.
+\end{proposition}
+
+\begin{proof}
+By Hadamard's inequality (Lemma~\ref{ladderent}) the covolume is at most $c=n(\mathrm{main}-m\,\mathrm{rem}+B)$, so $d_T(\mathrm{main}-B)\le n(\mathrm{main}-m\,\mathrm{rem}+B)+2\delta$. The main amount cancels: $n\,m\,\mathrm{rem}\le(n-d_T)\mathrm{main}+(n+d_T)B+2\delta$, and $(n-d_T)\mathrm{main}\le0$ as $n\le d_T$ and $\mathrm{main}\ge0$. Divide by $n\ge\frac12d_T$, using $B\ge0$ and $\delta\ge0$.
+\end{proof}
+
+\noindent This is the Gram squeeze of Section~\ref{gram} with the two sides of Section~\ref{newresults}: (size) is the analogue of Lemma~\ref{nr:focklem}, in $f$ variables and along $m$ lifts, and (integrality) that of Theorem~\ref{nr:Hq}; in one variable the two sides are matched up to $\frac12j\log\log j+O(j)$ (Theorem~\ref{nr:sharp}). Depth is the statement that the size side carries $m$ copies of the remainder while $B$ is paid once.
+
+\begin{theorem}[the twisted Chebyshev inequality at depth $m$]\label{c:tcm}
+Let data be as in the notation above, with $f=\varphi(q_0)\#\Phi_a$ and $\#\Phi_a\le L\#\Phi_b$, and suppose a family as in Proposition~\ref{c:squeeze} exists with budget $B\le3faL^4$ and index $\delta\le30d_TfaL^4$. Then
+\[
+R_{q_0}(x)\le\frac{129\varphi(q_0)L^5}{m}+|R_{q_0}(x_1)|+L\,|R_1(x_1)|.
+\]
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{c:squeeze} gives $m\,\mathrm{rem}\le9faL^4+120faL^4=129faL^4$. By the formula for $\mathrm{rem}$, $a\#\Phi_b\,m\bigl(R_{q_0}(x)-R_{q_0}(x_1)\bigr)\le129faL^4+m\,a\#\Phi_a|R_1(x_1)|$; divide by $ma\#\Phi_b$ and use $f\le\varphi(q_0)L\#\Phi_b$ and $\#\Phi_a\le L\#\Phi_b$.
+\end{proof}
+
+\noindent\emph{Its power at depth one.} At $m=1$ the theorem, given a family as in Proposition~\ref{c:squeeze}, is a twisted Chebyshev bound: $R_{q_0}(x)$ is bounded by a power of $L$, with no unknown constant, because the twisted constant $c_q$, the Stirling term and the period have all been matched on the two sides (Lemma~\ref{nr:focklem}, Theorem~\ref{nr:Hq}, Corollary~\ref{nr:gap}). As a statement about primes this is of Chebyshev's strength and is known; what the theorem adds is that it comes from integrality alone, with every main term identified, so that the remainder is the only thing left for the budget to pay. Nothing weaker than an exact match would survive division by the depth.
+
+\noindent\emph{Its role at depth $m>1$.} The theorem is linear in $m$, so depth is the whole of the gain. It asks for two things: on the side of integrality, each of the $m$ lifts carries one copy of the main amount; on the side of size, the $m$ lifts share one budget $B$.
+
+\emph{The depth inequality.} According to the sources, it supplies families as in Proposition~\ref{c:squeeze} with depth $m\ge\sqrt x$, budget $B=3faL^4$ and index $\delta\le10d_T\log(1+2b^2)faL^3\le30d_TfaL^4$ (in \cite{sernau}: size $faL^4$ in \texttt{span\_short\_integralRamified\_eq\_top}, the term $3faL^4$ in \texttt{integral\_forms\_long}, the index in \texttt{indexLe\_normalizedPoincare} with the count of \texttt{enough\_forms}); here $1+2b^2\le b^3$ as $b\ge3$. Version 90.4 stated the hypotheses of Theorem~\ref{c:tcm} as $B\le faL^4$ and $\delta\le d_TfaL^4$, with $7$ in place of $129$, and attributed them to the sources; the sources give $B=3faL^4$ and $\delta\le10\,d_T\log(1+2b^2)\,faL^3$. Theorem~\ref{c:tcm} as stated there is correct as an implication, but its hypotheses are not those of the sources. (M) is the statement of \texttt{star\_inequality} and does not rest on Theorem~\ref{c:tcm}, and nothing after (M) used the constant $7$. Keeping the size budget $faL^4$ and the covolume budget $3faL^4$ apart gives $127$ \cite{chapter8}, and the edition's own arrangement gives $8faL^4+40\log(1+2b^2)faL^3\le128faL^4$; all three bounds are correct, and only the exponent $5$ of $L$ is used later. The edition's scales $x^{10^6}\le x_1$, $x_1^{10^6}\le b$ and $\log\log b\ge10^{12}C(P)$ give $b\ge3$, $L\ge129$ and $b^2\ge8$. Since $129faL^4\le faL^5$ for $L\ge129$:
+\begin{itemize}
+\item[(M)] For every large integer $x$ there are admissible data with $m\ge\sqrt x$, $\log b\le2x^\epsilon$, $\log x_1\ge x^{\epsilon/12}$, $f=\varphi(q_0)\#\Phi_a$, $\#\Phi_a\le L\#\Phi_b$, and $m\,\mathrm{rem}\le faL^5$.
+\end{itemize}
+We use it only in a weakened form. Fix $C\ge12$, independent of $d$, $\epsilon$ and $x$.
+\begin{itemize}
+\item[(M$^\flat$)] For every large integer $x$ there are admissible data, for $q_0=18480$ and the prime $d\equiv9239\bmod18480$ of the notation, where $18480=2^4\cdot3\cdot5\cdot7\cdot11$ and $9239=18480/2-1$ is prime (so $d\equiv7\bmod16$ and $d\equiv-1$ modulo $3,5,7,11$), with $m\ge\sqrt x\,L^{-C}$, $\log b\le x^{C\epsilon}$, $\log x_1\ge x^{\epsilon/C}$, $f\le\varphi(q_0)L^C\#\Phi_b$, $\#\Phi_a\le L^C\#\Phi_b$, and $m\,\mathrm{rem}\le faL^C$.
+\end{itemize}
+Since $C\ge12$ and $L\ge1$ for admissible data, (M) implies (M$^\flat$): $\sqrt x\ge\sqrt xL^{-C}$, $2x^\epsilon\le x^{C\epsilon}$ for large $x$, $x^{\epsilon/12}\ge x^{\epsilon/C}$, $f=\varphi(q_0)\#\Phi_a\le\varphi(q_0)L\#\Phi_b$ and $faL^5\le faL^C$. So (M$^\flat$) loses a fixed power of $L$ in every constant and exponent of (M), and it is all we take. Below we write the proofs with (M) for readability; the next proposition shows that (M$^\flat$) gives the same conclusion.
+
+\noindent\emph{Source map for (M).} According to the readable edition of \cite{sernau} (commit 72fead1, folder \texttt{New/Reduction}), (M) is assembled there, with $L=\log b$, from the following declarations, whose names and statements we give as the source gives them (Volume III of \cite{book} records our reading of the compact edition, below, not of these):
+\begin{itemize}\raggedright\setlength{\itemsep}{1pt}
+\item the data and scales, $\sqrt x\le m$, $\log b\le2x^\epsilon$, $\log x_1\ge x^{\epsilon/12}$: \texttt{eventually\_exists\_data\_scales};
+\item $f=\varphi(q_0)\#\Phi_a$ and $\#\Phi_a\le L\#\Phi_b$: \texttt{Data.f\_eq\_card\_aPlaces\_mul} and \texttt{Data.towerDeg\_le\_card\_bPlaces\_mul};
+\item $m\,\mathrm{rem}\le faL^5$: \texttt{star\_inequality}, whose proof has the form of our Proposition~\ref{c:squeeze}, with the three error terms of Theorems A, B and C, and which uses \texttt{Data.mainAmount\_nonneg}, the hypothesis $\mathrm{main}\ge0$ of that proposition;
+\item our Theorem~\ref{c:tcm} is \texttt{Data.primeRemainder\_le}, with $\varphi(q_0)L^6/m$ in place of $129\varphi(q_0)L^5/m$.
+\end{itemize}
+In the compact edition the corresponding steps are \texttt{exists\_data}, \texttt{Data.remainder\_eq}, \texttt{star\_inequality} and \texttt{eventually\_primeError\_le\_rpow}; Volume III of \cite{book} records our reading of these compact statements and derives (M) from the first three, in the chapter \emph{The inequality (E): its proof in outline, and the paths to it}, and it records a compilation of the edition at this commit. According to Seo's account \cite{seo}, the same steps are the main inequality of Paper V, Section 6, and the one sided bound of Section 7. In Simkin's prose edition \cite{simkin} they are the last manuscript, E6, Results 3.1 to 3.8: the one sided estimate $R_{q_0}(x)\le\varphi(q_0)L^6/m+|R_{q_0}(x_1)|+L|R_1(x_1)|$ for admissible data, the choice of scales at every large integer, the prime number theorem at the larger cutoff, and the passage from integers to real cutoffs by a Lipschitz bound; one of us read that manuscript in full on 8 December; it agrees with Proposition~\ref{c:robust}, Theorem~\ref{c:tcm} and Lemma~\ref{lip}, in the form of the bound, with $L^6$, and in the constants of the Lipschitz step. Our proof does not depend on running the Lean project; matching a Lean statement to our prose is a human reading, and the edition has not been refereed. (M$^\flat$) is kept because our argument needs no more.
+
+
+\begin{proposition}[the weakened form suffices]\label{c:robust}
+Let $d$ be the prime of the notation, and suppose (M$^\flat$) holds for $d$ and some $\epsilon\in(0,\frac1{100})$. Then there is $x_0$, depending on $C$, $\epsilon$ and $d$, with $R_{q_0}(x)\le x^{-1/2+4C^2\epsilon}$ for every integer $x\ge x_0$.
+\end{proposition}
+
+\begin{proof}
+By $m\,\mathrm{rem}\le faL^C$ and the formula for rem,
+\[a\#\Phi_b\,m\bigl(R_{q_0}(x)-R_{q_0}(x_1)\bigr)\le faL^C+m\,a\#\Phi_a|R_1(x_1)|.\]
+Divide by $ma\#\Phi_b$ and use $f\le\varphi(q_0)L^C\#\Phi_b$ and $\#\Phi_a\le L^C\#\Phi_b$:
+\[R_{q_0}(x)\le\varphi(q_0)L^{2C}/m+(1+L^C)e^{-c\sqrt{\log x_1}},\]
+by the prime number theorem for the characters modulo $q_0$ and their twists by $\psi_d$, with $c>0$ depending on $q_0$ and $d$. With $m\ge\sqrt xL^{-C}$, $L\le x^{C\epsilon}$ and $\log x_1\ge x^{\epsilon/C}$ the first term is at most $\varphi(q_0)x^{-1/2+3C^2\epsilon}$ and the second is smaller than any power of $x$.
+\end{proof}
+
+\noindent Since $\epsilon$ is arbitrary, Theorem~\ref{c:E} holds with (M$^\flat$) in place of (M) and the exponent $4C^2\epsilon$ in place of $7\epsilon$, for each prime $d$ of the class; Corollary~\ref{c:RH} uses only (M$^\flat$).
+
+\noindent\emph{Where the content of (M$^\flat$) lies.} Proposition~\ref{c:squeeze} and Theorem~\ref{c:tcm} are implications, and they have content only for a lattice, a family and a main amount fixed in advance by arithmetic: with all three free, the lattice $\mathbb Z^{d_T}$ with its standard basis and $\mathrm{main}=0$ satisfies both hypotheses whenever $m\,\mathrm{rem}\le B$, so the hypotheses would merely restate the bound. In (M$^\flat$) the admissible data are those of the source: theta lifts on a definite unitary group, the main amount defined from them before any bound is proved, and the remainder produced by the analysis. That such data exist is what we take.
+
+\begin{theorem}[graded form: depth $x^\eta$ gives $\re s>1-\eta$]\label{c:graded}
+Let $0<\eta\le\frac12$. Suppose that for every $\epsilon\in(0,\frac1{100})$, every prime $d\equiv9239\bmod18480$ and every large integer $x$ there are data as in (M$^\flat$) except that $m\ge x^\eta L^{-C}$. Then no Dirichlet $L$ function modulo $18480$ vanishes in $\re s>1-\eta$.
+\end{theorem}
+
+\begin{proof}
+As in Proposition~\ref{c:robust}, $R_{q_0}(x)\le\varphi(q_0)L^{2C}/m+(1+L^C)e^{-c\sqrt{\log x_1}}\le x^{-\eta+4C^2\epsilon}$ for every large integer $x$. The integers meet every interval $[y,y+y^{1-\eta}]$, so $(\mathrm E_\Theta)$ holds in case (P) with $\Theta=1-\eta$, $k=0$ and $\mathcal D$ all primes of the class; apply Corollary~\ref{liuform}.
+\end{proof}
+
+\begin{theorem}[the weakest form of (M$^\flat$) that we use]\label{c:weak}
+Let $0<\eta\le\frac12$ and $C\ge1$. Suppose there is a set $\mathcal D$ of primes $d\equiv9239\bmod18480$ with at least $X^{\theta_\eta-o(1)}$ elements up to $X$, where $\theta_\eta=3\eta/(1+\eta)$ (that is, at least $X^{\theta_\eta-\epsilon_1}$ for every $\epsilon_1>0$ and all large $X$), such that for every $d\in\mathcal D$ and every $\epsilon\in(0,\frac1{100})$ there are $\delta>0$ and $Y_j\to\infty$ with the following property: for every $y\in[Y_j,Y_j^{1+\delta}]$ some integer $x\in[y,y+y^{(2-\eta)/2}]$ carries admissible data for $d$ as in (M$^\flat$), except that $m\ge x^\eta L^{-C}$. Then no Dirichlet $L$ function modulo $18480$ vanishes in $\re s>1-\eta$; for $\eta=\frac12$ this includes the Riemann Hypothesis.
+\end{theorem}
+
+\begin{proof}
+The bound in the proof of Theorem~\ref{c:graded} is pointwise: at every integer $x$ that carries such data, $R_{q_0}(x)\le\varphi(q_0)L^{2C}/m+(1+L^C)e^{-c\sqrt{\log x_1}}\le x^{-\eta+4C^2\epsilon}$, for $x$ large in terms of $d$, $\epsilon$, $C$, since $\log x_1\ge x^{\epsilon/C}$ and the prime number theorem for the fixed modulus $q_0d$ bounds $R_{q_0}(x_1)$ and $R_1(x_1)$. Let $\mathcal X$ be the set of these integers. With $\Theta=1-\eta$ and $k=0$, the interval $[y,y+y^{(2-\eta)/2}]$ is $[y,y+y^{(1+\Theta)/2}]$, so $\mathcal X$ is as in case (W) of $(\mathrm E_\Theta)$, and $(\mathrm E_\Theta)$ holds with the set $\mathcal D$. The proof of the Main Theorem, with Proposition~\ref{anyqdense} in place of Theorem B, applies: given a zero $\rho$ with $\re\rho>\Theta$, choose $\Theta<\beta<\re\rho$ and $H>|\im\rho|$; the exceptional primes number $O(X^{\theta+\epsilon})$ with $\theta=3(1-\beta)/(2-\beta)$, and since $\beta>1-\eta$ and $\theta$ decreases in $\beta$, $\theta<\theta_\eta$. With $\epsilon$ small this is fewer than the elements of $\mathcal D$, so some $d\in\mathcal D$ has $Z_d$ free of zeros in the rectangle, and Theorem A gives the contradiction as there.
+\end{proof}
+
+\noindent\emph{The exponent.} The exponent $\theta_\eta$ is that of Proposition~\ref{anyqdense}, added on 8 December and checked by a second reader; Volume III of \cite{book} proves the same count. Without it, and for $0<\eta<\frac12$, the theorem holds when $\mathcal D$ has more elements: with $X^{\frac78+\frac\eta4+\epsilon_0}$ elements by the elementary Proposition~\ref{elemtwist}, and with $X^{1-(\frac12-\eta)^2/32+\epsilon_0}$ elements by Proposition~\ref{anyq}, as in earlier versions.
+
+\subsection*{How little depth is needed}
+
+Theorem~\ref{c:weak} is the least that the deduction asks of a source of depth. For the half plane $\re s>1-\eta$ it asks for the inequality of (M$^\flat$)
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item at depth $m\ge x^\eta L^{-C}$ only, and with every constant of (M$^\flat$) allowed to lose a fixed power of $L$ (Proposition~\ref{c:robust});
+\item for a set of prime twists $d$ with only $X^{\theta_\eta-o(1)}$ elements up to $X$, $\theta_\eta=3\eta/(1+\eta)$;
+\item for each such $d$, at one integer $x$ in every interval $[y,y+y^{1-\eta/2}]$;
+\item and only for $y$ in windows $[Y_j,Y_j^{1+\delta}]$ along one sequence $Y_j\to\infty$, which may depend on $d$ and on $\epsilon$.
+\end{itemize}
+\begin{center}
+\small\begin{tabular}{lcccccc}
+\hline
+half plane $\re s>1-\eta$, $\eta=$ & $0.01$ & $0.05$ & $1/8$ & $1/4$ & $3/8$ & $1/2$\\\hline
+depth $m$, up to powers of $L$ & $x^{0.01}$ & $x^{0.05}$ & $x^{1/8}$ & $x^{1/4}$ & $x^{3/8}$ & $x^{1/2}$\\
+twists $d\le X$ & $X^{0.030}$ & $X^{0.143}$ & $X^{1/3}$ & $X^{3/5}$ & $X^{9/11}$ & $X^{1-o(1)}$\\
+one scale $x$ in each interval of length & $y^{0.995}$ & $y^{0.975}$ & $y^{15/16}$ & $y^{7/8}$ & $y^{13/16}$ & $y^{3/4}$\\\hline
+\end{tabular}
+\end{center}
+For the Riemann Hypothesis, $\eta=\frac12$, the twists must still have exponent one, and the depth must be $\sqrt x$ up to powers of $L$. By Theorem~\ref{c:converse} below, the numerical inequality of depth $x^\eta$ for all admissible data is equivalent, at the level of exponents, to the half plane $\re s>1-\eta$; so the inequality alone cannot give a better exponent unless a zero free half plane improves itself. None of this supplies depth; it says how little of it the deduction uses.
+
+\noindent So a source of depth may discard any set of twists of exponent less than $\theta_\eta$, for instance those for which its construction of twists or its spanning step fails, and may work at whatever scales suit it, provided they recur in windows of fixed logarithmic width.
+
+\noindent\emph{Our own route to depth.} The unpublished note \emph{Toward a Minimal Proof of Depth} \cite{mindepth}, which has not been refereed, follows our route to the end and leaves three open questions. It states the following. For CM families spanning is trivial, integrality comes from Katz numbers (no twists, no Selmer groups), and sharing holds, also on windows of weights at one scale $x$, where the cuts agree to $x^{-1/2}$; what is missing is to pay the type excess $\frac12\log2\tau-C_K$ of each jet once for the family. According to the note this is not done by products of dilates (type excess at least $\Delta(\tau_0)+\frac12\log2$, which is $0.178$ per unit of order over $\mathbb Q(i)$; the averages $H_q$ have excess of about $0.31$ or more over the fields of class number one and the levels that leave a positive share of inert primes non exceptional, partly computed), by linear combinations of torsion translates or determinants of jets (both computed), by contractions in a definite space, or at constant rank. What remains, according to the note:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[(Q1)] assumption (A) along a chain of CM lifts of increasing rank; at rank two it reduces, given Rallis's inner product formula, to criticality (which holds for our family), the sign of two root numbers and the archimedean integral;
+\item[(Q2)] a level structure at a split prime whose lift law gain $\frac f2\sum_jr_j\log N$ pays the coupled type excess; the ledger of its colength closes at rank about $x$;
+\item[(Q3)] spanning at rank about $x$, which needs an archimedean majorant of bounded degree.
+\end{itemize}
+
+\noindent\emph{Further results on our route, not used here.} Two unpublished companion notes, which have not been refereed, state further results. \emph{Barriers to a Constructive Proof of Depth} \cite{barriers} states that a level at a fixed prime cannot pay the type excess (by Strassmann's theorem its local factors have inert valuation at least $c\,j$ for only $O(\log T)$ members up to $T$), that by the product formula a payment by division at a split prime is bounded by the member's divisibility there, which the Katz numbers over $\mathbb Q(i)$ do not supply in the range it computes ($r\le520$), and that sizes share over windows of weights in rank one and at the adjacent step $U(2)\to U(3)$ over $\mathbb Q(i)$, while central values, at equal size steps, appear not to (computed). \cite{mindepth} states our version of (M$^\flat$) as a theorem conditional on two hypotheses, the integrality of a CM chain with the excess paid (H1) and spanning (H2), with every other step proved there, and records constraints that, according to the note, constructions of the kind it considers must meet to give (H1): a level prime with $\log N$ growing with the family and a rank of at least about $\nu^{1/2}x^{1/2+\eta}$ for depth $x^\eta$. Neither hypothesis is proved. This paper uses only (M$^\flat$), which is Alp\"oge's theorem, and none of these results.
+We have not solved (Q1) to (Q3), and the proof above rests on (M$^\flat$) as stated.
+
+
+
+\noindent So the twisted Chebyshev inequality converts depth into zero free regions at the exact exchange rate: depth $x^\eta$, that is $\eta\log x$ in the exponent of the shared budget, gives the half plane $\re s>1-\eta$, and depth $\sqrt x$ gives the Riemann Hypothesis. At depth one it gives a bounded remainder and no zero free region beyond $\re s=1$, which is Chebyshev's strength.
+
+\subsection*{Depth is exactly a zero free region}
+
+The graded theorem has a converse, which shows that the inequality of (TC$_m$), read as a numerical statement about the remainder, carries no information beyond a zero free region, and which locates the unconditional depth.
+
+\begin{lemma}[explicit formula for the remainder]\label{c:explicit}
+For $x\ge1$, with the sum over the exceptional $\rho$, $0<\re\rho<1$, absolutely convergent,
+\[
+R_d(x)=\sum_\rho c_\rho\,x^{\rho-1}+O\Bigl(\frac{1+\log x}x\Bigr),\qquad c_\rho=\frac{m(\rho)-m_d(\rho)}{\varphi\,\rho(1-\rho)},
+\]
+the constant depending on $q$ and $d$ only. The same holds for $q=1$, $\lambda_1=\Lambda_K$, with $Z=(s-1)\zeta$ and $Z_d(s)=L(s,\chi_K)$.
+\end{lemma}
+
+\begin{proof}
+This is the proof of Lemma~\ref{heat} with $k=0$ and without the Gaussian, so $G(s)=D(s)x^s/(s(s-1))$. The representation and the contour are as there; on the horizontal segments at the heights $T_n$ the integrand is $O(x^2\log^2T_n/T_n^2)$, and on $\re s=-\frac12$ it is $O(x^{-1/2}\log(|t|+2)/|s|^2)$, integrable. The residue at $s=1$ is the subtracted main term, by Lemma~\ref{rand}. At an exceptional $\rho$ the residue is $c_\rho x^\rho$, and $\sum_\rho|c_\rho|<\infty$ because $\sum_\rho|\rho|^{-2}<\infty$ for each of the finitely many $L$ functions. On $\re s=0$ the pole at $0$ has order at most $2$ and residue $O(1+\log x)$, and the other poles are simple, at the zeros of the Euler factors, with residues $O(|t|^{-2})$, summable. Divide by $x$.
+\end{proof}
+
+
+\noindent In the classical case the lower terms are explicit: the pole at $0$ is simple there ($\zeta(0)\ne0$), the trivial zeros contribute, and
+\[
+R(x)=\sum_\rho\frac{x^{\rho-1}}{\rho(1-\rho)}+\frac{\log2\pi}x-\sum_{k\ge1}\frac{x^{-2k-1}}{2k(2k+1)}.
+\]
+\emph{Computed}: with the first $400$ pairs of zeros this matches $R(x)$ to within $2\cdot10^{-6}$ at $x=100.5$, $1000.5$, $10000.5$ and $20000$, where $R(x)$ itself is $1.7\cdot10^{-2}$, $1.5\cdot10^{-3}$, $1.7\cdot10^{-4}$ and $7.7\cdot10^{-5}$.
+
+\begin{theorem}[converse: a zero free region gives depth]\label{c:converse}
+Fix $q_0$ and $d$ as in the notation, and $0<\eta<1$. Suppose that no exceptional $\rho$, for $q_0$ or for $q=1$, has $\re\rho>1-\eta$. Then there is $C_0$ such that every admissible data at a large $x$ satisfy $|\mathrm{rem}|\le C_0\,fa\,x^{-\eta}$, and hence the inequality $m\,|\mathrm{rem}|\le faL^C$ of (TC$_m$) for every $m\le x^\eta L^C/C_0$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{c:explicit}, $|R_{q_0}(y)|$ and $|R_1(y)|$ are at most $C_1y^{-\eta}$ for $y\ge x$, where $C_1=\sum_\rho|c_\rho|+O(1)$ over both moduli. Since $x_1>x$, Proposition~\ref{c:defect} gives $|\mathrm{rem}|\le a(2\#\Phi_b+\#\Phi_a)C_1x^{-\eta}\le3C_1fax^{-\eta}$.
+\end{proof}
+
+\noindent With Theorem~\ref{c:graded} this is an equivalence at the level of exponents: the numerical inequality of (TC$_m$) holds at depth $x^\eta$ for all data exactly when the relevant $L$ functions have no zeros in $\re s>1-\eta$. Since, according to the sources, admissible data exist at every large scale, (M$^\flat$) for every $\epsilon$ is, as a statement, the weak form of (E); what the sources add is a proof of it through a chain of $m$ lifts that share one budget, the structure that our Proposition~\ref{c:squeeze} turns into a bound.
+
+\begin{corollary}[the unconditional depth]\label{c:uncond}
+For fixed $q_0$ and $d$ there is $c>0$ such that every admissible data at a large $x$ satisfy $m\,|\mathrm{rem}|\le faL^C$ for every
+\[
+m\le\exp\Bigl(c\,(\log x)^{3/5}(\log\log x)^{-1/5}\Bigr).
+\]
+\end{corollary}
+
+\begin{proof}
+For the finitely many $L$ functions involved, the zero free region of Vinogradov and Korobov \cite{walfisz} excludes zeros with $\sigma\ge1-c_2(\log(|t|+3))^{-2/3}(\log\log(|t|+3))^{-1/3}$, except possibly one real zero $\beta_1<1$ for each, a fixed number. In Lemma~\ref{c:explicit} split the zeros at height $T$: those with $|\gamma|\le T$ give at most $C_1\exp(-c_2\log y/((\log T)^{2/3}(\log\log T)^{1/3}))$, those above give $O(\log T/T)$, and a real $\beta_1$ gives $O(y^{\beta_1-1})$. Take $\log T=(\log y)^{3/5}(\log\log y)^{-1/5}$; then $|R(y)|\le\exp(-c_3(\log y)^{3/5}(\log\log y)^{-1/5})$ for $y\ge x$, and conclude as in Theorem~\ref{c:converse}.
+\end{proof}
+
+\noindent So the gap is quantitative and exact. Unconditionally the remainder already has depth $\exp(c(\log x)^{3/5}(\log\log x)^{-1/5})$; depth one is far weaker; any power $x^\eta$ is equivalent, by Theorems~\ref{c:graded} and~\ref{c:converse}, to the half plane $\re s>1-\eta$, which at $\eta=\frac18$ follows from \cite{oai26a} (Lean, unrefereed); and the deduction needs $\sqrt x$. A chain of $m$ lifts with one shared budget is the only route we know to the power $\sqrt x$, and it is what (M$^\flat$) supplies.
+
+\subsection*{Copies and tensor powers do not raise depth}
+
+The natural ways to make many copies of one family do not produce depth. Call a \emph{squeeze family} a full rank family $Y$ in a twisted lattice of dimension $d$ with parameters $(\mathrm{main},m,B,\delta)$ satisfying (size) and (integrality) of Proposition~\ref{c:squeeze} with $n=d$, at a given remainder $\mathrm{rem}$; the proposition then gives $m\,\mathrm{rem}\le2B+2\delta/d$. Measure a family with given parameters by its \emph{depth per budget} $m/(B+\delta/d)$.
+
+\begin{proposition}[tensor products add, they do not multiply]\label{c:noamp}
+If $Y_1,Y_2$ are squeeze families of dimensions $d_1,d_2$ at the same remainder, with parameters $(\mathrm{main}_i,m_i,B_i,\delta_i)$, then $Y_1\otimes Y_2$ is a squeeze family of dimension $d_1d_2$ with parameters
+\[
+(\mathrm{main}_1+\mathrm{main}_2,\ m_1+m_2,\ B_1+B_2,\ d_2\delta_1+d_1\delta_2),
+\]
+and the bound it gives, $(m_1+m_2)\mathrm{rem}\le2(B_1+B_2)+2\delta_1/d_1+2\delta_2/d_2$, is the sum of the bounds of the factors. With these inherited parameters, the depth per budget of $Y_1\otimes Y_2$ is at most the larger of those of $Y_1$ and $Y_2$, and so is that of any tensor power.
+\end{proposition}
+
+\begin{proof}
+At every conjugate $|y\otimes z|^2=|y|^2|z|^2$, so (size) holds with the sums of the exponents. Write $c$ for the logarithm of the squared covolume. The tensor product of lattices has $c(L_1\otimes L_2)=d_2c(L_1)+d_1c(L_2)$, and likewise for the sublattices spanned by the families, so the index adds in the same way, giving $\delta=d_2\delta_1+d_1\delta_2$, and the integrality hypotheses $c_i\ge d_i(\mathrm{main}_i-B_i)-2\delta_i$ combine to $c\ge d_1d_2(\mathrm{main}_1+\mathrm{main}_2-B_1-B_2)-2\delta$. Proposition~\ref{c:squeeze} gives the stated bound, and $\delta/(d_1d_2)=\delta_1/d_1+\delta_2/d_2$. Finally $(m_1+m_2)/(\beta_1+\beta_2)\le\max_i m_i/\beta_i$ for positive $\beta_i$.
+\end{proof}
+
+\noindent Direct sums do no better: if $Y_1,Y_2$ have the same $(\mathrm{main},m,B)$, as copies of one family at different places or Galois conjugates do, then $Y_1\oplus Y_2$ is a squeeze family of dimension $d_1+d_2$ with the same $(\mathrm{main},m,B)$ and index $\delta_1+\delta_2$, since sizes are unchanged and covolumes multiply; its bound $m\,\mathrm{rem}\le2B+2(\delta_1+\delta_2)/(d_1+d_2)$ lies between the bounds of the two, so it is no better than the better of them. Each copy brings its own budget. The companion note \cite{owndepth}, which has not been refereed, states an obstruction of this kind for one variable and rank one. With inherited parameters, copies, tensor powers and conjugates do not raise depth per budget, and the deduction needs a family whose depth per budget is of order $\sqrt x/(faL^C)$. Such a family must carry $m$ copies of the twisted defect while its budget is paid once, which is what Alp\"oge's chain of theta lifts provides: each of the $m$ lifts carries one copy of the defect in its divisibility, and the size is controlled once, by the second moment of the whole chain (according to the sources). A proof of depth of our own would have to give such a chain a second moment bound with one budget; this is the open step.
+
+
+
+\begin{theorem}[the weak form of (E)]\label{c:E}
+Given (M), $R_{q_0}(x)\le x^{-1/2+7\epsilon}$ for every large integer $x$. Hence, if (M) holds for every prime $d$ of the class and every $\epsilon$, $(\mathrm E_{1/2})$ holds in case (P), with $\mathcal X$ the integers, $k=0$ and $\mathcal D$ the whole class.
+\end{theorem}
+
+\begin{proof}
+Take the data of (M). By $m\,\mathrm{rem}\le faL^5$, the formula for rem, and $f\le\varphi(q_0)L\#\Phi_b$,
+\[
+R_{q_0}(x)\le\frac{faL^5}{m\,a\,\#\Phi_b}+|R_{q_0}(x_1)|+L\,|R_1(x_1)|\le\frac{\varphi(q_0)L^6}m+(1+L)e^{-c\sqrt{\log x_1}},
+\]
+the last by the prime number theorem. With $L\le2x^\epsilon$, $m\ge\sqrt x$ and $\log x_1\ge x^{\epsilon/12}$ this is at most $x^{-1/2+7\epsilon}$ for large $x$. The integers meet every interval $[y,y+y^{1/2}]$, which is case (P).
+\end{proof}
+
+\begin{corollary}[the Riemann Hypothesis, relative to (M$^\flat$)]\label{c:RH}
+Given (M$^\flat$) for every prime $d\equiv9239\bmod18480$ and every $\epsilon\in(0,\frac1{100})$, no $L$ function of a Dirichlet character modulo $18480$ vanishes in $\re s>\frac12$; in particular the Riemann Hypothesis holds.
+\end{corollary}
+
+\begin{proof}
+For each such $d$ and each $\epsilon\in(0,\frac1{100})$, Proposition~\ref{c:robust} gives $R_d(x)\le x^{-1/2+4C^2\epsilon}$, with $q=18480$, for every large integer $x$. As $\epsilon$ is arbitrary and the integers meet every interval $[y,y+y^{1/2}]$, this is $(\mathrm E_{1/2})$ in case (P), with $\mathcal X$ the integers, $k=0$ and $\mathcal D$ the set of all primes $d\equiv9239\bmod18480$. Corollary~\ref{liuform} then shows that $Z$, which contains $L(s,\chi)$ for every character $\chi$ modulo $18480$ and $\zeta(s)$ up to Euler factors that vanish only on $\re s=0$, has no zero in $\re s>\frac12$.
+\end{proof}
+
+\noindent The corollary claims no more than (M$^\flat$), stated for the one class $9239\bmod18480$, gives. For a character modulo $N\nmid18480$ the same argument would need (M$^\flat$) for the modulus $18480N$ and the class $9240N-1$, which for even $N$ is $-1$ and not $9239$ modulo $18480$; we do not claim that statement.

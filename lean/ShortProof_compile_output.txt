@@ -1,0 +1,19 @@
+# Compile on Hopper, 2026-12-08 (job 4322156, misc/tools/hopper_lean.sh -n v92lean), lake env lean in the readable edition of grh-lean, commit 72fead1, Lean v4.35.0, Mathlib 56a00585; no errors, no warnings
+===== ShortProof.lean
+'New.ShortProof.FlatAt.toFlatNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.mflatNumbers_of_mflat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.mflat_of_edition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.robust_paper_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.robust_paper_form_of_mflat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.primeRemainder_le_of_mflatNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.primeRemainder_le_of_mflat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.LFunction_ne_zero_of_mflatNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.zeta_ne_zero_of_mflatNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.riemannHypothesis_of_mflatNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.LFunction_ne_zero_of_mflat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.zeta_ne_zero_of_mflat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.riemannHypothesis_of_mflat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.LFunction_ne_zero_short_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.riemannZeta_ne_zero_right_of_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.riemannHypothesis_short_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_EXIT=0

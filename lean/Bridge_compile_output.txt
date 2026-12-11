@@ -1,0 +1,31 @@
+# Compile on Hopper, 2026-12-08 (job 4322156, misc/tools/hopper_lean.sh -n v92lean), lake env lean in the readable edition of grh-lean, commit 72fead1, Lean v4.35.0, Mathlib 56a00585; no errors, no warnings
+===== Bridge.lean
+'New.ShortProof.Bridge.mflat_of_edition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.robust_paper_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.lamd_eq_lambdaKResidueClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.Z_eq_mul_prod_LFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.Zd_eq_prod_LFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.mZ_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.mZd_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.cd_eq_re_logDerivMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.Rd_eq_primeRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.Rd_le_Rd_add_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.means_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.liuform_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.LFunction_ne_zero_of_EHalfP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.eHalfP_of_mflatNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.riemannHypothesis_of_mflatNumbers_via_means' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'New.ShortProof.Bridge.riemannHypothesis_of_mflat_via_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.riemannHypothesis_short_proof_via_means' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'New.ShortProof.Bridge.LFunction_ne_zero_of_mflatNumbers_via_means' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'New.ShortProof.Bridge.LFunction_ne_zero_of_mflat_via_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.LFunction_ne_zero_short_proof_via_means' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LEAN_EXIT=0

@@ -1,0 +1,855 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.78in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \sloppy
+\titleformat{\section}{\normalfont\large\scshape}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\itshape}{\thesubsection}{0.6em}{}
+\newtheoremstyle{plainsc}{6pt}{6pt}{\itshape}{}{\scshape}{.}{0.5em}{}
+\newtheoremstyle{defsc}{6pt}{6pt}{\normalfont}{}{\scshape}{.}{0.5em}{}
+\theoremstyle{plainsc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{thmA}{Theorem A}
+\newtheorem*{thmB}{Theorem B}
+\newtheorem*{thmC}{Theorem C}
+\theoremstyle{defsc}\newtheorem{problem}[theorem]{Problem}\theoremstyle{plainsc}
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem*{inputE}{Input 1 (the inequality (E); formal)}
+\newtheorem*{maininq}{Main inequality (formal)}
+\newtheorem*{inputT}{Input 2 (the twist; our Theorem B, and formal)}
+\theoremstyle{defsc}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{$\square$}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont\topsep6pt\trivlist\item[\hskip\labelsep\scshape #1.]\ignorespaces}{\popQED\endtrivlist}
+\makeatother
+\renewenvironment{abstract}{\begin{quote}\small\noindent{\scshape Abstract.}\ }{\end{quote}}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb N}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb R}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_0}}
+\DeclareUnicodeCharacter{2223}{\ensuremath{\mid}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{1DA0}{\ensuremath{^{f}}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\title{\normalfont\Large\scshape A Proof of the Riemann Hypothesis}
+\author{Nicholas G. Polson\thanks{Booth School of Business, University of Chicago.} \and Vadim Sokolov\thanks{George Mason University.}}
+\date{December 11, 2026 (version 93)\\ \small doi:10.5281/zenodo.25069387; previous version: doi:10.5281/zenodo.24987455}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the Riemann Hypothesis follows from one cited statement about algebraic numbers, the depth statement (D$_{1/2}$), and we show how little of that statement is needed. (D$_{1/2}$) is our formulation of the input we take from Alp\"oge. It asks that for every large $x$ there be values of theta lifts whose sizes carry $\sqrt x$ copies of a twisted prime remainder against one budget, and whose covolume is bounded below by their divisibility, up to fixed powers of $\log b$. It mentions no zero of any $L$ function. We do not prove it; we prove parts of it.
+
+\emph{Findings.} (1) Depth is a \emph{twisted Chebyshev inequality}: the jets of a theta function with complex multiplication have size and divisibility matched in the Stirling term and in the period, and the Gram squeeze divides what is left, a twisted prime remainder, by the depth. (2) The exchange rate is exact: the inequality of depth $x^\eta$ for all admissible data is equivalent, at the level of exponents, to the absence of zeros of the $L$ functions concerned in $\re s>1-\eta$. (3) Depth one is a theorem, proved here for complex multiplication by the integers of $\mathbb Q(\sqrt{-7})$; as a statement about primes it is not new, and its interest is the method. (4) Between (D$_{1/2}$) and the Riemann Hypothesis every step is proved here.
+
+\emph{Ideas of method.} The paper develops five ways of analysing the problem: the hypothesis as the positivity of one Thorin measure; Chebyshev's two measurements of $n!$, its size and its factorisation, carried over to the jets of a theta function with complex multiplication; depth as a graded scale from Chebyshev's strength to the Riemann Hypothesis; amplification of a bound by $m$ families sharing one budget, through their Gram determinant; and the least input from which the deduction still runs. They are set out, with their antecedents, at the start of the Introduction.
+
+\emph{How little depth is needed.} We weaken substantially what is required of Alp\"oge's depth inequality. His theorem, as the sources state it, holds at every large scale, for every twist, with fixed exponents; our deduction needs far less. For the half plane $\re s>1-\eta$ the deduction uses the depth inequality at depth $x^\eta$, up to fixed powers of $\log b$; only on windows of scales; at one integer in each interval $[y,y+y^{1-\eta/2}]$; and for only $X^{3\eta/(1+\eta)-o(1)}$ prime twists up to $X$. For the Riemann Hypothesis the depth must be $\sqrt x$ and the twists must have exponent one.
+
+\emph{Tools.} The deduction from (D$_{1/2}$) to the Riemann Hypothesis does not use the tools of the source. We use Thorin's class of generalised gamma convolutions, with the theorems of Bernstein and Bondesson, a heat flow inside that class, and Landau's theorem; the Fock space of a theta function, Lubin and Tate, and the formula of Chowla and Selberg; Hadamard's inequality for Gram determinants; and Heath Brown's large sieve. That deduction uses no Selmer groups, no Galois cohomology and no theta lifts; our proofs of parts of (D$_{1/2}$) in Section~\ref{deepsec} and the companion chapters do use theta lifts and Hecke operators. Those, with theta lifts on unitary groups, Hecke chains and counts of rational points, are the tools of the cited input.
+
+\emph{What is taken.} Parts of the lemmas (R1) to (R4) of Alp\"oge's construction and the statements behind his Theorem C, listed in Section~\ref{deepsec} and in Table~B of the appendix. The depth of the construction lies among them, and the proof is relative to them. Inside (D$_{1/2}$) we prove the parts listed under Our contribution; several of these have not been checked by a second reader. None of the sources is refereed, and neither is this paper.
+\end{abstract}
+
+\section*{The proof in brief}
+
+The paper proves the Riemann Hypothesis relative to one cited input, Alp\"oge's depth inequality, which we do not prove. In plain terms the argument is this.
+
+\emph{The idea.} Chebyshev bounded the primes by measuring $n!$ in two ways: its size, by Stirling's formula, and its factorisation, by Legendre's formula. We do the same with other numbers, and we do it many times at once.
+
+\emph{Step 1. The hypothesis as positivity.} A function whose reciprocal belongs to Thorin's class of probability laws has no zeros off a half line. For Riemann's function $\xi$ this is exactly the Riemann Hypothesis. So the hypothesis says that one measure is nonnegative, a question on the real line in which no complex zero has to be located (Section~2).
+
+\emph{Step 2. Positivity from a bound on one side.} Take the primes with the weight $1-\psi_d(p)$, for a prime twist $d$, and let $R_d(x)$ be the remainder of their sum against its main term. Landau's theorem turns a bound from above into the absence of zeros: if $R_d(x)\le x^{-1/2+\epsilon}$, then the $L$ functions concerned have no zero to the right of the critical line, unless the twisted $L$ function vanishes at the same point. The large sieve shows that few twists are bad in this way, which removes the exception. A heat flow inside Thorin's class shows that the bound is needed only on windows of scales (Sections~3 and~4).
+
+\emph{Step 3. The twisted Chebyshev inequality.} Replace $n!$ by the derivatives at $0$ of a theta function of an elliptic curve with complex multiplication. They are algebraic integers. Their size is known, because the function is entire of order two. Their divisibility is forced only at the primes inert in the field: by Lubin and Tate for one theta function, and at the larger Frobenius rate for its average over roots of unity (Theorem~\ref{nr:Hq}). Comparing the two, as Chebyshev did, bounds a prime sum that sees only the inert primes, and that is a twisted sum. Every main term cancels: the Stirling terms against each other, and the period against an $L$ value by the formula of Chowla and Selberg. What is left is the remainder $R_d$ (Section~\ref{newresults}).
+
+\emph{Step 4. Depth.} One such comparison gives a bounded remainder, which is Chebyshev's strength and no more. If $m$ families each carry one copy of the remainder and share one budget, Hadamard's inequality for their Gram determinant divides the remainder by $m$. With $m$ about $\sqrt x$ this is the bound of Step 2, and the Riemann Hypothesis follows (Sections~\ref{gram} and~\ref{complete}).
+
+\emph{What is cited.} The existence of $\sqrt x$ such families at every scale. This is the depth input. It is Alp\"oge's, built with theta lifts on unitary groups, Hecke operators and Selmer groups; it is verified in Lean and has not been refereed. Steps 1 to 4 use none of those tools.
+
+\emph{What we weaken.} The depth requirement is weakened substantially. According to the sources, the inequality holds at every large scale $x$, for every twist, with fixed constants and exponents. The deduction here needs it with every constant and exponent free to lose a power of $\log b$, at one integer in each interval $[y,y+y^{3/4}]$, only on windows of scales, and only for a set of twists of exponent one; for a half plane $\re s>1-\eta$ it needs depth $x^\eta$ only, for $X^{3\eta/(1+\eta)-o(1)}$ twists. What is not weakened is the exponent: the Riemann Hypothesis still needs depth $\sqrt x$, and by the converse the inequality at depth $x^\eta$ with $\eta<\frac12$ carries no more than the half plane $\re s>1-\eta$.
+
+\section{Introduction}
+
+A probability law on $[0,\infty)$ is a \emph{generalised gamma convolution} if its Laplace transform is
+\begin{equation}\label{ggc}
+\phi(s)=\exp\Bigl(-b\,s-\int_0^\infty\log\Bigl(1+\frac sz\Bigr)\,\mathcal U(dz)\Bigr),\qquad s\ge0,
+\end{equation}
+with $b\ge0$ and a nonnegative measure $\mathcal U$ on $(0,\infty)$, the \emph{Thorin measure}. The class was introduced by Thorin \cite{thorin} and developed by Bondesson \cite{bondesson}. Such a $\phi$ is analytic and has no zeros in the plane cut along the negative real axis. That one property is the reason the class meets the theory of the zeta function: for Riemann's function $\xi$, whose zeros are symmetric about the critical line, being the reciprocal of a function of the form \eqref{ggc} in a suitable variable is the same as having all zeros on that line.
+
+The Riemann Hypothesis says that one Thorin measure, that of the reciprocal of $\xi(\frac12+\sqrt s)$, is nonnegative, and positivity of this kind is decided on the real line, with no complex zero located (Section~2). The proof has four steps, described in words above; here they are with their references.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item \emph{Positivity} (Section~3, Proposition~\ref{means} and Theorem A): a one sided bound for a smoothed Chebyshev remainder, for all large $x$ or on windows, is carried by a heat flow in Thorin's class to the absence of zeros, by Landau's theorem. The deduction of the Riemann Hypothesis, in case (P), uses Proposition~\ref{means}~(i); Theorem A on windows is used in case (W), for Theorem~\ref{c:weak}, and in the converse of Theorem~\ref{sharp}.
+\item \emph{The deduction} (Section~4): a one sided bound $R_d(x)\le x^{-1/2+\epsilon}$ for the twisted remainders, for one class of prime twists, implies the Riemann Hypothesis.
+\item \emph{The Gram squeeze and the twisted Chebyshev inequality} (Sections~5 and~6): averaging a theta function with complex multiplication over roots of unity gives jets whose size and divisibility match at every non exceptional inert prime, and a three line theorem on Gram determinants turns the match into a bound for the twisted remainder, divided by the depth.
+\item \emph{Depth} (Section~7): with depth $\sqrt x$, supplied by (M$^\flat$), the bound of step 2 follows.
+\end{enumerate}
+
+Step 4 is the only place where the cited input enters, and it enters weakly: on windows of scales, and for a thin set of twists when the target is a half plane $\re s>1-\eta$ with $\eta<\frac12$ (Theorem~\ref{c:weak} and the table after it).
+
+\subsection*{Our minimal findings}
+
+Stated with the least hypothesis in each case, the findings of the paper are these. Here $L=\log b$ is the logarithm of the size parameter of the input, $C\ge1$ is fixed, and the twists are the primes $d\equiv9239\bmod18480$.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item[(F1)] \emph{From primes to zeros, with no depth.} Let $0<\eta\le\frac12$. If, for a set of twists with $X^{3\eta/(1+\eta)-o(1)}$ elements up to $X$, the twisted remainder satisfies, for every $\epsilon>0$, the one sided bound $R_d(x)\le x^{-\eta+\epsilon}$ at one integer $x$ in each interval $[y,y+y^{1-\eta/2}]$, for $y$ in windows $[Y_j,Y_j^{1+\delta}]$, then no Dirichlet $L$ function modulo $18480$ vanishes in $\re s>1-\eta$. For $\eta=\frac12$ this includes the Riemann Hypothesis. (The weak form of (E); Theorem A; Proposition~\ref{anyqdense}.)
+\item[(F2)] \emph{From depth to primes.} Admissible data of depth $m$ at $x$ bound the twisted remainder at $x$ by $\varphi(q_0)L^{2C}/m$, up to a negligible term. So depth $m\ge x^\eta L^{-C}$, at those integers and for those twists only, gives the hypothesis of (F1). (Theorems~\ref{c:tcm} and~\ref{c:weak}; Proposition~\ref{c:robust}.)
+\item[(F3)] \emph{The converse.} If the $L$ functions have no zero in $\re s>1-\eta$, the numerical inequality of depth holds for all admissible data at every depth $m\le x^\eta L^C/C_0$. So depth $x^\eta$ and the half plane $\re s>1-\eta$ are equivalent at the level of exponents. (Theorems~\ref{c:graded} and~\ref{c:converse}.)
+\item[(F4)] \emph{Depth one is proved.} For the jets of a theta function with complex multiplication by the integers of $\mathbb Q(\sqrt{-7})$ (for the other fields of class number one, given the normal form at the inert primes), the twisted Chebyshev inequality holds with every main term matched and error $\frac12j\log\log j+O(j)$. (Theorems~\ref{nr:force}, \ref{nr:Hq} and~\ref{nr:sharp}.)
+\item[(F5)] \emph{The Riemann Hypothesis, relative to one input.} Depth $\sqrt x\,L^{-C}$, in the weak sense of (F2) with $\eta=\frac12$, is supplied by the cited input (M$^\flat$), and with it (F1) gives the Riemann Hypothesis. (Corollary~\ref{c:RH}.)
+\end{enumerate}
+\noindent\emph{Example.} Take $\eta=\frac1{100}$. By (F1) and (F2), the half plane $\re s>0.99$ would follow from depth $x^{0.01}$, up to powers of $L$, for about $X^{0.03}$ of the roughly $X/\log X$ twists up to $X$, at one integer in each interval $[y,y+y^{0.995}]$ of the windows. Take $\eta=\frac18$: the half plane $\re s>\frac78$ would follow from depth $x^{1/8}$ for $X^{1/3}$ twists, at one integer in each interval $[y,y+y^{15/16}]$. For the Riemann Hypothesis, $\eta=\frac12$: depth $\sqrt x$, for a set of twists of exponent one, at one integer in each interval $[y,y+y^{3/4}]$. The table after Theorem~\ref{c:weak} has the other cases.
+
+\noindent (F1) to (F4) rest on no unrefereed cited theorem; the definition of admissible data in (F2) and (F3) is read from the editions of the source. (F5) does rest on one: it is as strong as its input, which is Alp\"oge's and is not proved here. In (F1) the count of twists rests on Proposition~\ref{anyqdense}, added on 8 December and checked by a second reader; Volume III of \cite{book} proves the same count. For $0<\eta<\frac12$, with the older Proposition~\ref{anyq} the same statement holds for sets of twists with $X^{1-(\frac12-\eta)^2/32+\epsilon_0}$ elements.
+
+\subsection*{Five ideas of method}
+
+Apart from its theorems, the paper proposes five ways of looking at the problem. We list them with the work they build on.
+
+\noindent\emph{1. The hypothesis as positivity.} The Riemann Hypothesis holds if and only if the reciprocal of $\xi(\frac12+\sqrt s)$, normalised, is the Laplace transform of a generalised gamma convolution, and its Thorin measure is then $\sum_j\delta_{\gamma_j^2}$ (Proposition~\ref{thorinform}). The theory of Thorin, Bernstein and Bondesson then applies to it (Proposition~\ref{hcm}). This form of the hypothesis is in the first author's earlier preprints \cite{polson17,polson18a,polson18b}; related criteria through infinite divisibility are due to Nakamura \cite{nakamura15} and to Nakamura and Suzuki \cite{nakamurasuzuki}, and through P\'olya frequency functions they come from Schoenberg's theory, whose positivity properties for $1/\xi(\frac12+\sqrt s)$ Sra \cite{sra} studies.
+
+\noindent\emph{2. Chebyshev's two measurements, carried over.} We measure the jets at $0$ of a theta function of an elliptic curve with complex multiplication as Chebyshev measured $n!$: their size is fixed by the order of growth, their divisibility, for the average over roots of unity, by the inert primes, those with $\psi_d(p)=-1$ (Theorem~\ref{nr:Hq}), and the two match in the Stirling term and, through the formula of Chowla and Selberg, in the period (Section~\ref{newresults}). What is left is a twisted prime remainder, and the comparison is the twisted Chebyshev inequality. Comparisons of size with divisibility for integrals of integer polynomials are the method of Gelfond and Schnirelman and of Nair \cite{diamond82,nair,nair82}; the arithmetic of such Taylor coefficients goes back to Hurwitz for the lemniscatic functions and, for modular forms at CM points, is developed in \cite{rvz93}; Larson and Smith \cite{larsonsmith} prove the divisibility of the latter by powers of the primes $p$ with $(\frac{-d}p)\in\{0,-1\}$, the primes that carry the weight $1-\psi_d(p)$. The divisibility of the derivatives of a theta function on a curve with complex multiplication by powers of the inert primes, set against their size, is also in Alp\"oge's note \cite{alpoge}. At depth $m$, a lower bound by divisibility set against an upper bound by size is also the form of the cited input (D$_{1/2}$), our formulation of Alp\"oge's input; what we add there is the reading of that input as the twisted Chebyshev inequality at depth $m$.
+
+\noindent\emph{3. Depth as a scale.} We measure a source of cancellation by its depth, the factor by which it divides the twisted prime remainder. Depth one is Chebyshev's strength and is proved here, for complex multiplication by the integers of $\mathbb Q(\sqrt{-7})$ (Section~\ref{newresults}); depth $\sqrt x$ gives the Riemann Hypothesis; and between the two the exchange rate is exact: depth $x^\eta$ gives the half plane $\re s>1-\eta$ (Theorem~\ref{c:graded}), and that half plane, for the $L$ functions of the twist, gives the inequality of depth $x^\eta$ for all admissible data (Theorem~\ref{c:converse}), so for $\eta\le\frac12$ the two are equivalent at the level of exponents. Partial progress becomes a number. That a power saving in a prime sum corresponds to a zero free half plane, and that Landau's theorem turns a one sided bound into one, is classical \cite{landau,ingham}; the scale of depth, with its two ends, is how we use it.
+
+\noindent\emph{4. Amplification by a shared budget.} The Gram squeeze of Step 4 (Section~\ref{gram}) sets Hadamard's inequality for a Gram determinant against a lower bound for its covolume from divisibility. An analytic upper bound for a determinant against an arithmetic lower bound drives the determinant methods of Bombieri and Pila \cite{bombieripila} and of Heath Brown \cite{hbdet} and Laurent's interpolation determinants \cite{laurent94}; the Gram squeeze uses that comparison to amplify a bound for prime sums.
+
+\noindent\emph{5. The least input.} We ask what the deduction needs, not what the source gives. Theorem~\ref{c:weak} answers it, as (F1) and (F2) state. The count of good twists rests on Heath Brown's large sieve \cite{hb} and belongs to the study of families of $L$ functions, quadratic twists \cite{jutila81} and log free zero density \cite{kowalskimichel}. It changes the target for a source of depth from Alp\"oge's theorem to a much weaker statement.
+
+\subsection*{Our contribution}
+
+The paper proves the Riemann Hypothesis from one cited input, and this version states that input as the existence statement (D$_{1/2}$) of Section~\ref{deepsec}. The mathematics is ours in three layers.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item \emph{From prime sums to the zeros} (Sections 2 to 4): the Thorin form, Theorem A on windows, and the deduction of the Riemann Hypothesis from a one sided bound $R_d(x)\le x^{-1/2+\epsilon}$ at the integers for one class of prime twists, and in fact for much less (Theorem~\ref{c:weak}).
+\item \emph{From algebraic integers to prime sums} (Sections 5 to 7): the twisted Chebyshev inequality with every main term matched, the Gram squeeze, and the identification of the cited input with the twisted Chebyshev inequality at depth $m$; with these, (D$_{1/2}$) implies the Riemann Hypothesis (Theorem~\ref{d:min}).
+\item \emph{Inside the input} (Section~\ref{deepsec}, \cite{chapter7} and \cite{chapter8}): proofs of parts of (D$_{1/2}$). Checked: the normal form, the capped count and the kernel bound at every inert prime; the ramified prime, for the normalised kernel; the exceptional primes; the size of a theta lift, relative to two statements about the construction, (CM) and (Br) of \cite{chapter8}, and the analysis of the seesaw identity; Theorems A and B from their inputs; the finite Bessel sum when the middle block is large, hence the trace bound of Theorem B; a Hecke operator through one theta lift and the bound for one lift at a neighbour, relative to five properties of the theta kernel; the assembly of the congruence input over the primes. Not yet checked by a second reader: the colength bound in every rank (three inputs, through a formula for the central idempotents of Schur algebras, and the averaging map, with a lemma on extreme terms proved by Stepanov's count); the Hecke chain for one tuple of data; a finite analogue of the main term estimate; parts of the link moments, including the kernel bound at one place by Hua's integral; the linear algebra of Ribet's method to first order; Theorem C from six inputs; and the step from one power of a character to $m$ powers.
+\end{enumerate}
+What we take from Alp\"oge's method is parts of the lemmas (R1) to (R4) of Section~\ref{deepsec} and the statements behind his Theorem C; see the subsection on what we take, below, and Table~B of the appendix.
+
+\subsection*{Our contribution to the depth approach, and the tools we use}
+
+Alp\"oge's approach produces many families of algebraic integers that share one budget; we call their number the depth. We do not construct depth. Our contribution is to say what depth is as a statement about primes, how it turns into zero free regions, how little of it is needed, and to prove the case of depth one. In one table:
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{0.30\textwidth}p{0.27\textwidth}p{0.34\textwidth}}
+\hline
+What we prove about depth & Where & Tools\\\hline
+Depth is a Chebyshev inequality for a twisted prime sum, with every main term matched & Propositions~\ref{c:defect}, \ref{c:squeeze}; Theorem~\ref{c:tcm} & Legendre's formula, twisted; the product formula; the formulas of Chowla and Selberg and of Lerch\\
+Depth $m$ divides the remainder by $m$ & Theorem~\ref{sq} (Gram squeeze) & Hadamard's inequality; the covolume of a lattice of algebraic integers\\
+The exchange rate: depth $x^\eta$ gives $\re s>1-\eta$, and depth $\sqrt x$ the Riemann Hypothesis & Theorem~\ref{c:graded}; Corollary~\ref{c:RH} & Landau's theorem; Thorin's class and Bernstein's theorem (Proposition~\ref{thorinform}); the explicit formula\\
+The rate is exact: a zero free half plane gives back the inequality of depth for all admissible data & Theorem~\ref{c:converse}; Corollary~\ref{c:uncond} & the explicit formula for the remainder (Lemma~\ref{c:explicit})\\
+Depth may lose powers of $\log b$ everywhere & Proposition~\ref{c:robust} & bookkeeping of the constants of the input\\
+Only on windows of scales & Theorem A; Lemma~\ref{heat} & a heat flow inside Thorin's class; Bondesson's theorem\\
+Only at one integer in each interval $[y,y+y^{1-\eta/2}]$ & Lemmas~\ref{lip}, \ref{chord} & positivity and convexity of the remainder\\
+Only for $X^{3\eta/(1+\eta)-o(1)}$ prime twists & Theorem~\ref{c:weak}; Proposition~\ref{anyqdense}; Volume III of \cite{book} & Heath Brown's large sieve; the approximate functional equation; Montgomery's method. Elementary variant: Proposition~\ref{elemtwist} (the source's argument)\\
+Depth one is a theorem, over $\mathbb Q(\sqrt{-7})$ & Theorems~\ref{nr:force}, \ref{nr:Hq}, \ref{nr:sharp} & the Fock space of a theta function with complex multiplication; Lubin and Tate; the Kronecker limit formula\\
+Parts of the construction of depth itself & Section~\ref{deepsec}; \cite{chapter7,chapter8} & see the list in the previous subsection and Table~A\\\hline
+\end{tabular}
+\end{center}
+
+\noindent\emph{Our tools and those of the source.} The two parts of the argument use different mathematics, and only the last column is ours.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{0.20\textwidth}p{0.36\textwidth}p{0.36\textwidth}}
+\hline
+ & The source of depth (Alp\"oge, as we read the editions) & This paper (outside Section~\ref{deepsec})\\\hline
+Objects & theta lifts on unitary groups of growing rank; a regular family of twists & one theta function with complex multiplication and its jets; laws in Thorin's class\\
+Integrality & Selmer groups and Galois cohomology; Hecke chains; Ribet's method & Lubin and Tate at inert primes; no Selmer groups\\
+Size & seesaw identities; counts of rational points; archimedean estimates of spanning & the Fock space of an entire function of order two; Chowla and Selberg for the period\\
+Combining copies & the star inequality & the Gram squeeze, by Hadamard's inequality\\
+From primes to zeros & Landau's lemma over the twists & the Thorin form, a heat flow in Thorin's class, Landau's theorem; windows and thin sets of twists by convexity and the large sieve\\
+What it yields & depth $\sqrt x$, at every scale, for every twist & depth one; and the proof that depth $x^\eta$, on windows, for a thin set of twists, suffices for $\re s>1-\eta$\\\hline
+\end{tabular}
+\end{center}
+The column on the source is our reading of accounts that are not refereed. The column on this paper does not reach depth beyond one.
+
+\noindent\emph{What is not ours.} The existence of the $m$ families with a shared budget for $m$ a power of $x$: this is the cited input, taken from Alp\"oge through parts of the lemmas (R1) to (R4) and the statements behind his Theorem C. Nothing in the table supplies it. The results of 8 December (Propositions~\ref{elemtwist} and~\ref{anyqdense} and the present form of Theorem~\ref{c:weak}) were checked by a second reader on 8 December; Volume III of \cite{book} has the count of Proposition~\ref{anyqdense} and, with a smaller saving, the argument of Proposition~\ref{elemtwist}. Of the table, Lean checks the deduction from (M$^\flat$) to the Riemann Hypothesis and the Gram squeeze, as described under Formal checks.
+
+\subsection*{The technique: the twisted Chebyshev inequality}
+
+Chebyshev bounded the primes by measuring one integer, $n!$, in two ways: its size by Stirling's formula and its factorisation by Legendre's formula. Gelfond and Schnirelman in 1936 \cite{gelfond}, and Nair from 1982 \cite{nair}, replaced $n!$ by integrals of polynomials with integer coefficients that are small on $[0,1]$; Pritsker \cite{pritsker} extended their method to polynomials in many variables and connected it to weighted capacity. All of these methods are untwisted: they see every prime, they bound $\psi(x)$ itself, and they stop at constants, since the Gelfond, Schnirelman and Nair method can never give more than $\psi(N)>0.86N$ \cite{gsnlimit}.
+
+Our inequality is of a different kind. The integers are replaced by \emph{algebraic} integers, the jets of a theta function with complex multiplication by $K$, and the factorisation of $n!$ by their divisibility at the primes of $K$. Three features distinguish it.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item \emph{The twist comes from arithmetic, not from characters.} The divisibility of the jets that we use is the one forced at the primes inert in $K$ and at the ramified prime $d$, at the Frobenius rate given by Lubin and Tate; so the product formula singles out the primes with $\chi_K(p)=-1$, and the inequality is a Chebyshev inequality for a twisted prime sum, obtained without writing down a character sum.
+\item \emph{Every main term is matched.} The size, from the Fock space of an entire function of order two, is $\frac12\log j!$ plus a term in the period; the divisibility is $\frac12\log j!$ plus a twisted constant. The Stirling terms cancel, and the period cancels against $\frac{L'}L(1,\chi_K)$ by the formula of Chowla and Selberg. Chebyshev's and Gelfond and Schnirelman's methods match only the leading term.
+\item \emph{It has a depth.} Because every main term is identified, $m$ such families sharing one budget divide the remainder by $m$, through the Gram squeeze; at depth $x^\eta$ the inequality gives the zero free half plane $\re s>1-\eta$, and at depth $\sqrt x$ the Riemann Hypothesis. We do not construct such families: they are what the cited input provides.
+\end{enumerate}
+As a statement about primes at depth one the inequality is not new (Mertens's theorem in progressions gives its left side); what we offer is the method, and the fact that it scales with depth.
+
+\noindent\emph{The inequality at depth one.} For $n!$, Stirling gives $\log n!\approx n\log n-n$ and Legendre gives $v_p(n!)\approx n/(p-1)$. Take a theta function of an elliptic curve with complex multiplication by an imaginary quadratic field $K$, for instance $y^2+xy=x^3-x^2-2x-1$ over $\mathbb Q(\sqrt{-7})$. Its $j$th derivative at $0$ is an algebraic integer, and we measure it in the same two ways. Its size is at most about $\frac12\log j!+\frac j2\log(2\tau)$, since the function is entire of order two, with $\tau$ given by the period (Lemma~\ref{nr:focklem}). Its own divisibility at a prime $p$ inert in $K$ is only the rate of Lubin and Tate, but its average $H_q$ over the $q$th roots of unity, of type $q\tau$, has divisibility at least $v_p(j!)-\frac j{p^2-1}$, the Frobenius rate, at every inert $p$ not exceptional for $q$, and at split primes nothing is forced (Theorem~\ref{nr:Hq}). The product formula then gives
+\[
+\sum_{p\ \mathrm{inert}}\Bigl(v_p(j!)-\frac j{p^2-1}\Bigr)\log p\ \le\ \tfrac12\log j!+\tfrac j2\log(2\tau)+\tfrac12j\log\log j+O(j),
+\]
+a Chebyshev inequality twisted by $\chi_K$, since only the primes with $\chi_K(p)=-1$ appear. They are half of all primes, so the left side is $\frac12\log j!$ plus a constant times $j$ that contains the twisted sum $\sum\chi_K(p)\log p/p$ cut at $j$ (Proposition~\ref{nr:CK}). The main terms match in the Stirling term and in the period: $\frac12\log j!$ cancels, and the formula of Chowla and Selberg fixes the period so that the transcendental parts of the terms in $j$ cancel, leaving an elementary constant (Corollary~\ref{nr:gap}). What is left is the twisted prime remainder against a small budget; at a dyadic level the leftover error is $\frac12j\log\log j+O(j)$ (Theorem~\ref{nr:sharp}). At depth one this has Chebyshev's strength. Its value is that every main term is identified, so only the remainder is left to pay for.
+
+\noindent\emph{Depth.} If $m$ such objects each carry one copy of the remainder but share one budget, the Gram squeeze of Section~\ref{gram} divides the remainder by $m$. With $m\ge\sqrt x$ this is the weak form of (E), and the deduction of Section~4 gives the Riemann Hypothesis. Depth $m\ge x^\eta$ already gives $\re s>1-\eta$.
+
+\noindent\emph{Where depth enters, and where it does not.} The deduction of the Riemann Hypothesis from the one sided twisted bound uses no depth: it is Landau's theorem and a density theorem. Depth enters only as the source of the bound. At $\eta=\frac18$ the bound also follows, by Theorem~\ref{c:converse}, from the half plane $\re s>\frac78$ of \cite{oai26a} (Lean, unrefereed); the chain then returns the half plane it started from, so this case is a check of consistency, not a second source of the bound.
+
+\subsection*{What we take from Alp\"oge}
+
+The two tables in the appendix, after the bibliography, list every step of the proof: Table~A what is ours, Table~B what is still taken.
+We depend on Alp\"oge's work through parts of the lemmas (R1) to (R4), stated in full in Section~\ref{deepsec}, and through the statements behind his Theorem C; everything else is proved in this paper or in its companion chapters from classical published theorems. We take no theorem on zeros and not the inequality (E); the statement (M) and the constants of Section~\ref{complete} are read from the statements of the Lean edition, as the source map records. We should be plain that these parts are not small: the depth of the construction lies among them (Section~\ref{deepsec}), and we do not know in which. What the tables show is where the dependence on Alp\"oge's work lies, in parts of lemmas inside his construction and in the statements behind his Theorem C; the route from these to the Riemann Hypothesis is proved in this paper.
+
+\subsection*{The one input}
+
+\emph{In this version} the input is stated as the existence statement (D$_{1/2}$) of Section~\ref{deepsec}, of which (M$^\flat$) below is the conclusion drawn by the Gram squeeze; Theorem~\ref{d:min} proves the Riemann Hypothesis from (D$_{1/2}$), and Section~\ref{deepsec} reports which parts of (D$_{1/2}$) we prove.
+
+
+Fix $q_0=18480=2^4\cdot3\cdot5\cdot7\cdot11$, so $\varphi(q_0)=3840$, and a prime $d\equiv9239\bmod18480$; here $9239=q_0/2-1$ is prime, and the congruence says $d\equiv7\bmod16$ and $d\equiv-1$ modulo $3$, $5$, $7$ and $11$, so $2$ splits in $K=\mathbb Q(\sqrt{-d})$. (M$^\flat$), stated in Section~\ref{complete}, asks for admissible data of depth $m\ge\sqrt x$, up to fixed powers of $L=\log b$, with $m\,\mathrm{rem}\le faL^C$ for the twisted remainder $\mathrm{rem}$ at the scale $x$. It is weaker than Alp\"oge's (M) in three ways: one class of twists, integers only, and every constant and exponent up to a fixed power of $L$; like (M), it bounds the remainder from above only. Its content is that the data exist as arithmetic objects, theta lifts on a definite unitary group; read with the data free it would only restate the bound it gives. In Section~\ref{complete} we show that (M$^\flat$) has the shape of the twisted Chebyshev inequality at depth $m$, for a residue class: the divisibility asked of the data is the twisted Legendre sum $\sum\Lambda_K(n)\lfloor y/n\rfloor$, which is twice our inert sum (Lemma~\ref{c:legendre}); the size charged is $\log y!+y\log(M/\Omega)$, twice our Fock bound; the normalisation of the period $\Omega$ in the data cancels the twisted constant $\frac{L'}L(1,\chi_K)$, as the period does in the formula of Chowla and Selberg (Lemma~\ref{c:match}); and the remainder is the twisted defect (Proposition~\ref{c:defect}). So the single input has the shape of our own inequality, carried to depth $m$, for a residue class.
+
+\emph{Sources.} (M$^\flat$) is Alp\"oge's \cite{alpoge}. In fact the stronger (M) follows from statements formally verified in the Lean editions \cite{sernau}: in the compact edition from \texttt{exists\_data}, \texttt{Data.remainder\_eq} and \texttt{star\_inequality}, as Volume III of \cite{book} records; Section~\ref{complete} gives the source map. Our proof does not depend on running the project. (M) also follows from Seo's written account \cite{seo}, which is AI assisted. Our account (Volume III of \cite{book}) derives (M) from eleven inputs and further statements of the Lean edition, which it lists with the declarations they match; so, as we give it, the argument for (M) rests on formally verified statements of \cite{sernau}, classical theorems and our proofs. Our account compresses Seo's proofs and has not been refereed; none of these sources has been refereed, and matching a Lean statement to prose is a human reading. Precisely, neither Alp\"oge's note \cite{alpoge} nor the Lean editions \cite{sernau} have been refereed. Many written guides to the Lean editions now exist and are indexed in \cite{guides}; they are expositions, and none is refereed or an independent verification. We used one of them, \cite{bolan}, to compare our reading of the count of frames. Two constants of earlier versions were corrected; the corrected values are those of the edition's statements (Section~\ref{complete}, after Theorem~\ref{c:tcm}). The companion chapter \cite{chapter8} derives the star inequality from the statements of the three theorems and two further statements of the edition, and both halves of Theorem A (the size of the chain and the index) from named inputs, with the two cancellations of the size side proved. Volume III of \cite{book} has the earlier deductions of Theorem A from its inputs and of Theorem B from its moments. For the unconditional depth of Corollary~\ref{c:uncond} the paper uses the zero free region of Vinogradov and Korobov \cite{walfisz}; elsewhere it uses no zero free region beyond the classical one, through the prime number theorem for Dirichlet $L$ functions \cite{mv}.
+
+\noindent\emph{How much weaker (M$^\flat$) is than Alp\"oge's theorem.} According to the sources, Alp\"oge's depth inequality (M) holds for every $q_0$ and every prime $d$ of the notation of Section~\ref{complete}, at every large scale $x$, with the exponents of (M). Our deduction uses one class of twists, $d\equiv9239\bmod18480$; it allows every constant and exponent to lose a fixed power of $\log b$ (Proposition~\ref{c:robust}); it needs only a thin set of twists and sparse scales on windows, as in (F1) and (F2) above (Theorem~\ref{c:weak}); and it is graded, depth $x^\eta$ giving $\re s>1-\eta$ (Theorem~\ref{c:graded}). Each weakening is proved here.
+This weakened input is still the one statement we cite, and it is not implied by our methods: by Theorem~\ref{c:converse} its numerical content is a zero free strip, and the companion notes state results for the complete twisted constants and not the remainder cut at one scale.
+
+\emph{No Selmer groups.} Our own arguments use no Selmer groups and no Galois cohomology: the deduction, the twisted Chebyshev inequality, the squeeze, the arguments of the companion notes for twisted constants (where the integrality of Hecke values comes from Katz numbers at CM points), and every part of the source that our account writes out. Selmer groups enter only inside the cited (M$^\flat$), in Alp\"oge's regular family of twists (Lean: \texttt{exists\_isRegularFamily}, input C4 of our account in Volume III of \cite{book}).
+
+\emph{Formal checks.} Seven Lean~4 files are deposited with this paper on GitHub and Zenodo; they are built on Mathlib, and each compiles (Lean v4.35.0, Mathlib commit 56a00585) using only the standard axioms propext, Classical.choice and Quot.sound. Two of them, ShortProof and Bridge, check the deduction; they are built on the readable edition of \cite{sernau} (commit 72fead1). ShortProof checks that the edition's form of (M) implies (M$^\flat$) with $C=12$, Proposition~\ref{c:robust} as stated, and that (M$^\flat$) for every $\epsilon\in(0,\frac1{100})$ implies Mathlib's statement of the Riemann Hypothesis; for the last step it uses the edition's one sided criterion, Landau's lemma over the twists by $\psi_d$, and not Corollary~\ref{liuform}. Bridge takes the last step through our own statements: with $\lambda_d$, $Z$, $Z_d$, $m$, $m_d$ and $R_d$ defined as in the Notation ($c_d$ as the real part of its defining number, which is real, a fact not formalised), it proves that $R_d$ is the remainder of the edition, Proposition~\ref{means}~(i) for $k=0$, the left inequality of Lemma~\ref{lip} for $k=0$, and Corollary~\ref{liuform} for $\Theta=\frac12$ in case (P) with $k=0$, and it derives from (M$^\flat$), along the proof of Corollary~\ref{c:RH}, its conclusion that no $L(s,\chi)$, $\chi$ modulo $18480$, vanishes in $\re s>\frac12$, and the Riemann Hypothesis. In Bridge, the content of Lemma~\ref{rand}~(iii) and~(iv) (the continuation of $\widehat R_d$ and its residues) and Landau's theorem are lemmas of the edition, and the prime $d$ of the class whose $Z_d$ has no zero in the box is taken from the edition in place of Proposition~\ref{anyq}; not formalised are Theorem A on windows, Lemma~\ref{heat}, case (W), Theorem~\ref{c:weak}, Propositions~\ref{anyq}, \ref{elemtwist} and~\ref{anyqdense}, the means with $k\ge1$, Proposition~\ref{means}~(ii), Lemma~\ref{lip} beyond its left inequality for $k=0$, and the input (M) itself, which is taken from the edition and has not been refereed; Corollary~\ref{c:RH} does not use Theorem A, Lemma~\ref{heat}, case (W) or the means with $k\ge1$. The statement verified is therefore that (M$^\flat$) implies the Riemann Hypothesis, by the route Proposition~\ref{c:robust}, $(\mathrm E_{1/2})$ in case (P), Proposition~\ref{means}~(i), Corollary~\ref{liuform}, with the continuation of $\widehat R_d$, Landau's theorem and the prime $d$ whose $Z_d$ has no zero in the box taken from the edition. The other five files are GramSqueeze, RamanujanSystem, SevenPoints, SharedBudget and BoundaryCircle. GramSqueeze concerns this paper: it checks the product formula step and Theorem~\ref{sq} exactly as stated, and Proposition~\ref{c:squeeze} from its covolume bound, with the hypotheses $B\ge0$, $\delta\ge0$, $\frac12d_T\le n\le d_T$ and $\mathrm{main}\ge0$ that its proof uses (Hadamard's step is not formalised). The other four concern results in Volume III of \cite{book}: Ramanujan's system and Chazy's equation, the seven CM points, the shared budget at $s=1+\delta$, and the zeros on the boundary circle. The proof does not depend on these five files.
+
+\emph{What is ours.} The Thorin form, Theorem A, the deduction from the weak form of (E), the Gram squeeze, the twisted Chebyshev inequality with its error $\frac12j\log\log j+O(j)$, and the passage from (M$^\flat$) to the Riemann Hypothesis are proved here. So is the converse: read as a numerical inequality, (M$^\flat$) at depth $x^\eta$ is equivalent to a zero free half plane $\re s>1-\eta$, and unconditionally it holds at depth $\exp(c(\log x)^{3/5}(\log\log x)^{-1/5})$ (Theorems~\ref{c:graded} and~\ref{c:converse}, Corollary~\ref{c:uncond}). For complete $L$ values the unpublished companion note \cite{owndepth}, which has not been refereed, states both halves of depth, integrality one copy per lift and size shared with a defect a power of $\log m$, for the twisted constant $\log L(1,\chi_K)$ of the imaginary quadratic fields $K$ of class number one, and of the others subject to Coleman's estimates, which it does not check. What is missing is the cut of the twisted sum at a scale $x$: at $s=1$ the family has integrality and sharing, at $s=1+1/\log x$ it has sharing and a smoothed cut but no integrality, and, by the bounds stated in \cite{owndepth} and collected in \cite{mindepth}, copies, orders of higher conductor and formal groups of larger height do not supply the cut. What we do not have is depth itself: in one variable, and in rank one, every construction we know pays its budget once per copy, and a chain of $m$ lifts needs a group of rank at least $m$. The companion note \cite{owndepth} states these limits and the sharing of size along a chain of CM lifts, and that the restriction step of the source works at every rank between $m$ and $b^{1/9}$, while the integrality at the level prime needs a source rank of about $x$; the rank $x^5$ of the source is forced only by the archimedean estimates of its spanning step, and, according to \cite{mindepth}, a closer accounting of those estimates would bring it to about $x^{7/2}$. None of these statements is refereed or used here.
+
+\emph{Inputs.} One cited inequality, (M$^\flat$), Alp\"oge's \cite{alpoge}, as above, and in fact less: Theorem~\ref{c:weak} needs it only for a set of prime twists $d$ with $X^{1-o(1)}$ elements up to $X$, and for each only at one scale in every interval $[y,y+y^{3/4}]$ with $y$ in windows $[Y_j,Y_j^{1+\delta}]$. Classical theorems: Bernstein's, Landau's \cite{landau}, Bondesson's and Thorin's \cite{thorin}; the explicit formula and the prime number theorem for Dirichlet $L$ functions \cite{mv}; Rosser and Schoenfeld's bound \cite{rs}; P\'olya and Vinogradov; Linnik \cite{linnik}; Brun and Titchmarsh \cite{mv}; Heath Brown's large sieve and density theorem \cite{hb}; the approximate functional equation \cite{ik}; Zhao's constant \cite{zhao}; the zero free region of Vinogradov and Korobov \cite{walfisz}; Chebotarev's density theorem, the main theorem of complex multiplication, Lubin and Tate \cite{lt}, the Kronecker limit formula, and the formulas of Chowla and Selberg \cite{cs}, Lerch \cite{lerch}, and Frobenius and Stickelberger \cite{fs}. Everything else is proved here. A few statements are marked \emph{computed}; they are numerical illustrations and are used in no proof. Further results, open problems and the radius theory of Ramanujan's system are in \cite{book}.
+
+\emph{Other accounts of the source.} Several expositions of the Lean developments behind (M$^\flat$) are public: Bolan's manuscript \cite{bolan}, Jin's account of the compact version \cite{jin}, Nelson's workbook \cite{nelson}, Simkin's prose edition \cite{simkin} and Wang's monograph \cite{wang}. Each follows one of the Lean editions \cite{sernau}; none is refereed, and none is an independent proof of the depth inequality. We have used them as maps and name them where we did.
+
+\subsection*{Notation}
+
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item $\Lambda$ is von Mangoldt's function, $\gamma_{\mathrm E}$ is Euler's constant, $x\ge1$ is real and $h=\log x$. Zeros of $\zeta$ in the critical strip are $\rho$; under the Riemann Hypothesis $\rho=\frac12\pm i\gamma_j$ with $\gamma_j>0$.
+\item $\xi(s)=\frac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$, and $W=\sum_\rho\dfrac{1}{\rho(1-\rho)}=2+\gamma_{\mathrm E}-\log4\pi=0.0461914$.
+\item In \eqref{ggc}, and wherever $\xi$ is evaluated at $\frac12+\sqrt{s}$, $s\ge0$ is the Laplace variable of a law on $[0,\infty)$. Elsewhere $s$ is the complex variable of $\zeta$ and the $L$ functions.
+\item $q$ is a modulus with $8\mid q$, and $\varphi=\varphi(q)$. $d$ is a prime in a fixed reduced class modulo $q$ with $d\equiv7\bmod8$, and $\psi_d=(\cdot/d)$.
+\item $Z(s)=(s-1)\prod_{\chi\bmod q}L(s,\chi)$ and $Z_d(s)=\prod_{\chi\bmod q}L(s,\chi\psi_d)$. For a point $\rho$, $m(\rho)$ and $m_d(\rho)$ are the orders of vanishing of $Z$ and $Z_d$ at $\rho$.
+\item The weights and the remainder are
+\begin{align*}
+\lambda_d(n)&=\mathbb I\{n\equiv1\bmod q\}\,\Lambda(n)\,\bigl(1-\psi_d(n)\bigr),\\
+R_d(x)&=\sum_{n\le x}\lambda_d(n)\Bigl(\frac1n-\frac1x\Bigr)-\frac{\log x}{\varphi}-c_d,
+\end{align*}
+with $c_d=(D_d(1)-1)/\varphi$ and $D_d=Z_d'/Z_d-Z'/Z$.
+\item The \emph{classical case} is $q=1$ without twist: $\lambda=\Lambda$, $Z=(s-1)\zeta$, $Z_d=1$, $c=-1-\gamma_{\mathrm E}$, and the remainder is written $R(x)=\sum_{n\le x}\Lambda(n)(\frac1n-\frac1x)-\log x+1+\gamma_{\mathrm E}$.
+\end{itemize}
+
+\section{Thorin measures and the reciprocal \texorpdfstring{$\xi$}{xi} function}
+
+The following form of the hypothesis is in the first author's earlier preprints \cite{polson17,polson18a,polson18b}.
+
+\begin{proposition}[Thorin form of the hypothesis]\label{thorinform}
+The Riemann Hypothesis holds if and only if
+\[
+s\ \longmapsto\ \frac{\xi(\frac12)}{\xi\bigl(\frac12+\sqrt{s}\bigr)}
+\]
+is the Laplace transform of a generalised gamma convolution. Its Thorin measure is then $\mathcal U=\sum_{j}\delta_{\gamma_j^2}$, with $b=0$.
+\end{proposition}
+
+\begin{proof}
+By Hadamard's product and the symmetry of the zeros, $\xi(\frac12+w)/\xi(\frac12)=\prod_\rho\bigl(1-w/(\rho-\frac12)\bigr)$, the product taken over pairs $\rho$, $1-\rho$; it is an even function of $w$. Under the hypothesis it equals $\prod_j(1+w^2/\gamma_j^2)$, and with $s=w^2$ its reciprocal is $\exp\bigl(-\sum_j\log(1+s/\gamma_j^2)\bigr)$, which is \eqref{ggc}. Conversely, suppose the reciprocal agrees on $s>0$ with a function of the form \eqref{ggc}. That function is analytic in the cut plane, so the two agree there. But a zero $\rho=\frac12+w_0$ off the line, taken with $\re w_0>0$, has $w_0^2$ off the negative real axis, and gives a pole at $s=w_0^2$ on the principal branch.
+\end{proof}
+
+\begin{proposition}[A criterion on the real line]\label{hcm}
+Let $\phi(s)=\xi(\frac12)/\xi(\frac12+\sqrt{s})$ for real $s>0$. The Riemann Hypothesis holds if and only if, for every $u>0$, the function
+\[
+y\ \longmapsto\ \phi(uv)\,\phi(u/v),\qquad y=v+\frac1v\ \ge2,
+\]
+is completely monotone. Only the values of $\xi$ on the real half line to the right of $\frac12$ enter.
+\end{proposition}
+
+\begin{proof}
+By Bondesson's theorem \cite[Theorem 5.4.1]{bondesson}, a function $\phi$ on $(0,\infty)$ with $\phi(0+)=1$ is the Laplace transform of a generalised gamma convolution if and only if it has this property, called hyperbolic complete monotonicity. Apply Proposition~\ref{thorinform}. For one atom, $\phi(s)=(1+s/z)^{-1}$ gives $\phi(uv)\phi(u/v)=\bigl(1+u^2/z^2+(u/z)\,y\bigr)^{-1}$, completely monotone in $y$; products and limits preserve the property.
+\end{proof}
+
+So the hypothesis says that a certain measure is nonnegative. To use this one must recognise Thorin measures from the prime side, where what is known to be nonnegative is the L\'evy measure $\sum_n\frac{\Lambda(n)}{n^\alpha\log n}\delta_{\log n}$, $\alpha>1$, of $\log\zeta(\alpha+\cdot)$.
+
+\begin{lemma}[The $2\sin^2$ lemma]\label{sinlemma}
+For $x>0$ and $w>0$,
+\begin{equation}\label{sin}
+e^{-wx}+wx-1=\int_0^\infty\log\Bigl(1+\frac{w^2}{z}\Bigr)\,\kappa_x(z)\,dz,\qquad
+\kappa_x(z)=\frac{x}{2\pi\sqrt{z}}\;2\sin^2\Bigl(\frac{x\sqrt{z}}2\Bigr)\ \ge0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $z=t^2$. The right side is $\frac x\pi\int_0^\infty\log(1+w^2/t^2)(1-\cos xt)\,dt$. Integrate by parts, with $\int(1-\cos xt)dt=t-\frac{\sin xt}{x}$ and $\frac{d}{dt}\log(1+w^2/t^2)=-\frac{2w^2}{t(t^2+w^2)}$; the boundary terms vanish. This gives
+\[
+\frac{2w^2}{\pi}\int_0^\infty\frac{xt-\sin xt}{t\,(t^2+w^2)}\,dt=\frac{2w^2}{\pi}\Bigl[\frac{\pi x}{2w}-\frac{\pi}{2w^2}\bigl(1-e^{-wx}\bigr)\Bigr]=wx-1+e^{-wx}.\qedhere
+\]
+\end{proof}
+
+The left side of \eqref{sin} is the compensated exponential of the L\'evy and Khintchine formula; the right side is a Thorin integral in the variable $s=w^2$. So the lemma converts a L\'evy measure $\nu$ into a Thorin density $\int\kappa_x(z)\,\nu(dx)$, and because $\kappa_x\ge0$ it preserves positivity.
+
+\begin{corollary}[To the right of one]\label{right}
+For $\alpha>1$ and $w>0$,
+\[
+\frac{\zeta(\alpha)}{\zeta(\alpha+w)}\,\exp\Bigl(w\,\frac{\zeta'}{\zeta}(\alpha)\Bigr)=\exp\Bigl(-\int_0^\infty\log\Bigl(1+\frac{w^2}{z}\Bigr)u_\alpha(z)\,dz\Bigr),
+\quad u_\alpha(z)=\sum_n\frac{\Lambda(n)}{n^\alpha\log n}\,\kappa_{\log n}(z)\ge0 .
+\]
+In the variable $t=\sqrt{z}$ the density is $\frac1\pi\bigl[-\frac{\zeta'}{\zeta}(\alpha)+\re\frac{\zeta'}{\zeta}(\alpha+it)\bigr]$.
+\end{corollary}
+
+\begin{proof}
+Apply \eqref{sin} with $x=\log n$ to $\log\zeta(s)=\sum_n\frac{\Lambda(n)}{\log n}n^{-s}$ and sum; all terms are nonnegative. For the last claim, $\sum_n\Lambda(n)n^{-\alpha}(1-\cos(t\log n))$ is the bracket.
+\end{proof}
+
+This is the positivity $-\frac{\zeta'}\zeta(\alpha)\ge-\re\frac{\zeta'}\zeta(\alpha+it)$, the model of the inequality $3+4\cos\theta+\cos2\theta\ge0$ of the classical zero free region, read as a statement that a Thorin density is nonnegative. The same holds for any nonnegative weights; in $\lambda_d$ the factor $1-\psi_d(n)$ is there to make the L\'evy measure nonnegative. Proposition~\ref{thorinform} says where positivity is to be found, at the centre and for $\xi$; the next section finds it on the prime side.
+
+\section{The sharp Chebyshev inequality}
+
+Chebyshev obtained the first bounds of the right order for the primes from the identity $\log\lfloor x\rfloor!=\sum_{n\le x}\Lambda(n)\lfloor x/n\rfloor$ and the fact $\Lambda\ge0$. The remainder $R_d$ of the Notation is his sum with the integer part smoothed: $x\sum_{n\le x}\lambda_d(n)(\frac1n-\frac1x)=\sum_{n\le x}\lambda_d(n)(\frac xn-1)$. Its first property is probabilistic.
+
+\begin{lemma}[Random evaluation]\label{rand}
+Let $a_d(y)=\sum_{n\le y}\lambda_d(n)/n-(\log y+D_d(1))/\varphi$, $y>0$, be the Mertens remainder of the weights, and let $U$ be uniform on $(0,1)$. Then:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(i)] $R_d(x)=\E\,a_d(xU)$, and $R_d(x)=O(1+\log x)$;
+\item[(ii)] $R_d$ is continuous and $|R_d(x)-R_d(y)|\le C\,(x-y)/y$ for $1\le y\le x\le2y$;
+\item[(iii)] for $\re s>1$,
+\[
+\widehat R_d(s):=\int_1^\infty R_d(x)\,x^{-s}\,dx=\frac{1}{s(s-1)}\sum_n\frac{\lambda_d(n)}{n^s}-\frac{1}{\varphi(s-1)^2}-\frac{c_d}{s-1};
+\]
+\item[(iv)] $\widehat R_d$ is meromorphic in $\re s>0$ and regular at $s=1$, and for $\rho\ne1$
+\[
+\operatorname*{Res}_{s=\rho}\widehat R_d=\frac{m_d(\rho)-m(\rho)}{\varphi\,\rho\,(\rho-1)} .
+\]
+\end{itemize}
+The same holds in the classical case with $m_d=0$.
+\end{lemma}
+
+\begin{proof}
+(i) $\PP(U\ge n/x)=1-n/x$ and $\E\log(xU)=\log x-1$; and $\sum_{n\le x}\Lambda(n)/n=O(\log x)$. (ii) The term of index $n$ vanishes at $x=n$, so $R_d$ is continuous, and between integers $R_d'(x)=x^{-2}\bigl(\sum_{n\le x}\lambda_d(n)-x/\varphi\bigr)=O(1/x)$. (iii) $\int_n^\infty(\frac1n-\frac1x)x^{-s}dx=n^{-s}/(s(s-1))$. (iv) By orthogonality of characters $\sum_n\lambda_d(n)n^{-s}=\frac1\varphi D_d(s)+\frac{1}{\varphi(s-1)}$, with simple poles of residue $(m_d(\rho)-m(\rho))/\varphi$. Near $s=1$ it is $\frac{1}{\varphi(s-1)}+\frac{D_d(1)}{\varphi}+O(s-1)$, and $\frac{1}{s(s-1)}=\frac{1}{s-1}-1+\cdots$, so the polar part of the first term is $\frac{1}{\varphi(s-1)^2}+\frac{c_d}{s-1}$, which cancels.
+\end{proof}
+
+For an integer $k\ge1$ let $V_k$ have density $k(1-v)^{k-1}$ on $(0,1)$, put $V_0=1$, and put $R_d^{(k)}(x)=\E\,R_d(xV_k)$, where $R_d(y)=-(\log y)/\varphi-c_d$ for $0<y<1$. Put $\mu_k(s)=\E\,V_k^{s-1}=k!\,\Gamma(s)/\Gamma(s+k)$; it has no zeros, it is positive on $(0,\infty)$, and its poles are at $0,-1,\dots,1-k$.
+
+\begin{thmA}[positivity, on windows]
+Let $0<\beta<1$, $C>0$, $\delta>0$, $k\ge0$, $Y_j\to\infty$, and let $d$ be a prime in the class. Suppose
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(a)] $R_d^{(k)}(x)\le C\,x^{\beta-1}$ for all $x\in[Y_j,Y_j^{1+\delta}]$ and all $j$, and
+\item[(b)] $m_d(\sigma)\le m(\sigma)$ for every real $\sigma\in(\beta,1)$; for instance, $Z_d$ has no real zero in $(\beta,1)$.
+\end{itemize}
+Then $m(\rho)=m_d(\rho)$ for every $\rho$ with $\re\rho>\beta$. The same holds with the bound from below, $R_d^{(k)}(x)\ge-C\,x^{\beta-1}$ on the windows, and (b) reversed, $m(\sigma)\le m_d(\sigma)$. In the classical case (b) is void and the conclusion is that $\zeta$ has no zeros in $\re s>\beta$.
+\end{thmA}
+
+Call $\rho$ \emph{exceptional} if $m(\rho)\ne m_d(\rho)$, and put $c_\rho=(m(\rho)-m_d(\rho))/(\varphi\rho(1-\rho))$.
+
+\begin{lemma}[Heat flow expansion]\label{heat}
+Let $k\ge0$, $0<\kappa<\frac18$, $h\ge1$, $x=e^h$, $s_0=\sqrt{\kappa h}$, and let $T$ be a standard Gaussian. Then
+\[
+\E\bigl[e^{h+s_0T}R_d^{(k)}(e^{h+s_0T})\bigr]=\sum_{\rho}c_\rho\,\mu_k(\rho)\,e^{\lambda_\rho h}+O\bigl((1+h)^2\bigr),\qquad\lambda_\rho=\rho+\tfrac\kappa2\rho^2,
+\]
+the sum over the exceptional $\rho$ with $0<\re\rho<1$, absolutely convergent, and the constant depending on $q,d,k,\kappa$ only.
+\end{lemma}
+
+\begin{proof}
+\emph{The representation.} Let $F(u)=\sum_n\lambda_d(n)(\frac un-1)_+$ and $D(s)=\sum_n\lambda_d(n)n^{-s}$. Since $\frac1{2\pi i}\int_{(2)}y^s\frac{ds}{s(s-1)}=(y-1)_+$ for $y>0$, $F(u)=\frac1{2\pi i}\int_{(2)}D(s)u^s\frac{ds}{s(s-1)}$ for every $u>0$, and $uR_d(u)=F(u)-\frac{u\log u}\varphi-c_du$ for every $u>0$: for $u\ge1$ by definition, for $u<1$ because $F(u)=0$. Let $V=V_k$ be independent of $T$ and $x'=xe^{s_0T}$. Then $x'R_d^{(k)}(x')=\E_V[V^{-1}x'VR_d(x'V)]$, and $\E[V^{-1}(x'V)^s]=\mu_k(s)x^se^{s_0^2s^2/2}$ for $\re s>0$. Everything is absolutely integrable on $\re s=2$, so by Fubini
+\[
+\E[x'R_d^{(k)}(x')]=\frac1{2\pi i}\int_{(2)}G(s)\,ds-\E\Bigl[\frac{x'(\log x'+\mu_k'(1))}\varphi+c_dx'\Bigr],\quad G(s)=\frac{D(s)\mu_k(s)x^se^{s_0^2s^2/2}}{s(s-1)},
+\]
+using $\E\log V=\mu_k'(1)$.
+
+\emph{The contour.} By orthogonality $\varphi D(s)=\sum_{\chi\bmod q}\bigl(-\frac{L'}L(s,\chi)+\frac{L'}L(s,\chi\psi_d)\bigr)$, which has a simple pole at $1$ from the principal character and residue $m_d(\rho)-m(\rho)$ at each $\rho\ne1$. Each $L'/L$ is the logarithmic derivative of a primitive $L$ function times finitely many Euler factors $1-\eta(p)p^{-s}$, $p\mid qd$. For $-\frac12\le\sigma\le2$ there are heights $T_n\in[n,n+1]$ with $|\frac{L'}L(\sigma\pm iT_n)|\ll\log^2n$ for every primitive factor \cite[Section 12.1]{mv}, and the $T_n$ can be taken at distance at least $c>0$ from the zeros of the Euler factors on $\re s=0$, which are spaced $2\pi/\log p$ apart; there the Euler factor terms are bounded. On the horizontal segments $|e^{s_0^2s^2/2}|\le e^{s_0^2(4-T_n^2)/2}$, so their contribution tends to $0$, and the line can be moved to $\re s=-\frac12$. There the functional equation gives $\frac{L'}L(s,\chi)=-\frac{L'}L(1-s,\bar\chi)+O(\log(q(2+|t|)))$, and $\frac{L'}L$ is bounded on $\re s=\frac32$, so $|D(s)|\ll\log(2+|t|)$; $\mu_k$ is regular there; the integral there is $O(x^{-1/2}e^{s_0^2/8})=O(e^{h(\kappa/8-1/2)})$.
+
+\emph{The residues.} (i) At a zero $\rho$ with $0<\re\rho<1$, $D$ has residue $(m_d(\rho)-m(\rho))/\varphi$ (Lemma~\ref{rand}), so $G$ has residue $c_\rho\mu_k(\rho)e^{\lambda_\rho h}$. These are absolutely summable: $|e^{\lambda_\rho h}|\le e^{h(1+\kappa/2)}e^{-\kappa h\gamma^2/2}$ and there are $O(\log t)$ zeros in $[t,t+1]$. (ii) At $s=1$, with $D(s)=\frac1{\varphi(s-1)}+A+O(s-1)$, $A=D_d(1)/\varphi$, and $H(s)=\mu_k(s)x^se^{s_0^2s^2/2}/s$, the residue is $\frac{H'(1)}\varphi+AH(1)=H(1)\bigl[\frac{h+s_0^2+\mu_k'(1)-1}\varphi+A\bigr]$. Since $\E x'=H(1)$ and $\E[x'\log x']=H(1)(h+s_0^2)$, and $c_d=A-\frac1\varphi$ by Lemma~\ref{rand}, this equals the subtracted expectation exactly. (iii) On $\re s=0$, $D$ has at most simple poles. At $s=0$: a primitive even $\chi\ne1$ has a simple trivial zero, an odd $\chi$ has $L(0,\chi)\ne0$, $\zeta(0)=-\frac12\ne0$, and each Euler factor $1-\eta(p)p^{-s}$ with $\eta(p)=1$ has a simple zero; each gives a simple pole of $L'/L$, and a sum of simple poles is at most simple. Elsewhere on $\re s=0$ the only poles are the simple zeros of the Euler factors, spaced $2\pi/\log p$ apart, with bounded residues; with $\frac1s$ and the simple pole of $\mu_k$, $G$ has a pole of order at most $3$ at $0$, whose residue is a polynomial of degree at most $2$ in $h$ and $s_0^2=\kappa h$, and simple poles at $s=it$, $|t|\ge c$, with residues $O(|t|^{-2}e^{-s_0^2t^2/2})$, summable. Together $O((1+h)^2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem A]
+\emph{Heat flow at width $\sqrt h$.} Let $\kappa\in(0,\frac18)$, $x=e^h$ and $s_0=\sqrt{\kappa h}$. By Lemma~\ref{heat}, $\E[e^{h+s_0T}R_d^{(k)}(e^{h+s_0T})]=\sum c_\rho\mu_k(\rho)e^{\lambda_\rho h}+O((1+h)^2)$. Since $\mu_k(\rho)\ne0$, the exceptional points carry nonzero coefficients $c_\rho\mu_k(\rho)$.
+
+\emph{Finitely many dominant zeros.} Suppose $\rho_0=\beta_0+i\gamma_0$ is exceptional with $\beta_0>\beta$, and put $E_\beta=\beta+\kappa\beta^2/2>0$. Choose $\kappa$ so small that $\re\lambda_{\rho_0}>E_\beta$ and $1+\kappa<\epsilon^2/(4\kappa(1+\delta)^2)$ with $\epsilon=\delta/4$, and outside the countable set where two exceptional points that are not conjugate have equal $\lambda$. Since $\re\lambda_\rho=\beta_\rho+\frac\kappa2(\beta_\rho^2-\gamma_\rho^2)$ tends to $-\infty$ with the height, $\Theta=\max\re\lambda_\rho$ is attained on a finite set $\mathcal M$, and $\Theta>E_\beta$; every $\rho\in\mathcal M$ has $\beta_\rho>\beta$.
+
+\emph{The windows.} For $H=\log Y_j$ and $h\in[(1+\epsilon)H,(1+\delta-\epsilon)H]$, (a) bounds the part of the expectation with $h+s_0T\in[H,(1+\delta)H]$ by $Ce^{E_\beta h}$, and since $|uR_d^{(k)}(u)|\le C'(1+|\log u|)\max(u,1)$ the rest is at most $C''(1+h)e^{h(1+\kappa-\epsilon^2/(4\kappa(1+\delta)^2))}=o(1)$. Multiplying by $e^{-\Theta h}$,
+\[
+P(h)=\sum_{\rho\in\mathcal M}c_\rho\mu_k(\rho)e^{i\,\im\lambda_\rho\,h}\ \le\ o(1)
+\]
+on intervals of length $(\delta-2\epsilon)\log Y_j\to\infty$, because the other exceptional points contribute $\sum_{\rho\notin\mathcal M}c_\rho e^{(\lambda_\rho-\Theta)h}\to0$ and $\Theta>0$.
+
+\emph{Almost periodicity and positivity.} $P$ is a real trigonometric polynomial with distinct frequencies. Its almost periods are relatively dense, so $P\le0$ everywhere. Its mean is the sum of $c_\rho\mu_k(\rho)$ over the real $\rho\in\mathcal M$; these lie in $(\beta,1)$, where (b) gives $m(\rho)-m_d(\rho)\ge0$ and $\rho(1-\rho)>0$, $\mu_k(\rho)>0$, so each term is at least $0$ and so is the mean. Hence $P\equiv0$, and every $c_\rho$, $\rho\in\mathcal M$, vanishes, a contradiction. For the bound from below the same steps give $P\ge-o(1)$, so $P\ge0$, and the reversed (b) makes the mean at most $0$.
+\end{proof}
+
+The step that makes this work is the width $\sqrt{\log x}$. At a fixed width the exponents of the zeros are unchanged, the supremum of their real parts need not be attained, and that is the difficulty of localised forms of Landau's theorem. The heat flow at width $\sqrt{\kappa\log x}$ moves the exponent of $\rho$ to $\rho+\frac\kappa2\rho^2$, so finitely many zeros dominate. In the variable $x$ it is the multiplication of $x$ by the lognormal variable $e^{s_0T}$, and Thorin proved that the lognormal law is a generalised gamma convolution \cite{thorin}. So every smoothing of this paper is of Thorin's kind: the Ces\`aro means, with Thorin measure on the integers; the Gaussian of the convexity theorem; and this lognormal. The expansion is Lemma~\ref{heat}.
+
+When the bound holds for all large $x$, the windows cover and Theorem A applies, but Landau's theorem gives a two line proof (Proposition~\ref{means}), which is what case (P), and so Corollary~\ref{c:RH}, uses.
+
+\begin{proposition}[All large $x$: means and signs]\label{means}
+Let $0<\beta<1$ and $k\ge0$. \emph{(i)} If $R_d^{(k)}(x)\le Cx^{\beta-1}$ for all large $x$ and $m_d\le m$ on $(\beta,1)$, then $m(\rho)=m_d(\rho)$ for $\re\rho>\beta$. \emph{(ii)} The same holds if $R_d^{(k)}(x)\ge-Cx^{\beta-1}$ for all large $x$ and $m\le m_d$ on $(\beta,1)$. Lemma~\ref{rand}(ii) holds for every $R_d^{(k)}$.
+\end{proposition}
+
+\begin{proof}
+Let $f(x)=Cx^{\beta-1}-R_d^{(k)}(x)$, nonnegative on some $[x_0,\infty)$. With $u=xv$, $\int_1^\infty R_d^{(k)}(x)x^{-s}dx=\frac{k!\,\Gamma(s)}{\Gamma(s+k)}\widehat R_d(s)+E_k(s)$ with $E_k$ analytic in $\re s>0$, and the factor $k!\Gamma(s)/\Gamma(s+k)$ is zero free in $\re s>0$ and positive on the real axis. By Landau's theorem \cite{landau,mv} the transform of $f$ is analytic to the right of its abscissa $\sigma_c$ and singular at $\sigma_c$. If $\sigma_c>\beta$, then $\sigma_c<1$ and $\sigma_c$ is a pole of $\widehat R_d$; by Lemma~\ref{rand}(iv) its residue is $\mu_k(\sigma_c)(m(\sigma_c)-m_d(\sigma_c))/(\varphi\sigma_c(1-\sigma_c))\ge0$. If it is positive the transform of $f$ tends to $-\infty$ at $\sigma_c$, impossible for an eventually nonnegative $f$; if it is zero, $\sigma_c$ is not singular, against Landau's theorem. So all residues of $\widehat R_d$ in $\re s>\beta$ vanish. For (ii) apply (i) to $-R_d^{(k)}$, which exchanges $Z$ and $Z_d$. Last, Lemma~\ref{rand}(ii) holds for $R_d$ on all of $(0,\infty)$, hence for its means.
+\end{proof}
+
+In probabilistic terms $f(e^h)\,dh$ is a nonnegative measure, whose Laplace transform cannot first fail off the real axis: the real line principle of Proposition~\ref{hcm} again. The criteria of \cite{liu} and \cite{seo} assume that $Z_d$ has no zeros in a box and a bound for all large $x$. Theorem A needs the bound only on windows, for any Ces\`aro mean, asks only that $Z_d$ have no real zero beyond the order of $Z$ there, and returns an identity between zero sets.
+
+
+We now take the classical case. Let $r(x)=\sum_{k\ge1}x^{-2k-1/2}/(2k(2k+1))$, the contribution of the trivial zeros; $0<r(x)\le0.31\,x^{-5/2}$.
+
+\begin{theorem}[Sharp Chebyshev inequality]\label{sharp}
+For all $x\ge1$, without any hypothesis,
+\begin{equation}\label{slack}
+\sqrt x\,\Bigl[\frac W{\sqrt x}+\frac{\log2\pi}{x}-R(x)\Bigr]=\sum_\rho\frac{1-x^{\rho-\frac12}}{\rho(1-\rho)}+r(x).
+\end{equation}
+The Riemann Hypothesis holds if and only if, for all $x\ge1$,
+\begin{equation}\label{S}
+\sum_{n\le x}\Lambda(n)\Bigl(\frac1n-\frac1x\Bigr)\ \le\ \log x-1-\gamma_{\mathrm E}+\frac{W}{\sqrt x}+\frac{\log2\pi}{x},\qquad W=2+\gamma_{\mathrm E}-\log4\pi .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $\sum_{n\le x}\Lambda(n)(\frac1n-\frac1x)=\int_1^x\psi(t)t^{-2}dt$, integrate von Mangoldt's formula $\psi(t)=t-\sum_\rho t^\rho/\rho-\log2\pi-\frac12\log(1-t^{-2})$ term by term, which is permitted because the sum over zeros converges dominatedly on $[1,x]$, with a majorant $O(1+|\log(t-1)|)$ near $t=1$ \cite{mv}. The result is $R(x)=\sum_\rho\frac{x^{\rho-1}}{\rho(1-\rho)}+\frac{\log2\pi}{x}-\frac{r(x)}{\sqrt x}$, the constant being fixed by $\sum_\rho\frac{1}{\rho(1-\rho)}=W$. This is \eqref{slack}. Under the hypothesis each pair $\frac12\pm i\gamma_j$ contributes $2(1-\cos\gamma_jh)/(\frac14+\gamma_j^2)\ge0$ to the right side of \eqref{slack}, and $r>0$, so \eqref{S} holds. Conversely \eqref{S} gives $R(x)\le Cx^{\beta-1}$ for every $\beta>\frac12$, and Theorem A in the classical case excludes zeros to the right of every such $\beta$. The one sided converse, the cosine series under the hypothesis and the constant $W$ are due in this form to Zhao \cite{zhao}.
+\end{proof}
+
+\section{A short deduction from one inequality}
+
+The proof written in \cite{liu} asserts the bound (a) of Theorem A for every $R_d$ and every $\beta>\frac12$. Less is required. Put $\theta_\Theta=3(1-\Theta)/(2-\Theta)$, so that $\theta_{1/2}=1$.
+
+\smallskip\noindent\emph{Hypothesis $(\mathrm E_\Theta)$}, for $\frac12\le\Theta<1$. There is a set $\mathcal D$ of primes in the class, with at least $X^{\theta_\Theta-o(1)}$ elements up to $X$, such that for every $d\in\mathcal D$ and every $\epsilon>0$ there are an integer $k\ge0$ and a set $\mathcal X$ with
+\begin{equation}\label{E}
+R_d^{(k)}(x)\ \le\ x^{\Theta-1+\epsilon}\qquad\text{for every }x\in\mathcal X ,
+\end{equation}
+where either \emph{(P)} $\mathcal X$ meets every interval $[y,y+y^{\Theta}]$ with $y\ge x_0$, for some $x_0$; or \emph{(W)} there are $\delta>0$ and $Y_j\to\infty$ such that $\mathcal X$ meets every interval $[y,y+y^{\Theta}]$ with $y\in[Y_j,Y_j^{1+\delta}]$, or, when $k=0$, every interval $[y,y+y^{(1+\Theta)/2}]$.
+
+We write (E) for $(\mathrm E_{1/2})$: a bound $x^{-1/2+\epsilon}$ from above, for some Ces\`aro mean of $R_d$, for a set of primes $d$ that is not thin, and either for all large $x$ with gaps $\sqrt x$, or only on windows $[Y,Y^{1+\delta}]$ for arbitrarily large $Y$ with gaps $x^{3/4}$. This is all the arithmetic the deduction needs. The second form needs two facts. One is Theorem A on windows. The other is convexity: since $\lambda_d\ge0$, $F(z)=zR_d(z)+g(z)$ with $g(z)=\frac{z\log z}\varphi+c_dz$ is convex.
+
+\begin{lemma}[Chord]\label{chord}
+For $1\le x_1<y<x_2$ and $\lambda=(x_2-y)/(x_2-x_1)$,
+$y\,R_d(y)\le\lambda\,x_1R_d(x_1)+(1-\lambda)\,x_2R_d(x_2)+(x_2-x_1)^2/(8\varphi x_1)$.
+So if $R_d\le x^{\Theta-1+\epsilon}$ at points with gaps at most $2y^{(1+\Theta)/2}$ around $y$, then $R_d(y)\le3y^{\Theta-1+\epsilon}$ for large $y$.
+\end{lemma}
+
+\begin{proof}
+$F(y)\le\lambda F(x_1)+(1-\lambda)F(x_2)$, and the chord of $g$ exceeds $g$ by at most $\frac18(x_2-x_1)^2\max g''$, with $g''(z)=1/(\varphi z)$. With $x_2-x_1\le2y^{(1+\Theta)/2}$ the first two terms are at most $(1+o(1))y^{\Theta+\epsilon}$ and the last at most $(1+o(1))y^\Theta/(2\varphi)$.
+\end{proof}
+
+The first order version is explicit and one sided, and needs only $\lambda_d\ge0$; the two sided form with explicit constants is a lemma of Section 2 of Paper V of \cite{seo}.
+
+\begin{lemma}[Explicit Lipschitz bound]\label{lip}
+For $1\le y\le x$,
+\[
+-\frac1\varphi\log\frac xy\ \le\ R_d^{(k)}(x)-R_d^{(k)}(y)\ \le\ 2.08\log\frac xy\qquad(k\ge0).
+\]
+So if $R_d^{(k)}\le x^{\Theta-1+\epsilon}$ at points $x\in[y,y+y^\Theta]$, then $R_d^{(k)}(y)\le x^{\Theta-1+\epsilon}+y^{\Theta-1}/\varphi$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal E(t)=\sum_{n\le t}\lambda_d(n)-t/\varphi$. Summing by parts, $\sum_{n\le x}\lambda_d(n)(\frac1n-\frac1x)=\int_1^x\sum_{n\le t}\lambda_d(n)\,t^{-2}\,dt$, so $R_d(x)=\int_1^x\mathcal E(t)\,t^{-2}\,dt-c_d$ and $R_d(x)-R_d(y)=\int_y^x\mathcal E(t)\,t^{-2}\,dt$. Since $\lambda_d\ge0$, $\mathcal E(t)\ge-t/\varphi$, which gives the left inequality. Since $0\le\lambda_d\le2\Lambda$ and $\psi(t)<1.04\,t$ \cite{rs}, $\mathcal E(t)\le2.08\,t$, which gives the right. On $(0,1)$, $R_d'(u)=-1/(\varphi u)$, so both bounds hold for $R_d$ on all of $(0,\infty)$, and $R_d^{(k)}(x)-R_d^{(k)}(y)=\E[R_d(xV_k)-R_d(yV_k)]$ inherits them. For the last statement take $x\in[y,y+y^\Theta]$ and use $\log(x/y)\le y^{\Theta-1}$.
+\end{proof}
+
+So in case (P) with $k=0$ no mean and no unknown constant is needed: (E) at points with gaps $y^\Theta$ gives $R_d(y)\le(1+o(1))y^{\Theta-1+\epsilon}$ for every large $y$, by positivity alone. Convexity is of second order and allows the geometric mean of $y^\Theta$ and $y$. For (E) that is about $X^{1/4}$ points up to $X$ in place of $X^{1/2}$.
+
+\begin{thmB}[the twist]
+Let $q=8$, $\frac12<\beta<1$ and $H>0$. The number of primes $d\le X$ in the class for which $Z_d$ has a zero in the rectangle $\re s\ge\beta$, $|\im s|\le H$ is $O_{\beta,H,\epsilon}(X^{\theta+\epsilon})$ for every $\epsilon>0$, where $\theta=3(1-\beta)/(2-\beta)<1$.
+\end{thmB}
+
+\begin{proof}
+The four characters modulo $8$ are real. For a prime $d\equiv7\bmod8$ the characters $\chi\psi_d$ are, up to an Euler factor at $2$ that vanishes only on $\re s=0$, the real primitive characters of discriminants $-d$, $4d$, $-8d$ and $8d$, and different primes give different discriminants. By Heath Brown's density theorem \cite{hb}, $\sum_\chi N(\beta,H,\chi)\ll(QH)^\epsilon Q^{3(1-\beta)/(2-\beta)}H^{(3-2\beta)/(2-\beta)}$, summed over real primitive characters of conductor at most $Q$, where $N$ counts zeros in the rectangle. Take $Q=8X$.
+\end{proof}
+
+\medskip
+\noindent\emph{The twist by elementary means.} When the set of twists is not thin, Theorem B and Heath Brown's theorem are not needed: the following proposition, with any saving at all, serves in their place; and its saving, $\frac14(\beta-\frac12)$ in the exponent, is larger than that of Proposition~\ref{anyq} below, which is $\frac1{32}(\beta-\frac12)^2$. Its proof uses only the inequality of P\'olya and Vinogradov, Poisson summation and the three lines theorem. It is the argument of the source, as written out in the exposition \cite[Section 3.5]{jin} of the compact Lean development; we give it in full, in our notation. Volume III of \cite{book} has the same argument with a saving smaller than $\frac1{18}(\beta-\frac12)$; the larger saving here comes from moving the right edge of the three lines argument to the right and from separating the threshold $T^{2\kappa}$ from the loss $T^{\nu}$ of the mean square.
+
+\begin{proposition}[The twist, elementary]\label{elemtwist}
+Let $q\ge1$, $\frac12<\beta<1$, $T_0\ge0$ and $0<\kappa<\frac14(\beta-\frac12)$. For $X\ge X_0(q,\beta,T_0,\kappa)$, the primes $d\le X$, $d\equiv7\bmod8$, $d\nmid q$, for which some $L(s,\psi\chi_d)$ with $\psi$ modulo $q$ has a zero in $\re s\ge\beta$, $|\im s|\le T_0$, number $O_{q,\kappa,\epsilon}(X^{1-\kappa+\epsilon})$ for every $\epsilon>0$. So the exceptional primes number $O(X^{1-\frac14(\beta-\frac12)+\epsilon})$. Here $\chi_d(n)=(\frac nd)$.
+\end{proposition}
+
+\begin{proof}
+Each $\psi$ is induced by a primitive $\psi_0$ of conductor $q'\mid q$, the character $\chi=\psi_0\chi_d$ is primitive of conductor $Q=q'd$, and $L(s,\psi\chi_d)$ differs from $L(s,\chi)$ by Euler factors without zeros in $\re s>0$. Fix $\psi_0$; there are at most $q$ of them. For $d\equiv7\bmod8$ prime, $\chi_d(n)=(\frac{-d}{n'})$ with $n'$ the odd part of $n$ and the Jacobi symbol, by the law of reciprocity and $(\frac2d)=1$; and $\chi(-1)=-\psi_0(-1)$ does not depend on $d$. Let $j\in\{0,1\}$ with $\chi(-1)=(-1)^j$, $g(u)=u^je^{-\pi u^2}$, and for a sequence $c$ with $|c(n)|\le1$ and every integer $d\ge1$ put
+\[
+\theta_{d,c}(t)=\sum_{n\ge1}c(n)\Bigl(\frac{-d}{n'}\Bigr)g(nt).
+\]
+Fix $\nu>0$ with $\nu\le2\epsilon$, and $\sigma_2\ge2$ so large that $4\kappa(\sigma_2-\frac12)<(\beta-\frac12)(4\kappa+\sigma_2-1)$; this is possible because the ratio $(\sigma_2-\frac12)/(4\kappa+\sigma_2-1)$ tends to $1$ and $4\kappa<\beta-\frac12$. \emph{A mean square.} Let $T\ge1$, $X\le T^2$ and $t\ge1/T$. Then $\sum_{d\le X}|\theta_{d,c}(t)|^2\ll_\nu T^2t^{-1-2\nu}$. Indeed the left side is $\sum_{n,m}c(n)\overline{c(m)}g(nt)g(mt)\sum_{d\le X}(\frac{-d}{n'm'})$. If $n'm'$ is a square the inner sum is at most $X\le T^2$, and with $g(u)\ll_\nu u^{-1/2-\nu}$ these pairs contribute at most $T^2t^{-1-2\nu}\sum(nm)^{-1/2-\nu}$, the sum over the pairs with $nm$ or $2nm$ a square, which converges: write $n=av^2$, $m=aw^2$ or $2n=av^2$, $m=aw^2$ with $a$ squarefree. Otherwise $d\mapsto(\frac{-d}{n'm'})$ is a character modulo $n'm'$ that is not principal, and the inner sum is $O(\sqrt{nm}\log(2nm))$ \cite[Theorem 9.18]{mv}; with $g(u)\ll_\nu u^{-3/2-\nu}$ these pairs contribute $O(t^{-3-2\nu})$, which is at most $T^2t^{-1-2\nu}$ because $t\ge1/T$.
+
+\emph{Few exceptional $d$.} By the inequality of Cauchy and Schwarz, $\sum_{d\le X}|\theta_{d,c}(t)|\ll_\nu T^2t^{-1/2-\nu}$, and so $\sum_{d\le X}\int_{1/T}^\infty|\theta_{d,c}(t)|\,t^{-1/2}dt\ll_\nu T^{2+\nu}$. Take $T=(qX)^{1/2}$ and the two sequences $c=\psi_0$ and $c=\mu\psi_0$. The $d\le X$ for which the sum of the two integrals exceeds $T^{2\kappa}$ number $O_\nu(T^{2+\nu-2\kappa})=O_{q,\nu}(X^{1-\kappa+\nu/2})$. Let $d$ be a prime as in the statement that is not one of them.
+
+\emph{The theta function.} Now $\theta_\chi(t):=\sum_n\chi(n)g(nt)=\theta_{d,\psi_0}(t)$, and Poisson summation gives $|\theta_\chi(t)|=(\sqrt Q\,t)^{-1}|\theta_{\bar\chi}(1/(Qt))|$ \cite[Section 10.1]{mv}. With $s'=1/(Qt)$ this turns $\int_0^{1/T}|\theta_\chi(t)|t^{-1/2}dt$ into $\int_{T/Q}^\infty|\theta_{\bar\chi}(s')|s'^{-1/2}ds'$, and $T/Q\ge1/T$ because $Q\le qX=T^2$; also $|\theta_{\bar\chi}|=|\theta_\chi|$. So $\int_0^\infty|\theta_\chi(t)|t^{-1/2}dt\le2T^{2\kappa}$. Let $G(s)=\frac12\pi^{-(s+j)/2}\Gamma(\frac{s+j}2)$. Then $\int_0^\infty\theta_\chi(t)t^{s-1}dt=G(s)L(s,\chi)$, first for $\re s>1$ and then, the integral being entire, for all $s$. Put $\theta_{\mu\chi}=\theta_{d,\mu\psi_0}$ and $M(s)=\int_{1/T}^\infty\theta_{\mu\chi}(t)t^{s-1}dt$, and consider, in the strip $\frac12\le\re s\le\sigma_2$,
+\[
+F(s)=G(s)^2-G(s)L(s,\chi)M(s).
+\]
+It is analytic and bounded there. On $\re s=\frac12$, $|G(s)L(s,\chi)|\le2T^{2\kappa}$ and $|M(s)|\le T^{2\kappa}$, so $|F|\ll T^{4\kappa}$. On $\re s=\sigma_2$, $\int_0^\infty\theta_{\mu\chi}(t)t^{s-1}dt=G(s)/L(s,\chi)$ by absolute convergence, so $F(s)=G(s)L(s,\chi)\int_0^{1/T}\theta_{\mu\chi}(t)t^{s-1}dt$; since $\sum_ng(nt)\ll1/t$ for $0<t\le1$, the integral is $O(T^{-(\sigma_2-1)})$ and $|F|\ll T^{-(\sigma_2-1)}$. By the three lines theorem, on $\re s=\frac12+u(\sigma_2-\frac12)$ with $0\le u\le1$,
+\[
+|F(s)|\ll T^{4\kappa(1-u)-u(\sigma_2-1)},
+\]
+and the exponent $4\kappa-u(4\kappa+\sigma_2-1)$ decreases in $u$ and is negative at $u_\beta=(\beta-\frac12)/(\sigma_2-\frac12)$, by the choice of $\sigma_2$. \emph{No zero.} If $L(s_0,\chi)=0$ with $\beta\le\re s_0\le1$ and $|\im s_0|\le T_0$, then $F(s_0)=G(s_0)^2$, which is bounded below in absolute value by a positive constant depending on $T_0$ only, since $\Gamma$ has no zeros; and $\re s_0$ corresponds to some $u\ge u_\beta$, where $|F(s_0)|\ll T^{-c}$ with $c>0$. This is a contradiction once $T$ is large. For $\re s>1$ there are no zeros. Since $\nu/2\le\epsilon$, this proves the proposition.
+\end{proof}
+
+\noindent So for a set $\mathcal D$ that contains a positive proportion of the primes of the class, or more than $X^{1-\frac14(\Theta-\frac12)+\epsilon_0}$ of them up to $X$ for some $\epsilon_0>0$, the Main Theorem holds with Proposition~\ref{elemtwist} in place of Theorem B, and the deduction of the zero free half plane from $(\mathrm E_\Theta)$ then uses neither a large sieve nor a density theorem: in place of Theorem B it cites only the inequality of P\'olya and Vinogradov, Poisson summation and the three lines theorem. For a thin set $\mathcal D$, with $X^{\theta_\Theta-o(1)}$ elements, the exponent of Heath Brown's theorem is needed; Proposition~\ref{anyqdense} below gives it for every modulus.
+
+\begin{mainthm}
+Let $q=8$ and assume $(\mathrm E_\Theta)$. Then $\zeta(s)$ and the three $L$ functions of the nonprincipal characters modulo $8$ have no zeros in $\re s>\Theta$. In particular (E) implies the Riemann Hypothesis.
+\end{mainthm}
+
+\begin{proof}
+Let $Z(\rho)=0$ with $\re\rho>\Theta$, so $m(\rho)\ge1$. Choose $\beta$ with $\Theta<\beta<\re\rho$ and $H>|\im\rho|$. By Theorem B the primes $d\le X$ in the class whose $Z_d$ has a zero in the rectangle number $O(X^{\theta+\epsilon})$ with $\theta<\theta_\Theta$, while $\mathcal D$ has at least $X^{\theta_\Theta-o(1)}$ elements up to $X$. So there is $d\in\mathcal D$ such that $Z_d$ has no real zero in $(\beta,1)$ and $m_d(\rho)=0$. Choose $\epsilon<\beta-\Theta$. In case (P) a real $y\ge x_0$ has a point $x\in\mathcal X$ with $y\le x\le y+y^\Theta$, so by \eqref{E} and Lemma~\ref{lip}, $R_d^{(k)}(y)\le R_d^{(k)}(x)+C\,y^{\Theta-1}\le(1+C)\,y^{\Theta-1+\epsilon}\le y^{\beta-1}$ for large $y$, and Proposition~\ref{means} gives $m(\rho)=m_d(\rho)=0$. In case (W) Lemma~\ref{chord} (for $k=0$) or Lemma~\ref{lip} (for gaps $y^\Theta$) gives $R_d^{(k)}(y)\le3y^{\Theta-1+\epsilon}\le y^{\beta-1}$ for $y\in[2Y_j,Y_j^{1+\delta}/2]$, which contains $[Y'_j,Y_j'^{1+\delta/2}]$ with $Y'_j=2Y_j$ for large $j$, and Theorem A gives the same. Either way this is a contradiction. For $\Theta=\frac12$, zeros with $\re\rho<\frac12$ are excluded by the functional equation. Finally the principal character contributes $\zeta(s)(1-2^{-s})$ to $Z$, and the Euler factor vanishes only on $\re s=0$.
+\end{proof}
+
+Many twists are needed: for one $d$, Theorem A, or Proposition~\ref{means} in case (P), says only that $Z$ and $Z_d$ have the same zeros to the right of $\beta$. For a general modulus, at $\Theta=\frac12$, only a saving is needed, and that is elementary.
+
+\begin{proposition}[The twist, any modulus]\label{anyq}
+Let $8\mid q$ and let the class of $d$ be reduced modulo $q$ and $7$ modulo $8$. For $\frac12<\beta<1$ and $H>0$, the primes $d\le X$ in the class for which $Z_d$ has a zero with $\re s\ge\beta$, $|\im s|\le H$ number $O_{q,\beta,H,\epsilon}(X^{1-(\beta-\frac12)^2/32+\epsilon})$.
+\end{proposition}
+
+\begin{proof}
+It suffices to treat one character $\chi$ modulo $q$, which we may take primitive since Euler factors do not vanish in $\re s>0$, and primes $d\in(Z,2Z]$. For odd $n$, $\psi_d(n)=(\frac nd)$ by reciprocity, and $\psi_d(2)$ is fixed by the class of $d$ modulo $8$. Put $\gamma=\beta-\frac12$ and $\beta'=\beta-\frac\gamma2$, so $2\beta'-1=\gamma$; let $B'$ be the box $\beta'\le\re s\le2$, $|\im s|\le H+1$. Take $X=Z^{1/(2\beta')+\eta}$ and $Y=Z^\theta$ with $\eta=\frac\gamma4$, $\theta=\frac\gamma8$; then $XY\le Z$. The character $\chi\psi_d$ is nonprincipal of conductor at most $qd$, so by P\'olya and Vinogradov and partial summation $L(s,\chi\psi_d)=\sum_{n\le X}\chi\psi_d(n)n^{-s}+E_1$ with $E_1\ll_{q,H}Z^{-\beta'\eta+\epsilon}$ on $B'$. With the mollifier $M(s)=\sum_{m\le Y}\mu(m)\chi\psi_d(m)m^{-s}\ll Y^{1-\beta'}$,
+\[
+L(s,\chi\psi_d)M(s)=1+S_d(s)+E,\qquad S_d(s)=\sum_{Y<n\le XY}c_n\chi(n)\psi_d(n)n^{-s},
+\]
+where $c_n=\sum_{m\mid n,\,m\le Y,\,n/m\le X}\mu(m)$ vanishes for $1<n\le Y$ and $|c_n|\le\tau(n)$, and $E\ll Z^{-\beta'\eta+\theta(1-\beta')+\epsilon}\le Z^{-\gamma/16+\epsilon}$. If $L(s_0,\chi\psi_d)=0$ with $\re s_0\ge\beta$, $|\im s_0|\le H$, then $|S_d(s_0)|\ge\frac12$ for large $Z$, and since $S_d$ is analytic, $|S_d(s_0)|^2$ is at most its mean over the disc of radius $\frac\gamma2$ about $s_0$, which lies in $B'$. So such $d$ number at most $\frac{16}{\pi\gamma^2}\int_{B'}\sum_d|S_d(s)|^2\,ds$. Write $n=2^ek^2n_1$ with $k$ and $n_1$ odd and $n_1$ squarefree; then $\psi_d(n)=\psi_d(2)^e(\frac{n_1}d)$, since $k<d$. By Cauchy and Schwarz with the weights $2^{-e\beta'}k^{-2\beta'}$, whose sum converges, and Heath Brown's large sieve for real characters, which holds with arbitrary complex coefficients \cite[Theorem 1]{hb},
+\[
+\sum_d|S_d(s)|^2\ll Z^\epsilon(Z+XY)\sum_{e,k}2^{-e\beta'}k^{-2\beta'}\sum_{n_1>Y/(2^ek^2)}\tau(n_1)^2n_1^{-2\beta'}\ll Z^{1+2\epsilon}Y^{-\gamma/4}
+\]
+uniformly on $B'$: the terms with $2^ek^2\le\sqrt Y$ give $Y^{-\gamma/2}$, and the tail of the weights beyond $\sqrt Y$ gives $Y^{-\gamma/4}$. This is $Z^{1-\gamma^2/32+2\epsilon}$; sum over dyadic $Z$ up to the bound of the statement and over $\chi$.
+\end{proof}
+
+\noindent The proof uses only Heath Brown's large sieve; because it holds with arbitrary complex coefficients, the character of the modulus is absorbed into the coefficients. Any saving suffices for Corollary~\ref{liuform}. For $q=8$ Heath Brown's density theorem gives Theorem B with a better exponent. Seo (Paper V of \cite{seo}, Section 3) and Liu \cite{liu} prove counts of this kind; we no longer need them.
+
+\noindent\emph{The twist, any modulus, with the exponent of Theorem B.} The count of Proposition~\ref{anyq} can be brought to the exponent of Theorem B for every modulus. The method is Montgomery's, as Heath Brown uses it for his density theorem \cite[Theorem 3]{hb}; since we count primes $d$ and not zeros, one zero for each $d$ suffices and the argument is short. Beyond Heath Brown's large sieve it uses the approximate functional equation.
+
+\begin{proposition}[The twist, any modulus, sharper]\label{anyqdense}
+Let $8\mid q$ and let the class of $d$ be reduced modulo $q$ and $7$ modulo $8$. For $\frac12<\beta<1$ and $H>0$, the primes $d\le X$ in the class for which $Z_d$ has a zero with $\re s\ge\beta$, $|\im s|\le H$ number $O_{q,\beta,H,\epsilon}(X^{\theta+\epsilon})$, with $\theta=3(1-\beta)/(2-\beta)$ as in Theorem B.
+\end{proposition}
+
+\begin{proof}
+If $Z_d$ has a zero in the rectangle then so does $L(s,\chi\psi_d)$ for one of the $\varphi$ characters $\chi$ modulo $q$, and, since Euler factors do not vanish in $\re s>0$, so does $L(s,\chi^*\psi_d)$ for the primitive character $\chi^*$ that induces $\chi$. So it suffices to treat one primitive character $\chi$ of conductor $q'\mid q$ and the primes $d\in(Z,2Z]$ of the class, with $Z>q$. The character $\psi_d=(\frac\cdot d)$ is the real primitive character of conductor $d$, and different primes give different characters; since $d\nmid q$, $\xi_d=\chi\psi_d$ is primitive of conductor $q'd$ and is not principal, and since $d\equiv3\bmod4$, $\xi_d(-1)=-\chi(-1)$ is the same for all $d$. We use the large sieve in the form \cite[Corollary 2]{hb}: for complex $a_n$,
+\begin{equation}\label{hbls}
+\sum_{d}\Bigl|\sum_{n\le N}a_n\Bigl(\frac nd\Bigr)\Bigr|^2\ll_\epsilon(ZN)^\epsilon(Z+N)\sum_{n_1n_2=\square}|a_{n_1}a_{n_2}|,
+\end{equation}
+the first sum over the primes $d\in(Z,2Z]$ of the class and the last over pairs $n_1,n_2\le N$ whose product is a square. The factor $\chi(n)$ has modulus at most one and is absorbed into $a_n$.
+
+\emph{Fourth moment.} We claim that for real $t$
+\begin{equation}\label{fourth}
+\sum_d|L(\tfrac12+it,\xi_d)|^4\ll_{q,\epsilon}(Z(1+|t|))^{1+\epsilon}.
+\end{equation}
+The function $L(s,\xi_d)^2$ has the coefficients $\tau(n)\xi_d(n)$, conductor $(q'd)^2$ and a gamma factor that depends only on the parity. By the approximate functional equation \cite[Theorem 5.3]{ik}, with $G(u)=e^{u^2}$,
+\[
+L(\tfrac12+it,\xi_d)^2=\sum_n\frac{\tau(n)\xi_d(n)}{n^{1/2+it}}V_t\Bigl(\frac n{q'd}\Bigr)+\omega\sum_n\frac{\tau(n)\overline{\xi_d}(n)}{n^{1/2-it}}V_{-t}\Bigl(\frac n{q'd}\Bigr),\qquad|\omega|=1,
+\]
+where $V_t(y)=\frac1{2\pi i}\int_{(\epsilon)}y^{-u}g_t(u)\,\frac{du}u$, the function $g_t$ depends only on $t$ and the parity, $\int_{(\epsilon)}|g_t(u)|\,|du|/|u|\ll_\epsilon(1+|t|)^{\epsilon}$, and $V_t(y)\ll_A(1+y/(1+|t|))^{-A}$. So with $N_0=(Z(1+|t|))^{1+\epsilon}$ the terms $n>N_0$ contribute $O(1)$, and for $n\le N_0$ we insert the integral for $V_t$, which separates $n$ from $d$:
+\[
+\Bigl|\sum_{n\le N_0}\frac{\tau(n)\xi_d(n)}{n^{1/2+it}}V_t\Bigl(\frac n{q'd}\Bigr)\Bigr|\le(q'd)^\epsilon\int_{(\epsilon)}|P_d(u)|\,|g_t(u)|\frac{|du|}{|u|},\qquad P_d(u)=\sum_{n\le N_0}\frac{\tau(n)\xi_d(n)}{n^{1/2+it+u}}.
+\]
+By Cauchy and Schwarz in $u$ and \eqref{hbls}, with $n_1=gm^2$, $n_2=gl^2$, $g$ squarefree,
+\[
+\sum_d|P_d(u)|^2\ll(ZN_0)^\epsilon(Z+N_0)\sum_{g,m,l}\frac{\tau(gm^2)\tau(gl^2)}{g\,m\,l}\ll(Z(1+|t|))^{1+3\epsilon}.
+\]
+The second sum of the approximate functional equation is treated in the same way, and \eqref{fourth} follows.
+
+\emph{Detecting a zero.} Let $1\le X_0\le Z$ and $Y\ge X_0$, to be chosen as powers of $Z$, and $M_d(s)=\sum_{m\le X_0}\mu(m)\xi_d(m)m^{-s}$. Then $L(s,\xi_d)M_d(s)=\sum_nc_n\xi_d(n)n^{-s}$ with $c_1=1$, $c_n=0$ for $1<n\le X_0$ and $|c_n|\le\tau(n)$. Suppose $L(\rho,\xi_d)=0$ with $\rho=\beta_0+i\gamma$, $\beta_0\ge\beta$, $|\gamma|\le H$. In
+\[
+e^{-1/Y}+\sum_{n>X_0}c_n\xi_d(n)n^{-\rho}e^{-n/Y}=\frac1{2\pi i}\int_{(2)}L(\rho+w,\xi_d)M_d(\rho+w)\Gamma(w)Y^w\,dw
+\]
+move the line to $\re w=\frac12-\beta_0$; this is allowed because $\Gamma$ decays exponentially and $L(s,\xi_d)M_d(s)$ grows at most polynomially in vertical strips. No pole is crossed: $L(s,\xi_d)$ is entire, at $w=0$ the simple pole of $\Gamma$ is cancelled by the zero at $\rho$, and $-\frac12\le\frac12-\beta_0\le\frac12-\beta<0$ keeps the line away from the other poles of $\Gamma$. On it, by Stirling's formula on the compact range $[-\frac12,\frac12-\beta]$ of real parts, $|\Gamma(\frac12-\beta_0+iv)|\le C_\beta e^{-|v|}$. So the left side is at most $\frac1{2\pi}C_\beta Y^{\frac12-\beta}\int|L(\frac12+i(\gamma+v),\xi_d)M_d(\frac12+i(\gamma+v))|e^{-|v|}dv$ in modulus. On the left, $e^{-1/Y}\ge1-1/Y$ and the terms with $n>Y\log^2Y$ contribute at most $\sum_{n>Y\log^2Y}\tau(n)e^{-n/Y}=o(1)$. So, for large $Z$, either
+\begin{align*}
+\text{(I)}\quad&\Bigl|\sum_{X_0<n\le Y\log^2Y}c_n\xi_d(n)n^{-\rho}e^{-n/Y}\Bigr|\ge\tfrac13,\quad\text{or}\\
+\text{(II)}\quad&\int_{-\infty}^\infty|L(\tfrac12+it,\xi_d)M_d(\tfrac12+it)|\,e^{-|t|}\,dt\ge c\,Y^{\beta-\frac12},\qquad c=c(\beta,H)>0,
+\end{align*}
+where in (II) we put $t=\gamma+v$ and used $e^{-|v|}\le e^{H}e^{-|t|}$, so that $c=2\pi/(3C_\beta e^H)$ and the integral no longer depends on the zero. Choose one such zero for each exceptional $d$.
+
+\emph{The primes with} (II). Raise (II) to the power $\frac43$ and sum. By H\"older's inequality in $t$ and then in $d$ and $t$ together, their number $D_2$ satisfies
+\[
+D_2\,Y^{\frac43(\beta-\frac12)}\ll\Bigl(\sum_d\int|L(\tfrac12+it,\xi_d)|^4e^{-|t|}dt\Bigr)^{1/3}\Bigl(\sum_d\int|M_d(\tfrac12+it)|^2e^{-|t|}dt\Bigr)^{2/3}.
+\]
+Here the first step is $(\int fe^{-|t|}dt)^{4/3}\le2^{1/3}\int f^{4/3}e^{-|t|}dt$ and the second is H\"older's inequality with the exponents $3$ and $\frac32$ applied to $|L|^{4/3}|M_d|^{4/3}$. The first factor is $\ll Z^{(1+\epsilon)/3}$ by \eqref{fourth}, since $\int(1+|t|)^{1+\epsilon}e^{-|t|}dt$ converges. In the second, the coefficients are supported on squarefree $m\le X_0$, for which $m_1m_2=\square$ only when $m_1=m_2$, so \eqref{hbls} gives $\sum_d|M_d(\frac12+it)|^2\ll Z^\epsilon(Z+X_0)\log X_0\ll Z^{1+2\epsilon}$. Hence $D_2\ll Z^{1+2\epsilon}Y^{-\frac23(2\beta-1)}$.
+
+\emph{The primes with} (I). Split $(X_0,Y\log^2Y]$ into $J\ll\log Z$ ranges $(N,2N]$. For each $d$ with (I) some range has $|F_d(\rho)|\ge1/(3J)$, where $F_d(s)=\sum_{N<n\le2N}c_n\xi_d(n)e^{-n/Y}n^{-s}$ is entire. As in the proof of Proposition~\ref{anyq}, $|F_d(\rho)|^2$ is at most the mean of $|F_d|^2$ over the disc of radius $r=1/\log Z$ about $\rho$, which lies in the box $B'$: $\beta-r\le\re s\le1+r$, $|\im s|\le H+1$. So the number $D_1(N)$ of such $d$ satisfies
+\[
+D_1(N)\le\frac{9J^2}{\pi r^2}\int_{B'}\sum_d|F_d(s)|^2\,dA(s)\ll_H(\log Z)^4\sup_{s\in B'}\sum_d|F_d(s)|^2 .
+\]
+By \eqref{hbls}, since the pairs $n_1,n_2\in(N,2N]$ with $n_1n_2=\square$ number $O(N\log N)$ and $N^{2r}$ is bounded,
+\[
+\sum_d|F_d(s)|^2\ll Z^{\epsilon}(Z+N)N^{1-2\beta+\epsilon}\qquad(s\in B').
+\]
+Since $2\beta-1>0$ and $2-2\beta>0$, summing over the ranges gives $D_1\ll Z^{2\epsilon}(ZX_0^{1-2\beta}+Y^{2-2\beta})$.
+
+\emph{The choice.} Take $X_0=Z$ and $Y=Z^{3/(4-2\beta)}\ge Z$. Then $Y^{2-2\beta}=ZY^{-\frac23(2\beta-1)}=Z^{\theta}$, and $Z^{2-2\beta}\le Z^\theta$ because $2-\beta\le\frac32$. So the exceptional primes in $(Z,2Z]$ number at most $D_1+D_2\ll Z^{\theta+3\epsilon}$ for $Z\ge Z_0(q,\beta,H,\epsilon)$. Summing over $Z=X2^{-j}\ge Z_0$, a geometric series since $\theta>0$, adding the $O(Z_0)$ primes below, and summing over the $\varphi$ characters gives the count.
+\end{proof}
+
+\noindent So Corollary~\ref{liuform} holds with any set $\mathcal D$ of primes of the class that has $X^{\theta_\Theta-o(1)}$ elements up to $X$, $\theta_\Theta=3(1-\Theta)/(2-\Theta)$, as the Main Theorem does for $q=8$; the proof is the same, with Proposition~\ref{anyqdense} in place of Proposition~\ref{anyq}. For $q=8$ the proposition gives the count of Theorem B without Heath Brown's fourth moment of real characters or his density theorem, from his large sieve and the approximate functional equation. The statement \eqref{hbls} is \cite[Corollary 2]{hb} for the real primitive characters of conductor at most $2Z$, of which the characters $(\frac\cdot d)$ are a subset; one of us has compared it with the published text. In \cite[Theorem 5.3]{ik} the weight is $V_s(y)=\frac1{2\pi i}\int_{(3)}y^{-u}G(u)\frac{\gamma(s+u)}{\gamma(s)}\frac{du}u$, with $G$ even, holomorphic and bounded in a strip, $G(0)=1$; here $g_t(u)=G(u)\gamma(\frac12+it+u)/\gamma(\frac12+it)$, the line is moved to $\re u=\epsilon$, and the bound on $V_t$ is \cite[Proposition 5.4]{ik}; this we quote without the book at hand. The proposition was added on 8 December and checked by a second reader; Volume III of \cite{book} proves the same count by the same method.
+
+\begin{corollary}[The modulus of \cite{liu}]\label{liuform}
+Let $q=18480$ and $\frac12\le\Theta<1$, and suppose that $(\mathrm E_\Theta)$ holds with $\mathcal D$ the set of all primes $d\equiv9239\bmod q$. Then $Z$, and in particular $\zeta$, has no zero in $\re s>\Theta$; for $\Theta=\frac12$ this is the Riemann Hypothesis.
+\end{corollary}
+
+\begin{proof}
+As for the Main Theorem, with Proposition~\ref{anyq} in place of Theorem B: the class contains $X^{1-o(1)}$ primes up to $X$, more than the $O(X^{1-(\beta-\frac12)^2/32+\epsilon})$ exceptions, for every $\Theta$. The principal character contributes $\zeta(s)\prod_{p\mid q}(1-p^{-s})$, whose Euler factors vanish only on $\re s=0$.
+\end{proof}
+
+\section{The matrix step in its minimal form: the Gram squeeze}\label{gram}
+
+In the formal region, $d$ fixed and $x\to\infty$, the only claimed proof of (E) is a matrix argument. We isolate it as one theorem with a proof of three lines. Section~\ref{complete} applies it to the cited inputs.
+
+\begin{theorem}[The Gram squeeze]\label{sq}
+Let $E$ be a number field of degree $f$ with embeddings $\sigma$ into $\mathbb C$, and let $T$ be a set of embeddings, the thick ones. Let $g\in E$, a positive integer $D$, an integer $n\ge1$, a real number $R$, and real numbers $A_\sigma$, $\tau_\sigma$, $\mu_\sigma\ge0$ for $\sigma\in T$ and $B_\sigma$ for $\sigma\notin T$ be given, with
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(S1)] \emph{integrality:} $g\ne0$ and $Dg$ is an algebraic integer;
+\item[(S2)] \emph{the thick places:} $\frac1n\log|\sigma(g)|\le A_\sigma-\mu_\sigma R+\tau_\sigma$ for $\sigma\in T$;
+\item[(S3)] \emph{the thin places:} $\frac1n\log|\sigma(g)|\le B_\sigma$ for $\sigma\notin T$.
+\end{itemize}
+Then
+\[
+R\sum_{\sigma\in T}\mu_\sigma\ \le\ \Bigl[\sum_{\sigma\in T}A_\sigma+\sum_{\sigma\notin T}B_\sigma+\frac fn\log D\Bigr]+\sum_{\sigma\in T}\tau_\sigma .
+\]
+\end{theorem}
+
+\begin{proof}
+By (S1) the norm of $Dg$ is a nonzero rational integer, so $\sum_\sigma\log|\sigma(g)|\ge-f\log D$. Bound the left side by (S2) and (S3) and divide by $n$.
+\end{proof}
+
+The bracket is the \emph{main amounts}. The theorem is useful when they cancel, so that what remains is the budget $\sum\tau_\sigma$ divided by the multiplicity $\sum\mu_\sigma$. The proof uses nothing about primes, lattices or theta functions.
+
+When $\sigma(g)$ is the determinant of a Gram matrix, information theory gives three ways to (S2), each weaker than the one before.
+
+\begin{lemma}[The entropy ladder]\label{ladderent}
+Let $G$ be positive definite Hermitian of order $n$, the covariance of a circular Gaussian vector $X$. Let $v_i$ be the conditional variance of $X_i$ given $X_1,\dots,X_{i-1}$, and let the indices be split into blocks $B$. Then
+\[
+\log\det G=\sum_i\log v_i\ \le\ \sum_B\log\det G_{BB}\ \le\ \sum_i\log G_{ii}.
+\]
+\end{lemma}
+
+\begin{proof}
+These are the chain rule $h(X)=\sum_ih(X_i\mid X_1,\dots,X_{i-1})$ and the fact that conditioning reduces entropy, applied within and between blocks. The second inequality is Hadamard's and the first is Fischer's.
+\end{proof}
+
+So (S2) follows from a bound for the rows, from a bound for blocks of rows, or from a bound for the Gram and Schmidt lengths $v_i$, and only the last is necessary.
+
+\emph{Frobenius at the inert primes.} The argument descends from Stepanov's method: one budget, a multiplicity, and a count taken that many times. In characteristic zero the Hilbert matrix is Stepanov's method with no Frobenius, and it gives a constant. Complex multiplication supplies a Frobenius at each inert prime.
+
+\begin{lemma}[Frobenius at an inert prime]\label{inert}
+Let $E$ have complex multiplication by the ring of integers of $K$ and good reduction at $p$, let $T(z)=\sum_kt_kz^k$ be its formal parameter as a series in the additive coordinate, and let $a_k=k!\,t_k$. If $p$ is inert in $K$ then $v_p(a_k)\ge v_p(k!)-\frac{k-1}{p^2-1}$, and $v_p(a_k)\ge v_p(k!)-\frac{k-1}{p-1}$ if $p$ splits. Hence $v_p(a_k)\ge\frac{kp}{p^2-1}-O(\log k)$ at inert primes, while the bound at split primes is empty.
+\end{lemma}
+
+\begin{proof}
+Let $p$ be inert. Multiplication by $p$ is an endomorphism of the formal group with $[p](T)=T(pz)$, and since the reduction is supersingular of height two, $[p](T)=pT+\sum_jc_jT^j$ with $p\mid c_j$ for $j<p^2$ and $c_{p^2}$ a unit \cite{lt}. Take $\varpi$ with $\varpi^{p^2-1}=p$ and put $Y(z)=T(\varpi z)/\varpi=\sum_ky_kz^k$, so $y_k=t_k\varpi^{k-1}$. Then $Y(pz)=pY+\sum_jc_j\varpi^{j-1}Y^j$, and every coefficient $c_j\varpi^{j-1}$ is divisible by $p$: for $j<p^2$ because $p\mid c_j$, and for $j\ge p^2$ because $v(\varpi^{j-1})\ge1$. So $Y(pz)/p-Y$ is a series in $Y$ with integral coefficients. Its coefficient at $z^k$ is $(p^{k-1}-1)y_k$, and the right side at $z^k$ involves only $y_1,\dots,y_{k-1}$. Since $y_1=1$ and $p^{k-1}-1$ is a unit for $k\ge2$, induction gives every $y_k$ integral, that is $v_p(t_k)\ge-(k-1)/(p^2-1)$. At a split prime the same argument runs with height one and $\varpi^{p-1}=p$.
+\end{proof}
+
+The bound is attained: at $k=p^{2a}$ the coefficient has valuation exactly $-(k-1)/(p^2-1)$, so the rate $p/(p^2-1)$ cannot be improved for this series. In the source the same Frobenius enters a second time, in the theorem on elementary divisors (Paper I of \cite{seo}, Section 37): a count of Stepanov's type, a Combinatorial Nullstellensatz with multiplicity, and a Frobenius cycle, the places permuted by $-p$ at an inert prime $p$. With the product formula the lemma alone gives a twisted inequality of Chebyshev's type that is weak by a factor two, because the inert primes are half of the primes and the main amounts do not match. Section~\ref{newresults} matches them.
+
+\input{matching_min}
+\input{depth_min}
+\input{deep_family}
+\section*{Appendix: the one curve normal form}\label{nfsec}\addcontentsline{toc}{section}{Appendix}
+
+Theorem~\ref{nr:Hq} assumes that the theta function has the \emph{one curve normal form} at the inert prime. We prove it here for curves with complex multiplication by the integers of $K=\mathbb Q(\sqrt{-d})$, $d\equiv7\bmod8$ prime, which includes $d=7$, for the translate $\theta^*$ of the sigma function corrected by a quadratic exponential (Theorem~\ref{nf:thm}). The argument is the one written out in Paper I of \cite{seo}, Section 11, with the quasi periods taken into account; it rests on classical facts alone: the theory of elliptic functions, complex multiplication, and Lubin and Tate's theorem (Lemma~\ref{inert}). For the translate $\theta$ itself the normal form is false (see the end of this section), but the averages $H_q$, $q>2$, of Theorem~\ref{nr:Hq} are the same for $\theta$ and $\theta^*$, so that theorem holds for $\theta$.
+
+\emph{Setting.} Let $C\subset\mathbb C$ be a lattice stable under $\mathcal O_K$ and $t$ a point of order two, scaled so that $\wp''(t)=2$. Put $e=\wp(t)$, $x(z)=\wp(z+t)-e$, $u(z)=\wp'(z+t)/2$ and $y=u-a_1x/2$ with $a_1^2=12e$. As $(e-e')(e-e'')=\wp''(t)/2=1$ for the values $e',e''$ of $\wp$ at the other two points of order two,
+\[
+u^2=x^3+ax^2+x,\qquad a=3e,\qquad x'^2=4x^3+a_1^2x^2+4x .
+\]
+Let $\zeta_{\rm W}$ be the Weierstrass zeta function and $\eta(\omega)$ its increment over $\omega\in C$. As $\eta$ is additive, $\eta(\omega)=s_2\omega+b\bar\omega$ for unique $s_2,b\in\mathbb C$, and Legendre's relation gives $b=\pi/\operatorname{area}(C)$. Put
+\[
+\theta(z)=\exp(-\zeta_{\rm W}(t)z)\frac{\sigma(z+t)}{\sigma(t)},\qquad\theta^*(z)=\theta(z)\exp(-s_2z^2/2),\]
+\[g=-\log\theta,\qquad g^*=-\log\theta^*=g+\tfrac12s_2z^2 .
+\]
+Both are even with value $1$ at $0$, $g''=e+x$ and $(g^*)''=e+s_2+x$; write $g^*_n=[z^n]g^*$. For $\omega\in C$,
+\[
+\theta^*(z+\omega)=\chi_t(\omega)\exp\bigl(b\bar\omega(z+\omega/2)\bigr)\theta^*(z),
+\]
+with a sign $\chi_t(\omega)$ that depends only on $\omega\bmod2C$: this follows from the period formula of $\sigma$, from $\zeta_{\rm W}(t)=\eta(2t)/2$, and from Legendre's relation, which makes $\exp((2t\,\eta(\omega)-\omega\,\eta(2t))/2)$ a sign.
+
+\emph{The value of $s_2$.} For $\alpha\in\mathcal O_K$ not real,
+\[
+(\alpha^2-\mathrm N\alpha)\,s_2=\sum_{0\ne v\in\ker\alpha}\wp(v),\qquad\ker\alpha=\alpha^{-1}C/C.
+\]
+Indeed $\sum_{v\in\ker\alpha}\wp(z+v)-\alpha^2\wp(\alpha z)$ is elliptic without poles, hence constant, and its value is the right side, since $\wp(z)-\alpha^2\wp(\alpha z)\to0$ as $z\to0$; integrating once and taking the increment over $\omega$ gives $\alpha\eta(\alpha\omega)-\mathrm N\alpha\,\eta(\omega)=\omega\sum_{v\ne0}\wp(v)$, and the left side is $(\alpha^2-\mathrm N\alpha)s_2\omega$. So $s_2$ is algebraic. For the curve of conductor $49$, $y^2+xy=x^3-x^2-2x-1$, with its rational point of order two, the scaled model is $u^2=x^3+\frac{3\sqrt7}4x^2+x$, so $e=\sqrt7/4$ and $\wp'^2=4\wp^3-\frac54\wp-\frac{\sqrt7}8$. Take $\alpha=\frac12(1+\sqrt{-7})$, of norm $2$. Complex conjugation maps $\ker\alpha$ to $\ker\bar\alpha\ne\ker\alpha$, so the point of order two in $\ker\alpha$ is not the real point $t$, and its value of $\wp$ is a root $\frac18(-\sqrt7\pm i)$ of $4X^2+\sqrt7X+\frac12$, the cofactor of $X-e$. The lattice is stable under conjugation, so $s_2$ is real, and as $\alpha^2-2=\frac12(-7+\sqrt{-7})$ this forces
+\[
+s_2=\frac1{4\sqrt7}=\frac e7,\qquad g^*_2=\frac{e+s_2}2=\frac1{\sqrt7},
+\]
+in agreement with an evaluation of the periods to $120$ digits (computed).
+
+\emph{The inert prime.} Let $p$ be inert in $K$; it is odd, as $2$ splits in $K$. Put $Q=p^2$, $i_0=p+1$ and $\rho_p=1/(Q-1)$. Fix a place of the algebraic numbers above $p$, read series in $\mathbb C_p$ with $v(p)=1$, and let $\mathcal O$ be the valuation ring. The model $u^2=x^3+ax^2+x$ is integral with good reduction at $p$: its invariant $j=256(a^2-3)^3/(a^2-4)$ is an algebraic integer by complex multiplication, so $v(a)<0$ is impossible, and so is $v(a^2-4)>0$ for integral $a$, while the discriminant is $16(a^2-4)$. Endomorphisms and translations by points of order two extend to the smooth model, so $y$ is an integral parameter at the point $z=0$, $x$ and $u$ lie in $\mathcal O[[y]]$, and $y(\alpha z)\in\mathcal O[[y]]$ for $\alpha\in\mathcal O_K$; each coefficient of $y(\alpha z)$ as a series in $y$ is a polynomial in $\alpha$, so the same holds for $\alpha$ in $\mathcal O_{K,p}$, the ring of integers of the unramified quadratic extension of $\mathbb Q_p$. Let $\xi\in\mathcal O_{K,p}$ be a primitive root of unity of order $Q-1$ and
+\[
+T(z)=\frac1{Q-1}\sum_{j=0}^{Q-2}\xi^{-j}y(\xi^jz).
+\]
+Then $T$ is an integral parameter with $T'(0)=1$, so $\mathcal O[[T]]=\mathcal O[[y]]$, and $T(\xi z)=\xi T(z)$, so $T$ has only degrees $\equiv1\bmod Q-1$ and $T\equiv z\bmod z^Q$. Hence a series in $\mathcal O[[y]]$ has integral coefficients in $z$ in the degrees below $Q$; in particular $x$ and $u$ do.
+
+\begin{lemma}[Frobenius congruence]\label{nf:frob}
+$R_p=\theta^*(pz)/\theta^*(z)^Q\in1+p\mathcal O[[y]]$, and $Qg^*(z)-g^*(pz)=\log R_p\in p\mathcal O[[y]]$. The quotient $R_p$ is the same for $\theta$.
+\end{lemma}
+
+\begin{proof}
+The last assertion holds because $\exp(-s_2(pz)^2/2)=\exp(-s_2z^2/2)^Q$. By the multiplier of $\theta^*$, and as $p$ is odd, $R_p$ is even and elliptic. The zeros of $\theta^*(pz)$ are the points $t+v$, $v\in\ker p$, as $pt=t$, so the only pole of $R_p$ is at $t$, of order at most $Q-1$, and $R_p$ is a polynomial in $x$ of degree at most $(Q-1)/2$ with constant term $1$. For $3\le n<Q$, $n(n-1)g^*_n=[z^{n-2}]x$ is integral and $v(n(n-1))\le1$, so $v((Q-p^n)g^*_n)\ge1$; the terms of degree $2$ cancel, and $g^*_0=g^*_1=0$. So $\log R_p$, and with it $R_p-1$, lies in $p\mathcal O$ in every degree below $Q$. As $x=z^2+\cdots$ is integral in these degrees, comparing the coefficients of $z^{2k}$, $2k<Q$, in turn puts every coefficient of the polynomial $R_p-1$ in $p\mathcal O$. Hence $R_p\in1+p\mathcal O[[y]]$, and $\log R_p\in p\mathcal O[[y]]$, since $v(p^k/k)\ge1$ for $p\ge3$.
+\end{proof}
+
+\begin{lemma}[averaging]\label{nf:avg}
+Put $g^{*\flat}=\frac1{Q-1}\sum_{j=0}^{Q-2}\xi^{-ji_0}g^*(\xi^jz)$, the part of $g^*$ in degrees $\equiv p+1\bmod Q-1$. Then $\exp(g^{*\flat}-g^*)\in1+y\mathcal O[[y]]$.
+\end{lemma}
+
+\begin{proof}
+Let $\alpha\in\mathcal O_K$ be prime to $2p$ and $N=\mathrm N\alpha$. As $2$ splits, $(\mathcal O_K/2)^\times$ is trivial, so $\alpha\equiv1\bmod2$; hence $N$ is odd, $\alpha t=t$ and $\alpha\omega\equiv\omega\bmod2C$. Since $\alpha\,\overline{\alpha\omega}=N\bar\omega$, the multipliers of $\theta^*(\alpha z)$ and $\theta^*(z)^N$ agree, and $R_\alpha=\theta^*(\alpha z)/\theta^*(z)^N$ is even and elliptic, with zeros at the points $t+v$, $0\ne v\in\ker\alpha$, and a pole of order $N-1$ at $t$. Comparing divisors and the value at $0$,
+\[
+R_\alpha=\prod_{\{v,-v\}}\Bigl(1-\frac{x}{\wp(v)-e}\Bigr),
+\]
+one factor for each pair $\{v,-v\}$ of nonzero points of $\ker\alpha$. Each $\wp(v)-e$ is a unit: reduction is injective on the points of order prime to $p$, so $v$ reduces neither to the origin nor to $t$, and on the smooth model $x=0$ only at $t$. So $R_\alpha\in1+x\mathcal O[x]$, and, as $N^{-1}\in\mathbb Z_p$, $R_\alpha^{-1/N}=\exp(N^{-1}g^*(\alpha z)-g^*(z))\in1+y\mathcal O[[y]]$. In each degree in $y$ the coefficient of $\exp(cg^*(\alpha z)-g^*(z))$ is a polynomial in $(c,\alpha)$, and $\mathcal O$ is closed, so integrality passes to $p$ adic limits. The $\alpha$ above are dense in $\mathcal O_{K,p}^\times$ (prescribe $1$ modulo $2$ and any unit modulo $p^n$), and as $\alpha\to\xi^j$, $N^{-1}\to\xi^{-j(p+1)}$, since conjugation induces Frobenius on $\mathcal O_{K,p}$. So $\exp(\xi^{-ji_0}g^*(\xi^jz)-g^*(z))\in1+y\mathcal O[[y]]$ for each $j$; multiply over $j<Q-1$ and take the power $1/(Q-1)\in\mathbb Z_p$.
+\end{proof}
+
+\begin{lemma}[a unit]\label{nf:unit}
+The coefficient of $z^{p-1}$ in $x$ is a unit.
+\end{lemma}
+
+\begin{proof}
+From $x'^2=4x^3+a_1^2x^2+4x$, $(x^nx')'=(4n+6)x^{n+2}+(n+1)a_1^2x^{n+1}+(4n+2)x^n$. The coefficient of $z^{p-1}$ on the left is $p[z^p](x^nx')\in p\mathcal O$, as $x^nx'$ is integral in degrees below $Q$. Write $h_n=[z^{p-1}]x^n$ and $p=2k+1$. If $v(h_1)>0$, then, as $h_0=0$ and $4n+6$ is a unit for $n\le k-2$, the relations for $n=0,\dots,k-2$ give $v(h_n)>0$ for all $n\le k$; but $h_k=1$. (For $p=3$, $k=1$ and $h_1=1$ directly.)
+\end{proof}
+
+\begin{lemma}[scaled parameter]\label{nf:scaled}
+There is $\varpi$ with $v(\varpi)=\rho_p$ such that $Y=T(\varpi z)/\varpi\in\mathcal O[[z]]$ and $Y\equiv\sum_{j\ge0}z^{Q^j}\bmod p\mathcal O[[z]]$.
+\end{lemma}
+
+\begin{proof}
+The reduction at the inert prime $p$ is supersingular, of height two (Lemma~\ref{inert}), and multiplication by $p$ commutes with $\xi$, so $[p]_T=pT+b_1T^Q+\sum_{n\ge2Q-1}b_nT^n$, with integral $b_n$, $b_n=0$ unless $n\equiv1\bmod Q-1$, and $b_1$ a unit. Choose $\varpi^{Q-1}=-p/b_1$. Then
+\[
+Y(pz)/p=Y-Y^Q+\sum_{n\ge2Q-1}\frac{b_n\varpi^{n-1}}pY^n,
+\]
+and $v(\varpi^{n-1}/p)\ge1$ for $n\ge2Q-1$. With $y_k=[z^k]Y$, the coefficient of $z^k$ on the left is $p^{k-1}y_k$, and on the right it is $y_k$ plus terms in $y_1,\dots,y_{k-1}$; since $y_1=1$ and $p^{k-1}-1$ is a unit for $k\ge2$, induction gives $Y$ integral, and modulo $p$ it gives $Y\equiv z+Y^Q$. Iterating, as $Q$th powers are additive modulo $p$, gives the formula.
+\end{proof}
+
+\begin{theorem}[the one curve normal form]\label{nf:thm}
+Let $\varpi$ be as in Lemma~\ref{nf:scaled} and $c_\varpi=\varpi^{p+1}/p$. Then $\theta^*(\varpi z)=W\exp(c_\varpi\Xi_1)$ with $W\in1+z\mathcal O[[z]]$ and $\Xi_1\in z^{p+1}\mathcal O[[z]]$ supported in the degrees $\equiv p+1\bmod Q-1$, and $\Xi_1\equiv\lambda Y^{p+1}\equiv\lambda\bigl(\sum_{i\ \mathrm{odd}}z^{p^i}\bigr)\bigl(\sum_{i\ \mathrm{even}}z^{p^i}\bigr)\bmod p$ with $\lambda$ a unit.
+\end{theorem}
+
+\begin{proof}
+Put $c_\varpi\Xi_1=-g^{*\flat}(\varpi z)$ and $W=\exp(g^{*\flat}-g^*)(\varpi z)$, so that $\theta^*(\varpi z)=W\exp(c_\varpi\Xi_1)$; $W$ is integral by Lemma~\ref{nf:avg}, since $T(\varpi z)=\varpi Y$ is integral by Lemma~\ref{nf:scaled}. The projection $f\mapsto\frac1{Q-1}\sum_j\xi^{-ji_0}f(\xi^jz)$ commutes with $f(z)\mapsto f(pz)$ and, as $T(\xi z)=\xi T(z)$, keeps the powers of $T$ of degree $\equiv i_0\bmod Q-1$ and preserves $p\mathcal O[[T]]$. Applied to Lemma~\ref{nf:frob} it gives
+\[
+Qg^{*\flat}(z)-g^{*\flat}(pz)=p\bigl(lT^{i_0}+T^{i_0+Q-1}H(T)\bigr),\qquad l\in\mathcal O,\ H\in\mathcal O[[T]].
+\]
+Substitute $\varpi z$ and divide by $-Qc_\varpi$. The coefficient of $z^n$ on the left becomes $(1-p^{n-2})[z^n]\Xi_1$; on the right the first term becomes $-lY^{i_0}$, and the second has the factor $\varpi^{Q-1}\in p\mathcal O$. In the support of $\Xi_1$, $n\ge p+1>2$, so $1-p^{n-2}\equiv1\bmod p$; hence $\Xi_1$ is integral and $\Xi_1\equiv\lambda Y^{p+1}\bmod p$ with $\lambda=-l$. By Lemma~\ref{nf:scaled}, $Y^{p+1}=Y\cdot Y^p\equiv\bigl(\sum_jz^{p^{2j}}\bigr)\bigl(\sum_jz^{p^{2j+1}}\bigr)$. Finally $[z^{p+1}]\Xi_1=-pg^*_{p+1}=-[z^{p-1}]x/(p+1)$, a unit by Lemma~\ref{nf:unit}, and $[z^{p+1}]Y^{p+1}\equiv1$, so $\lambda$ is a unit.
+\end{proof}
+
+\emph{The translate itself.} Since $2\not\equiv i_0\bmod Q-1$, $g^\flat=g^{*\flat}$, so $\exp(g^\flat-g)=\exp(g^{*\flat}-g^*)\exp(s_2z^2/2)$ and $\theta(\varpi z)=\theta^*(\varpi z)\exp(s_2\varpi^2z^2/2)$. If $v(s_2)\ge\frac1{p+1}$ the last factor is integral and Theorem~\ref{nf:thm} holds for $\theta$ with another $W$. Otherwise it fails for $\theta$, for every choice of $W$ and $\Xi_1$: the map $f\mapsto f(\xi z)/f(z)^{\xi^{p+1}}$ takes integral series with constant term $1$ to such series, and takes $\exp(c_\varpi\Xi_1)$ to one, since $\Xi_1(\xi z)-\xi^{p+1}\Xi_1(z)\in p\mathcal O[[z]]$ by the congruence and $v(pc_\varpi)=\frac1{p-1}$; applied to $\theta(\varpi z)$ and to $\theta^*(\varpi z)$ it would make $\exp(\frac12s_2\varpi^2(\xi^2-\xi^{p+1})z^2)$ integral, where $\xi^2-\xi^{p+1}$ is a unit, and this needs $v(s_2\varpi^2)\ge\frac1{p-1}$. For the curve of conductor $49$, $s_2=e/7$ is a unit at every inert $p$, so Theorem~\ref{nf:thm} fails for $\theta$ at every inert prime, and so does Lemma~\ref{nf:avg}: $\exp(g^{*\flat}-g^*)$ has integral coefficients in the degrees below $Q$, and $\exp(s_2z^2/2)$ has the coefficient $(s_2/2)^p/p!$, of valuation $-1$, in degree $2p<Q$. This is the form in which the earlier version stated the normal form. \emph{Computed:} at $p=3,5,13,17$ the series $\exp(g^\flat-g)$ is not integral below degree $Q$, first in degree $2p$ (at $p=3$ its coefficient of $z^6$ is $-163e/3840$, against $-23e/490$ for $\exp(g^{*\flat}-g^*)$), while $\exp(g^{*\flat}-g^*)$ is a series in $x$ with integral coefficients through degree $3Q$ in $z$.
+
+
+
+
+
+\section*{Appendix: the ledger of the proof}\label{ledgerapp}\addcontentsline{toc}{section}{Appendix: the ledger}
+\emph{Status.} The Riemann Hypothesis and GRH for Dirichlet $L$ functions are formally verified in Lean in the editions of \cite{sernau}, which have not been refereed; the quasi Riemann Hypothesis in $\re s>\frac78$ is \cite{oai26a}, also in Lean and unrefereed. This paper gives a different route, ours, from one existence statement to the Riemann Hypothesis, and proves parts of that statement; the depth input it still takes consists of parts of four lemmas (R1) to (R4), not of the lemmas whole, and of the statements behind Alp\"oge's Theorem C; these parts are listed in Table~B of the appendix and are Alp\"oge's. Neither this paper nor its companion chapters \cite{chapter7,chapter8} have been refereed.
+
+Table~A lists what is proved, here or in \cite{chapter7,chapter8}, from classical published theorems. Table~B lists what is still taken from Alp\"oge's construction and what we have toward each item. The proof is complete relative to Table~B and to the results marked with a dagger in Tables~A and~B, which have not been checked by a second reader.
+
+
+
+Since the first version of Table~B, these left it: the Bessel sum, the finite main term, the three inputs of the colength, the averaging map and their assembly, the extreme term lemma with (G), the fact on Schur algebras (now classical and cited), the linear algebra of Ribet's method, the Gram section with its bounds, the level facts of the count, the normalisation of the Weil representation, the vanishing of the terms whose characters do not agree, the unfolding into amplitudes with weights on orbits, the effect of the cut on the second moment (Q1b), the cut pair, and the decay majorant of the Bessel function. Of these, a second reader has checked the Bessel sum, and, in the companion chapter \cite{chapter8}, the vanishing of the terms whose characters do not agree, the unfolding with weights on orbits, the effect of the cut on the second moment, the cut pair and the decay majorant, with every result that chapter proves toward them, relative to the facts on the stationary position in Table~B, to the classical identification of a weight minor with a highest vector coefficient and to a hypothesis on the gap of the parameter. The others carry a dagger. The depth of the construction lies among the items of Table~B; we do not single out one of them. Until each has a proof of our own or a citation a referee would accept, the depth input remains Alp\"oge's.
+
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{alpoge} L. Alp\"oge, Remark on the Riemann hypothesis, note, alpo.ge/remark.pdf, 20 November 2026, with a Lean~4 formalisation; editions by L. Sernau, github.com/lsernau/grh-lean.
+\bibitem{sernau} L. Sernau, grh-lean: readable and compact Lean~4 editions of the proof of Alp\"oge and Claude of the generalised Riemann hypothesis for Dirichlet $L$ functions, github.com/lsernau/grh-lean, commit 72fead1 of 25 November 2026: the compact edition (the declarations named in the Sources paragraph and in Section~\ref{complete}) and the readable edition (the source map of Section~\ref{complete}, and the base of the files ShortProof and Bridge); formally verified in Lean, not refereed.
+\bibitem{chapter7} N. G. Polson and V. Sokolov, The Depth Input: Our Route to the Star Inequality, chapter of Volume III of \cite{book}, draft of 6 December 2026, not refereed.
+\bibitem{chapter8} N. G. Polson and V. Sokolov, Theorem A and the Real Place of R2, from Named Inputs, companion chapter, draft of 7 December 2026, not refereed.
+\bibitem{gelfond} A. O. Gelfond, editorial comments in P. L. Chebyshev, Collected Works, Vol. 1, Moscow and Leningrad, 1944, 285 to 288.
+\bibitem{nair} M. Nair, A new method in elementary prime number theory, J. London Math. Soc. (2) 25 (1982), 385 to 391.
+\bibitem{pritsker} I. E. Pritsker, The Gelfond and Schnirelman method in prime number theory, Canad. J. Math. 57 (2005), 1080 to 1101.
+\bibitem{gsnlimit} Another factor of integer polynomials with minimal integrals, arXiv:2604.15157, 2026.
+\bibitem{barriers} N. G. Polson and V. Sokolov, Barriers to a Constructive Proof of Depth, unpublished note, December 2026, not refereed.
+\bibitem{mindepth} N. G. Polson and V. Sokolov, Toward a Minimal Proof of Depth, unpublished note, December 2026, not refereed.
+\bibitem{owndepth} N. G. Polson and V. Sokolov, Toward our own depth, unpublished companion note, December 2026, not refereed.
+\bibitem{seo} J. Seo, The Riemann Hypothesis via the Alp\"oge and Claude method, Papers I to V, 2026, doi:10.5281/zenodo.24687142; AI assisted, not peer reviewed.
+\bibitem{book} N. G. Polson and V. Sokolov, Computing the Riemann Hypothesis, three volumes, version 3.3.0, Zenodo, 2026, Volume III doi:10.5281/zenodo.24813361.
+\bibitem{zhao} T. Zhao, On the mean values of the error terms in Mertens' theorems, Res. Number Theory 11 (2025), Art. 62.
+\bibitem{bondesson} L. Bondesson, Generalized Gamma Convolutions and Related Classes of Distributions and Densities, Springer, 1992.
+\bibitem{hb} D. R. Heath Brown, A mean value estimate for real character sums, Acta Arithmetica 72 (1995), 235 to 275.
+
+\bibitem{ik} H. Iwaniec and E. Kowalski, Analytic Number Theory, American Mathematical Society Colloquium Publications 53, 2004.
+\bibitem{landau} E. Landau, \"Uber einen Satz von Tschebyschef, Mathematische Annalen 61 (1906), 527 to 550.
+\bibitem{liu} B. Liu, On a complete written proof of the Riemann Hypothesis, arXiv:2611.38136, 27 November 2026.
+\bibitem{lt} J. Lubin and J. Tate, Formal complex multiplication in local fields, Ann. of Math. 81 (1965), 380 to 387.
+\bibitem{rs} J. B. Rosser and L. Schoenfeld, Approximate formulas for some functions of prime numbers, Illinois J. Math. 6 (1962), 64 to 94.
+\bibitem{cs} S. Chowla and A. Selberg, On Epstein's zeta function, J. reine angew. Math. 227 (1967), 86 to 110.
+\bibitem{lerch} M. Lerch, Sur quelques formules relatives au nombre des classes, Bull. Sci. Math. (2) 21 (1897), 290 to 304.
+\bibitem{fs} G. Frobenius and L. Stickelberger, Zur Theorie der elliptischen Functionen, J. reine angew. Math. 83 (1877), 175 to 179.
+\bibitem{linnik} Yu. V. Linnik, On the least prime in an arithmetic progression I, II, Mat. Sb. 15 (57) (1944), 139 to 178 and 347 to 368.
+
+\bibitem{jin} K. Jin, A proof of the generalized Riemann hypothesis for Dirichlet $L$ functions, an exposition of the Lean development \texttt{grh-compact} of L. Alp\"oge and Claude, version of 26 November 2026, \texttt{github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis}. Not refereed.
+
+\bibitem{nelson} P. Nelson, GRH via exercises, a workbook following the Lean development, version of 7 December 2026, \texttt{github.com/ultronozm/grh-workbook}. Not refereed.
+
+\bibitem{simkin} M. Simkin, A full prosification of the Lean proof of GRH, thirty manuscripts in five volumes, 2692 pages, version of 2 December 2026, \texttt{github.com/simsim314/GRH-Prose-Sernau}. AI assisted by the author's statement, not refereed.
+
+\bibitem{wang} L. Wang, From Theta Lifts to the Proof of the Generalized Riemann Hypothesis (in Chinese), 262 pages, 1 December 2026, \texttt{github.com/Euler2023/grh-blueprint}. AI assisted by the author's statement, not refereed.
+\bibitem{mv} H. L. Montgomery and R. C. Vaughan, Multiplicative Number Theory I, Cambridge University Press, 2007.
+\bibitem{walfisz} A. Walfisz, Weylsche Exponentialsummen in der neueren Zahlentheorie, Deutscher Verlag der Wissenschaften, Berlin, 1963.
+\bibitem{thorin} O. Thorin, On the infinite divisibility of the lognormal distribution, Scand. Actuarial J. (1977), 121 to 148.
+\bibitem{oai26a} Formal proof in Lean of the quasi Riemann Hypothesis in $\re s>\frac78$, 2026; unrefereed. Cited as OAI26a.
+\bibitem{kawanaka} N. Kawanaka, Generalized Gelfand and Graev representations and Ennola duality, in Algebraic Groups and Related Topics, Adv. Stud. Pure Math. 6 (1985), 175 to 206.
+\bibitem{richardson} R. W. Richardson, Conjugacy classes in parabolic subgroups of semisimple algebraic groups, Bull. London Math. Soc. 6 (1974), 21 to 24.
+\bibitem{gqt} W. T. Gan, Y. Qiu and S. Takeda, The regularized Siegel and Weil formula (the second term identity) and the Rallis inner product formula, Invent. Math. 198 (2014), 739 to 831.
+\bibitem{donkin} S. Donkin, On Schur algebras and related algebras I, J. Algebra 104 (1986), 310 to 328.
+
+\bibitem{green93} J. A. Green, Combinatorics and the Schur algebra, J. Pure Appl. Algebra 88 (1993), 89 to 106.
+\bibitem{km} A. Kleshchev and R. Muth, Based quasi hereditary algebras, J. Algebra 558 (2020), 504 to 522; arXiv 1810.02844 (numbering of version 1).
+\bibitem{cps} E. Cline, B. Parshall and L. Scott, Integral and graded quasi hereditary algebras I, J. Algebra 131 (1990), 126 to 160.
+\bibitem{ribet} K. Ribet, A modular construction of unramified $p$ extensions of $\mathbb Q(\mu_p)$, Invent. Math. 34 (1976), 151 to 162.
+\bibitem{mr} B. Mazur and K. Rubin, Ranks of twists of elliptic curves and Hilbert's tenth problem, Invent. Math. 181 (2010), 541 to 575.
+\bibitem{guides} S. Sharma, RH Lean Explorer: guides to the Lean proof, riemannhypothesissolved.com/guides, consulted 6 December 2026; an index of expositions, not refereed.
+\bibitem{bolan} M. Bolan, The Alp\"oge and Claude argument for Dirichlet GRH, manuscript, 436 pages, 26 November 2026, github.com/mjtb49/GRH; AI assisted by the author's statement, not refereed.
+\bibitem{bv} E. Bombieri and J. Vaaler, On Siegel's lemma, Invent. Math. 73 (1983), 11 to 32.
+\bibitem{polson17} N. G. Polson, On Hilbert's 8th problem, arXiv:1708.02653, 2017 (version 26, 2026).
+\bibitem{polson18a} N. G. Polson, Riemann, Thorin, van Dantzig pairs, Wald couples and Hadamard factorisation, arXiv:1804.10043, 2018 (version 9, 2026).
+\bibitem{polson18b} N. G. Polson, Riemann Hypothesis: a GGC factorisation, arXiv:1806.07964, 2018.
+\bibitem{nakamura15} T. Nakamura, A complete Riemann zeta distribution and the Riemann hypothesis, Bernoulli 21 (2015), 604 to 617.
+\bibitem{nakamurasuzuki} T. Nakamura and M. Suzuki, On infinitely divisible distributions related to the Riemann hypothesis, Statist. Probab. Lett. 201 (2023), 109889.
+\bibitem{sra} S. Sra, On some positivity properties of the Riemann Xi function, arXiv:2611.02944, 2026.
+\bibitem{diamond82} H. G. Diamond, Elementary methods in the study of the distribution of prime numbers, Bull. Amer. Math. Soc. (N.S.) 7 (1982), 553 to 589.
+\bibitem{nair82} M. Nair, On Chebyshev type inequalities for primes, Amer. Math. Monthly 89 (1982), 126 to 129.
+\bibitem{rvz93} F. Rodr\'{\i}guez Villegas and D. Zagier, Square roots of central values of Hecke $L$ series, in Advances in Number Theory (Kingston, 1991), Oxford University Press, 1993, 81 to 99.
+\bibitem{larsonsmith} H. Larson and G. Smith, Congruence properties of Taylor coefficients of modular forms, Int. J. Number Theory 10 (2014), 1501 to 1518.
+\bibitem{ingham} A. E. Ingham, The Distribution of Prime Numbers, Cambridge Tracts in Mathematics and Mathematical Physics 30, Cambridge University Press, 1932.
+\bibitem{bombieripila} E. Bombieri and J. Pila, The number of integral points on arcs and ovals, Duke Math. J. 59 (1989), 337 to 357.
+\bibitem{hbdet} D. R. Heath Brown, The density of rational points on curves and surfaces, Ann. of Math. 155 (2002), 553 to 595.
+\bibitem{laurent94} M. Laurent, Linear forms in two logarithms and interpolation determinants, Acta Arith. 66 (1994), 181 to 199.
+\bibitem{kowalskimichel} E. Kowalski and P. Michel, Zeros of families of automorphic $L$ functions close to $1$, Pacific J. Math. 207 (2002), 411 to 431.
+\bibitem{jutila81} M. Jutila, On the mean value of $L(\frac12,\chi)$ for real characters, Analysis 1 (1981), 149 to 161.
+\end{thebibliography}
+
+\clearpage
+\begin{table}[p]\centering\footnotesize
+\textsc{Table A. What is ours}\\[4pt]
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{9.8cm}>{\raggedright\arraybackslash}p{1.6cm}}
+\hline
+part & proved & where\\\hline
+From (D$_{1/2}$) to the Riemann Hypothesis & Thorin form; Theorem A on windows; the one sided twisted bound; the twisted Chebyshev inequality, Stirling term and period matched; the Gram squeeze & this paper\\[2pt]
+Bookkeeping of (D$_{1/2}$) & remainder from the places; the chain; regular families assembled prime by prime & \cite{chapter7}\\[2pt]
+Divisibility & Frobenius congruence; normal form and capped count at every inert prime; kernel bound with low columns; Schur entries to minors; the ramified prime, for the normalised kernel; collisions; local divisibility & this paper, \cite{chapter7}\\[2pt]
+Exceptional primes & not payable by the loss; orbits and full marks; diagram facts & \cite{chapter7}\\[2pt]
+Hecke input, valuation & the local step, by the $q$ Vandermonde identity; one lift at a neighbour, from five properties of the theta kernel (the kernel bound uses the edition's null frame method); the chain for one tuple of data, from seven properties, and its counting estimate\textsuperscript{\dag} & \cite{chapter7}\\[2pt]
+Hecke input, colength\textsuperscript{\dag} & in every rank: deep forms are few; terms of least height have defect at most zero, and the Pieri cone fills $1/\#\mathrm{Flags}(\mathbb F_q^k)$ of every slab; central idempotents of Schur algebras have multinomial denominators (one cited fact); the assembly & \cite{chapter7}\\[2pt]
+Theta lifts & Theorem A: transference, short bases, Schur estimate, size of a lift relative to (CM) and (Br), projection; seesaw principle, iterated unfolding, Fourier coefficient of a theta lift & \cite{chapter7,chapter8}\\[2pt]
+Moments & Theorem B from its moments; the Bessel sum, exactly for one plane, and $\Sigma-1\le q^{7\varrho^2+14\varrho+16-2n}$ for every number of planes and $n\ge4\varrho+3$ (Kawanaka and Richardson cited); with the reduction to one place, the trace bound (U2) & \cite{chapter7}\\[2pt]
+Remaining terms (Q2)\textsuperscript{\dag} & gain: the congruence, its integrality, the index, the lattice of a link and the cut at every cell rank. Count: Siegel's lemma; the sum over classes and lattices, with trivial stabilisers and the index of the level; the count of frames in full, with the sizes of near terms. Size: Schur's test for an orbit; rigidity and packing of frames; on the open cell, the Gram section with bounds, the Haar density with its constant, the Sobolev step & \cite{chapter7}\\[2pt]
+Main term, finite analogue\textsuperscript{\dag} & a vector fixer carries at most $q^{-0.9(r-2)}$ of the intertwining mass, at one place and at several; the top frame vector saves its full index & \cite{chapter7}\\[2pt]
+Twisting\textsuperscript{\dag} & roots of unity that serve all powers up to $m$: in the twisting theorem the number of lifts enters only here, and costs nothing in the bound; one step of the descent with tied primes, from the tilting lemma & \cite{chapter7}\\[2pt]
+Theorem C\textsuperscript{\dag} & the lower bound for the covolume, from six inputs: the twisted lattice with injective lifts, (C1) to (C4), three relations between the parameters; the Gram form of a chain of lifts from commuting squares and their adjoints; (C2) and (C3) each from a list of named inputs & \cite{chapter7}\\\hline
+\end{tabular}
+\end{table}
+
+
+\begin{table}[p]\centering\small
+\textsc{Table B. What is still taken from Alp\"oge's construction}\\[4pt]
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{p{1.0cm}>{\raggedright\arraybackslash}p{7.2cm}>{\raggedright\arraybackslash}p{5.9cm}}
+\hline
+item & still taken (kind) & ours toward it\\\hline
+(R1) & (C1): the branching pairing on the last path, its denominators and size, the square identity, delta forms (bookkeeping) & grid of paths and turns, transport of periods, assembly\textsuperscript{\dag}\\[1pt]
+(R1) & local factors of the Rallis inner product formula; seesaw coordinates and the cut (classical, definitions); (CM) and (Br) in the form the size of a lift uses (statements about the construction) & cited (Gan, Qiu, Takeda); the seesaw analysis\\[1pt]
+(R2) & (Q1): at a real place, four facts about a stationary position of bounded size (analysis); a gap of the parameter at the real places (reading); the identification of a weight minor with a highest vector coefficient (classical); that the class cutoffs are a partition of unity in boxes (reading) & assembly of (Q1); scalar cosets; every agreeing term has a cell rank\textsuperscript{\dag}; terms whose characters do not agree contribute zero; the weights on orbits, the cut over a block and (Q1b) in full; the properties of the explicit integral (polar formula, compact averaging, Casimir eigenvalue, highest vector), the size of the stationary position and the trace identity; the Bessel function with its decay majorant and cut pair, from the statements on the left; the decay and the variation of the coefficient; that the Bessel average does not vanish, with its lower bound, the space of the stationary position, the phase as a character, the localisation, the expansion of the denominator, the near identity form and the cone estimate; the packing bound for terms by length\textsuperscript{\dag}\\[1pt]
+(R2) & (Q2). Size: beyond the items of (Q1), the local bounds of the cut; facts on the cutoff on unipotent orbits. Count: definitions only (boxed point, level, lattice of a class, terms, labels, moves). Gain: definitions only & size of an orbit (Schur's test, Hua's integral, kernel bound, averaging, rigidity and packing of frames, covolume); the open cell in full from a Bessel system (Schur's bound, Gram section, Haar density, Sobolev step); sum over classes and lattices; frames over a lattice in full; the gain at every cell rank\textsuperscript{\dag}\\[1pt]
+(R3) & Hecke chain: one fixed character of the construction; standard data; level payment; kernel at $d$ and at inert primes dividing $q_1$ (reading, arithmetic) & local step, one lift, the chain, counting estimate, the gain at the full mark, parameter comparisons, diagrams, chain data, gauges\textsuperscript{\dag}; kernel at the other inert primes\\[1pt]
+(R3) & colength: edge modules compared with ours by statement, not line by line (reading) & three inputs, the averaging map, the extreme term lemma, assembly\textsuperscript{\dag}; the group spans the Schur algebra; the saturation of the ideals of upper sets of dominant weights is classical and cited \cite{green93,km}\\[1pt]
+(R4) & per prime twisting: twist polynomials (Greenberg and Wiles count); Selmer length on the main summand with the crystalline defect; detection and triangle cost on the characters; Ribet element to Selmer class (arithmetic core) & summation over primes; the linear algebra of Ribet's method, up to the element with its valuation\textsuperscript{\dag}; $m$ powers\textsuperscript{\dag}\\[1pt]
+(R4) & agreement of definitions: data, Bessel sum, main term, edge operator (definitions) & reading only\\[1pt]
+Thm.\ C & integral Weyl basis; commuting squares of lifts up to scalars, injective descent; size of the first lift; divisibility of test form pairings; summability (arithmetic) & Theorem C from six inputs; trivial stabilisers; injective chains\textsuperscript{\dag}\\\hline
+\end{tabular}
+\end{table}
+
+\end{document}

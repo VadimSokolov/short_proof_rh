@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "A Proof of the Riemann Hypothesis"
+type: article
+authors:
+  - family-names: Polson
+    given-names: Nicholas G.
+    affiliation: "Booth School of Business, University of Chicago"
+  - family-names: Sokolov
+    given-names: Vadim
+    affiliation: "Department of Systems Engineering and Operations Research, George Mason University"
+    orcid: "https://orcid.org/0000-0002-6618-2965"
+version: "93"
+date-released: "2026-12-11"
+doi: "10.5281/zenodo.25069387"
+license: CC-BY-4.0
+repository-code: "https://github.com/VadimSokolov/short_proof_rh"
+keywords:
+  - Riemann Hypothesis
+  - generalized gamma convolution
+  - Thorin measure
+  - twisted prime sums
+  - complex multiplication

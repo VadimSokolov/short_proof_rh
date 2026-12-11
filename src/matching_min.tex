@@ -1,0 +1,162 @@
+\section{Matching and depth at depth one}\label{newresults}
+
+The Gram squeeze of Section~\ref{gram} needs two things we cannot supply in the formal region: main amounts that match, and depth. This section tests both with the jets of the curves $y^2=x^3-x$ and $y^2+xy=x^3-x^2-2x-1$, with complex multiplication by $\mathbb Z[i]$ and by the integers of $\mathbb Q(\sqrt{-7})$, the case $d=7$ of the deduction. Statements marked \emph{computed} are numerical illustrations, exact or high precision computations; none of them is used in any proof.
+
+\subsection*{Sizes}
+
+\begin{lemma}[the cost of a jet]\label{nr:focklem}
+In the Fock space with norm $\|f\|^2=\frac{2\tau}\pi\int|f|^2e^{-2\tau|z|^2}dA$, the functional $f\mapsto f^{(j)}(0)$ has norm $\sqrt{j!(2\tau)^j}$. If $f$ is entire with $|f(z)|\le Ce^{\tau|z|^2}$, then $\log|f^{(j)}(0)|\le\frac12\log j!+\frac j2\log2\tau+O(\log j)$.
+\end{lemma}
+
+\begin{proof}
+The monomials are orthogonal with $\|z^j\|^2=j!/(2\tau)^j$. For the second statement use Cauchy's estimate on $|z|^2=j/(2\tau)$ and Stirling's formula.
+\end{proof}
+
+So a jet costs $\log j!$ as a coefficient of a meromorphic function, the formal exponential of Lemma~\ref{inert}, but only $\frac12\log j!$ as a row of a Gram matrix or as a jet of an entire function of order two. That half is what the squeeze needs: the factor two after Lemma~\ref{inert} is the difference.
+
+\emph{Computed.} The Weierstrass function $\sigma$ of $E$ ($g_2=4$, $g_3=0$, lattice of area $A=\varpi^2$, $\varpi=\Gamma(\frac14)^2/(2\sqrt{2\pi})$) and the functions $\sigma_k=\sigma\sqrt{\wp-e_k}$ have type $\tau=\pi/(2A)$ and integer jets, and for $80\le j\le400$
+\[
+\tfrac1j\bigl(\log|f^{(j)}(0)|-\tfrac12\log j!\bigr)\in[-0.40,-0.38],\qquad\tfrac12\log\tfrac\pi A=-0.3916 .
+\]
+The products of two of them, of type $2\tau$, give $-0.045$, against $\frac12\log\frac{2\pi}A=-0.0450$. Lemma~\ref{nr:focklem} is sharp for theta functions (computed).
+
+\subsection*{The two meet at a constant}
+
+\begin{proposition}[the inert constant]\label{nr:CK}
+Let $K$ be imaginary quadratic of discriminant $D$ and $\chi=\chi_K$. Then
+\[
+\sum_{\chi(p)=-1}\Bigl(v_p(j!)-\frac{j-1}{p^2-1}\Bigr)\log p=\frac12\log j!+C_Kj+o(j),\qquad C_K=\frac12\Bigl(\frac{L'}L(1,\chi)-\sum_{p\mid D}\frac{\log p}{p-1}\Bigr).
+\]
+For $\mathbb Q(i)$, $C_K=-0.22377$; for $\mathbb Q(\sqrt{-7})$, $C_K=-0.15434$; Corollary~\ref{nr:gap} lists all nine fields of class number one.
+\end{proposition}
+
+\begin{proof}
+Let $\Lambda_I(p^e)=\log p$ for $\chi(p)=-1$ and $0$ otherwise. The left side is $\sum_{m\le j}\Lambda_I(m)\lfloor j/m\rfloor-js_I+O(1)$ with $s_I=\sum_{\chi(p)=-1}\frac{\log p}{p^2-1}$. First, $\sum_{m\le j}\Lambda_I(m)/m=\sum_{p\le j,\,\chi(p)=-1}\frac{\log p}{p-1}+o(1)=\frac12\log j+b_I+o(1)$: write the indicator of $\chi(p)=-1$ as $\frac12(1-\chi(p))$ for $p\nmid D$, and use $\sum_{p\le y}\frac{\log p}{p-1}=\log y-\gamma+o(1)$ and $\sum_p\chi(p)\frac{\log p}{p-1}=-\frac{L'}L(1,\chi)-2s_I$ (the even powers of the inert primes), to get $b_I=-\frac12(\gamma+\sum_{p\mid D}\frac{\log p}{p-1})+\frac12\frac{L'}L(1,\chi)+s_I$. Second, $\sum_{m\le j}\Lambda(m)\{j/m\}=(1-\gamma)j+o(j)$, from $\log j!=\sum_{m\le j}\Lambda(m)\lfloor j/m\rfloor$, and $\sum_{m\le j}\Lambda(m)\chi(m)\{j/m\}=o(j)$ by the prime number theorem for $\chi$, so $\sum\Lambda_I(m)\{j/m\}=\frac12(1-\gamma)j+o(j)$. With $\frac12\log j!=\frac12(j\log j-j)+O(\log j)$, the coefficient of $j$ is $b_I-\frac12(1-\gamma)+\frac12-s_I=C_K$. The values use Lerch's formula for $L'(0,\chi)$ and the functional equation; the direct sums at $j=2\cdot10^5$ give $-0.2263$ and $-0.1572$.
+\end{proof}
+
+\begin{theorem}[Frobenius divisibility forces growth]\label{nr:force}
+Let $K$ have class number one, let $f$ be entire with $|f(z)|\le Ce^{\tau|z|^2}$, with $f^{(j)}(0)\in\mathcal O_K$ nonzero for infinitely many $j$, and $v_p(f^{(j)}(0))\ge v_p(j!)-\frac{j-1}{p^2-1}$ at every inert $p$. Then $\frac12\log2\tau\ge C_K$.
+\end{theorem}
+
+\begin{proof}
+For such $j$ the product formula gives the left side of Proposition~\ref{nr:CK} at most $\log|f^{(j)}(0)|$, since $v_p$ of the norm is twice $v_p$ at an inert $p$ and both embeddings have the same modulus. Bound this by Lemma~\ref{nr:focklem}, divide by $j$ and let $j\to\infty$.
+\end{proof}
+
+\begin{corollary}[the period cancels, for every field of class number one]\label{nr:gap}
+Let $K$ be imaginary quadratic of class number one, of discriminant $D$, with $w$ roots of unity and $\chi=\chi_K$, and put $G=\sum_{0<a<|D|}\chi(a)\log\Gamma(\frac a{|D|})$. Let $E$ have complex multiplication by $\mathcal O_K$, with the invariant differential normalised so that its period lattice has area $A=\frac\pi{|D|}e^{wG/2}$. (By the Kronecker limit formula, behind the formula of Chowla and Selberg \cite{cs}, a model with period lattice $\Omega\mathcal O_K$ and discriminant $\Delta$ has area $A\,(|D|^3/|\Delta|)^{1/6}$, so its area is $A$ exactly when $|\Delta|=|D|^3$, as for $y^2=x^3-x$, $D=-4$, $|\Delta|=4^3$, and for $y^2+xy=x^3-x^2-2x-1$, $D=-7$, conductor $49$, $|\Delta|=7^3$.) Take level $N$, type $\tau=N\pi/(2A)$. Then
+\[
+\tfrac12\log\frac\pi A-\tfrac12\frac{L'}L(1,\chi)=\tfrac12\log\frac{|D|}{2\pi e^\gamma},
+\qquad
+\tfrac12\log2\tau-C_K=\tfrac12\log N+g_D,\quad g_D=\tfrac12\log\frac{|D|}{2\pi e^\gamma}+\tfrac12\sum_{p\mid D}\frac{\log p}{p-1}.
+\]
+\begin{center}\small
+\begin{tabular}{lccccccccc}
+\hline
+$D$&$-3$&$-4$&$-7$&$-8$&$-11$&$-19$&$-43$&$-67$&$-163$\\
+$C_K$&$-0.0905$&$-0.2238$&$-0.1543$&$-0.3569$&$-0.1620$&$-0.1242$&$0.0800$&$0.2973$&$1.0684$\\
+$g_D$&$-0.3836$&$-0.1678$&$-0.0724$&$0.1787$&$0.1113$&$0.3465$&$0.7178$&$0.9267$&$1.3551$\\
+\hline
+\end{tabular}
+\end{center}
+So for $D=-3,-4,-7$ no entire function at level one has the Frobenius divisibility, and for every $D$ the inequality of Theorem~\ref{nr:force} holds with room $\frac12\log N+g_D$ once this is positive ($N\ge2$ for $D=-4,-7$, $N\ge3$ for $D=-3$, $N\ge1$ otherwise).
+\end{corollary}
+
+\begin{proof}
+Lerch's formula \cite{lerch} gives $L'(0,\chi)=G-L(0,\chi)\log|D|$ with $L(0,\chi)=2h/w=2/w$. The functional equation of the odd character $\chi$, with $\psi(\frac12)+\psi(1)=-2\gamma-2\log2$, gives $\frac{L'}L(1,\chi)=\log\frac\pi{|D|}+\gamma+\log2-\frac{L'}L(0,\chi)=\log\pi+\gamma+\log2-\frac w2G$. With $\log A=\log\pi-\log|D|+\frac w2G$ the terms in $G$ cancel and the first identity follows; the second is the definition of $C_K$ in Proposition~\ref{nr:CK}. For the two models the area is $A$ by the Kronecker limit formula, as stated in the corollary; for $\mathbb Q(i)$ this is $A=\varpi^2$ with $\varpi=\Gamma(\frac14)^2/(2\sqrt{2\pi})$, since $\frac w2G=4\log\Gamma(\frac14)-2\log\pi-\log2$ by the reflection formula. The table evaluates $G$ directly.
+\end{proof}
+
+\noindent\emph{The conclusion of Theorem~\ref{nr:force} by the same method, without its hypothesis: level two over $\mathbb Q(i)$} (cited from Nelson's workbook \cite{nelson}, the sheet on Hankel determinants of the lemniscate sine; read on 8 December). Theorem~\ref{nr:force} is conditional on a function with the Frobenius divisibility. For $D=-4$ at level $N=2$ its conclusion is proved there without such a function, from the Hankel determinants $\det(a_{1+i+j})_{i,j<n}$ of the Taylor coefficients of the lemniscate sine: a product of Gaussian factorials clears them, Cauchy's estimate for two entire functions of type $\pi/(2\varpi^2)$ bounds them, and they are not zero for infinitely many $n$. The result is $\frac{L'}L(1,\chi_{-4})\le\log\frac{4\pi}{\varpi^2}$. In our notation, with $A=\varpi^2$ and $\tau=2\pi/(2A)$, this is exactly $\frac12\log2\tau\ge C_K$, and the room is the same number: $\frac12\bigl(\log\frac{4\pi}{\varpi^2}-\frac{L'}L(1,\chi_{-4})\bigr)$ and $\frac12\log2+g_{-4}$ of the table are both equal to $\frac12\log\frac8{\pi e^\gamma}=0.17875$. So the cited argument reaches, for $D=-4$, the first level at which the table allows the inequality, with the same room.
+
+\noindent The cancellation is the formula of Chowla and Selberg: the period of $E$ and the twisted constant $\frac{L'}L(1,\chi_K)$ are the same transcendental. So size and divisibility of theta jets match in the Stirling term and in the period, and what is left is the elementary constant $\frac12\log\frac{|D|}{2\pi e^\gamma}$. An entire function as in Theorem~\ref{nr:force} at level $N$ would be a twisted inequality of Chebyshev's type with matched main terms, at depth one. \emph{Computed:} on $y^2=x^3-x$, $\sigma$, the $\sigma_k$ and their products of level two have integer jets with only $10$ to $15$ per cent of the Frobenius divisibility. The reason is exact.
+
+\subsection*{One function, a fixed level: the average over roots of unity}\label{nr:Hqsec}
+
+The coupling of places in the source has a one variable form. For $q>2$ prime to $p$ and $\zeta$ a primitive $q$th root of unity, let
+\[
+H_q(w)=\prod_{k<q}\theta(\zeta^kw),
+\]
+an entire function of order two and type $q\tau$, with coefficients in the field of $\theta$, since it is invariant under $\zeta\mapsto\zeta^a$. Here $\theta$ is the even translate of the sigma function by a point of order two, and $\theta^*(z)=\theta(z)\exp(-s_2z^2/2)$ is its corrected translate, where $\eta(\omega)=s_2\omega+\pi\bar\omega/A$ is the increment of the Weierstrass zeta function over a period $\omega$ of the lattice, of area $A$. Since $\sum_{k<q}\zeta^k=\sum_{k<q}\zeta^{2k}=0$ for $q>2$, a factor $\exp(c_2z^2+c_1z)$ cancels from the product, so $H_q(w)=\prod_{k<q}\theta^*(\zeta^kw)$. Call an inert $p$ \emph{exceptional for $q$} if $p^e\equiv-1\bmod q$ for some odd $e$.
+
+\begin{theorem}[the average has the Frobenius rate]\label{nr:Hq}
+Let $p\nmid q$ be an inert prime at which the corrected translate $\theta^*$ has the one curve normal form (Theorem~\ref{nf:thm} of the Appendix, proved for complex multiplication by the integers of $\mathbb Q(\sqrt{-d})$, $d\equiv7\bmod8$ prime), and suppose $p^e\not\equiv-1\bmod q$ for every odd $e$ with $p^e\le j$. Then $v_p(H_q^{(j)}(0))\ge v_p(j!)-j\rho_p$, the Frobenius rate.
+\end{theorem}
+
+\begin{proof}
+By the normal form, $\theta^*(\varpi\zeta^kw)=W(\zeta^kw)\exp(c_\varpi\Xi_1(\zeta^kw))$, with $W$ integral and $\zeta$ a unit. As $H_q(w)=\prod_k\theta^*(\zeta^kw)$ for $q>2$, $H_q(\varpi w)=\prod_kW(\zeta^kw)\cdot\exp\bigl(c_\varpi\sum_k\Xi_1(\zeta^kw)\bigr)$, and $\sum_k\Xi_1(\zeta^kw)=q\,\Xi_1^{(q)}(w)$ keeps the terms of degree divisible by $q$. Modulo $p$, $\Xi_1$ consists of the monomials $w^{p^i+p^{i'}}$ with $|i-i'|=e$ odd, and $q$ divides $p^{\min(i,i')}(p^e+1)$ only if $p^e\equiv-1\bmod q$. So in degrees at most $j$, $\sum_k\Xi_1(\zeta^kw)=qpR$ with $R$ integral, and $pc_\varpi$ has valuation $\frac1{p-1}$, which makes the exponential integral: $x^k/k!$ has valuation at least $\frac k{p-1}-\frac{k-1}{p-1}>0$. Hence $H_q(\varpi w)$ is integral in degrees at most $j$, and $H_q^{(j)}(0)=j!\,\varpi^{-j}[w^j]H_q(\varpi\,\cdot)$.
+\end{proof}
+
+\emph{Computed}, with $\theta=\sigma$ on $y^2=x^3-x$, where $H_q(w)=w^q\exp(q\sum_{q\mid n}\ell_nw^n)$ and $\log(\sigma(w)/w)=\sum\ell_nw^n$, for $q=5$ and $j\le400$:
+
+\begin{center}\small
+\begin{tabular}{lccccc}
+\hline
+$p$&$3$&$7$&$11$&$19$&$23$\\
+exceptional for $5$&no&no&no&yes ($19\equiv-1$)&no\\
+$v_p(H_5^{(j)}(0))/j$&$0.37$&$0.145$&$0.09$&$0.003$&$0.042$\\
+Frobenius rate $\frac p{p^2-1}$&$0.375$&$0.146$&$0.092$&$0.053$&$0.044$\\
+Lubin and Tate rate $\frac1{p^2-1}$&$0.125$&$0.021$&$0.008$&$0.003$&$0.002$\\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent The size is $\frac12\log j!+\frac j2\log(2q\tau)-0.036\,j$: the half Stirling size of Lemma~\ref{nr:focklem} at the fixed level $q$. So one explicit function has the size of a Gram row and the Frobenius divisibility at every non exceptional inert prime at once; the exceptional primes keep the Lubin and Tate rate, exactly as Theorem~\ref{nr:Hq} predicts. The control $\sigma(w)^2$ stays at the Lubin and Tate rate at $p=3$ ($0.13$), and $\sigma(w)\sigma((1+i)w)$, where $N(1)+N(1+i)=3$ cancels the exponent at $p=3$ only, reaches $0.37$ there, at the cost of the level $3$.
+
+The product formula now gives, for every $j$ with $H_q^{(j)}(0)\ne0$, the twisted inequality
+\[
+\sum_{p\ \mathrm{inert},\ p\nmid q,\ \mathrm{not\ exceptional\ for}\ q}\Bigl(v_p(j!)-\frac{j}{p^2-1}\Bigr)\log p\ \le\ \tfrac12\log j!+\tfrac j2\log2q\tau+\log D_j+O(\log j),
+\]
+with $D_j$ the denominator of $H_q^{(j)}(0)$, which comes from the split primes and is $e^{O(j)}$ by Lemma~\ref{inert}. Its Stirling terms match up to the exceptional primes, which have positive density among the inert primes (they include every inert $p\equiv-1\bmod q$) and so always leave a term of order $j\log j$. This is the precise sense in which matching holds at depth one except at the exceptional primes, and in which the exceptional primes need depth.
+
+\emph{Its limit, and its constant.} The construction holds over every imaginary quadratic field of class number one; the inequality needs the normal form at the inert primes, proved in the Appendix when $2$ splits in $K$, which among these fields is $\mathbb Q(\sqrt{-7})$ only, and for the others it is conditional on it. By Proposition~\ref{nr:CK} the left side, taken over all inert primes, is $\frac12\log j!+C_Kj+o(j)$, with $C_K$ in the table of Corollary~\ref{nr:gap}; the inequality omits the exceptional primes, so its coefficient of $j\log j$ falls short of $\frac12$ by their share.
+
+\begin{remark}[what the twisted inequality adds]
+As a statement about primes the inequality is not new: Mertens's theorem in progressions gives its left side asymptotically, with the constant $C_K$ of Proposition~\ref{nr:CK}. Its interest is the method: a twisted inequality of Chebyshev's type obtained from integrality, with the Stirling terms of size and divisibility matched, as Chebyshev's own bound and the method of Gelfond and Schnirelman obtain untwisted ones from integer polynomials. The twist enters through complex multiplication: Frobenius at the inert primes gives the divisibility, the entire theta function gives the half Stirling size, and the average over roots of unity removes the Lubin and Tate loss. This is the depth one case of the mechanism of the source.
+\end{remark}
+
+\begin{remark}[what the average selects; the residue class is open]\label{nr:residue}
+The average over roots of unity selects degrees, not primes: $\sum_k\zeta^{kn}=q\,[q\mid n]$ keeps the monomials whose degree is divisible by $q$. The primes it controls are the inert primes of $K$ that are not exceptional for $q$, a set fixed by $K$ and $q$; they are not the primes $n\equiv1\bmod q$ that $\lambda_d$ counts. So Theorem~\ref{nr:Hq} gives no Chebyshev bound for a residue class. For the classes $1\bmod8$ and $1\bmod18480$ that the deduction uses, Dirichlet's method gives the sharp coefficients $\frac14$ and $\frac1{3840}$; curves of class number one cannot reach them, as Volume III of \cite{book} proves in the chapter \emph{Towards a constructive proof of the inequality (E)}, and a proof by complex multiplication is open.
+\end{remark}
+
+\subsection*{The exceptional primes can be made rare}\label{nr:excsec}
+
+\begin{proposition}[exceptional primes for a prime level]\label{nr:exc}
+Let $r$ be an odd prime with $2^s\parallel r-1$. An inert $p\ne r$ is exceptional for $r$ if and only if the order of $p$ modulo $r$ is $\equiv2\bmod4$. If $r\nmid D$, the exceptional primes have density $2^{-s}$ among the inert primes. If $r\mid D$ and $K$ has class number one, every inert prime is exceptional for $r$; for instance, for $\mathbb Q(\sqrt{-7})$ at level $7$ there is no non exceptional inert prime.
+\end{proposition}
+
+\begin{proof}
+Let $o$ be the order of $p$ in the cyclic group $(\mathbb Z/r)^\times$. If $o$ is odd, $-1\notin\langle p\rangle$. If $o$ is even, $-1=p^{o/2}$, and the exponents $e$ with $p^e=-1$ are $o/2+ko$, all of the parity of $o/2$; so an odd one exists exactly when $o\equiv2\bmod4$. In a cyclic group of order $2^sm$, $m$ odd, the elements whose order has $2$ adic valuation exactly $1$ number $m$, a fraction $2^{-s}$. If $r\nmid D$, the field $\mathbb Q(\zeta_r)$ is linearly disjoint from $K$, so the condition is independent of being inert, and by Chebotarev the density among inert primes is $2^{-s}$. If $r\mid D$ and $K$ has class number one, then $D=-r$ with $r\equiv3\bmod4$, so $s=1$; by reciprocity the inert primes are the non residues modulo $r$, whose orders are even, hence $\equiv2\bmod4$.
+\end{proof}
+
+
+\begin{corollary}[matching at depth one up to $O(j\log\log j)$]\label{nr:matchll}
+Given the one curve normal form, take in Theorem~\ref{nr:Hq} a prime level $r\nmid D$ with $2^s\parallel r-1$. The Stirling terms of the twisted inequality then differ by at most $O(j\log r+2^{-s}j\log j)$, uniformly in $r$, and the level costs $\frac j2\log r$. With $2^s\approx\log j$ and $\log r=O(s)$ the two sides agree up to $O(j\log\log j)$.
+\end{corollary}
+
+\begin{proof}
+For the exceptional primes, Proposition~\ref{nr:exc}, $v_p(j!)\le j/(p-1)$, the bound $O(j\log r)$ for the primes below $r^2$, and above $r^2$ the theorem of Brun and Titchmarsh summed over the $(r-1)/2^s$ exceptional classes modulo $r$; Lemma~\ref{nr:focklem} for the level. The least prime $r\equiv1+2^s\bmod2^{s+1}$, for which $2^s\parallel r-1$, is at most $(2^{s+1})^{L_0}$ with Linnik's constant $L_0$ \cite{linnik}, so $\log r\le L_0(s+1)\log2+O(1)$; then $j\log r+2^{-s}j\log j+\frac j2\log r=O(j\log\log j)$.
+\end{proof}
+
+\noindent So the exceptional primes are not an obstruction at leading order: one explicit function, $H_r$ with $r=65537$, matches the Stirling terms at all inert primes except a set of density $2^{-16}$, and letting the level grow slowly removes them at the cost of $O(j\log\log j)$. The twisted constant $C_K$ is linear in $j$, so matching at the level of constants, which is what an inequality with content needs, still requires the exceptional primes to be paid for in the budget, as the source does through the chain.
+
+\subsection*{Dyadic levels}\label{nr:dyadic}
+
+A prime level controls the exceptional primes through the $2$ adic order of $p$, which needs Linnik's theorem. A level that is a power of two controls them through one residue class.
+
+\begin{proposition}[exceptional primes at a dyadic level]\label{nr:exc2}
+Let $q=2^k$ with $k\ge2$ and $p$ odd. Then $p^e\equiv-1\bmod q$ for some odd $e$ if and only if $p\equiv-1\bmod q$. So the inert $p$ exceptional for $q$ in degrees at most $j$ are the inert $p\le j$ with $p\equiv-1\bmod2^k$.
+\end{proposition}
+
+\begin{proof}
+For odd $e$ the map $x\mapsto x^e$ is a bijection of $(\mathbb Z/2^k)^\times$, whose order $2^{k-1}$ is prime to $e$, and it fixes $-1$. In Theorem~\ref{nr:Hq} only exponents with $p^e\le j$ matter, and they force $p\le j$.
+\end{proof}
+
+\begin{theorem}[the twisted Chebyshev inequality at a dyadic level]\label{nr:sharp}
+Given the one curve normal form, with $2$ not inert in $K$, take $q=2^k$ with $\log j\le q<2\log j$. Then for every $j$ with $H_q^{(j)}(0)\ne0$, the inequality from $H_q$ holds over all odd inert primes up to an error $\frac12j\log\log j+O(j)$: the left side, summed over all inert $p$, is at most $\frac12\log j!+\frac12j\log\log j+\log D_j+O(j)$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{nr:exc2} the omitted primes are the inert $p\le j$ with $p\equiv-1\bmod q$, and they cost at most $j\sum\frac{\log p}{p-1}$ over that class. The primes below $q^2$ in it are among the numbers $mq-1$, $m\le q$, and contribute $O(1)$. Above $q^2$ the theorem of Brun and Titchmarsh \cite{mv}, $\pi(y;q,a)\le2y/(\varphi(q)\log(y/q))$, and partial summation give at most $\frac{4\log j}{\varphi(q)}+O(1)=O(1)$, since $\varphi(2^k)=2^{k-1}$ and $q\ge\log j$. The level costs $\frac j2\log2q\tau=\frac j2\log\log j+O(j)$ by Lemma~\ref{nr:focklem}.
+\end{proof}
+
+\noindent So the error of the twisted Chebyshev inequality from one explicit function is $\frac12j\log\log j+O(j)$, with no use of Linnik's theorem: at a dyadic level the exceptional primes cost $O(j)$, and the whole error is the price $\frac j2\log q$ of averaging over $q$ roots of unity.
+
