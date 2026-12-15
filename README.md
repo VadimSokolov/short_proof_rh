@@ -2,7 +2,7 @@
 
 Nicholas G. Polson (Booth School of Business, University of Chicago) and Vadim Sokolov (George Mason University)
 
-Version 96, 14 December 2026, DOI [10.5281/zenodo.25206417](https://doi.org/10.5281/zenodo.25206417). Previous version 95: DOI [10.5281/zenodo.25197882](https://doi.org/10.5281/zenodo.25197882)
+Version 97, 15 December 2026, DOI [10.5281/zenodo.25250079](https://doi.org/10.5281/zenodo.25250079). Previous version 96: DOI [10.5281/zenodo.25206417](https://doi.org/10.5281/zenodo.25206417)
 
 ## Status
 
@@ -10,10 +10,14 @@ This is a preprint and has not been peer reviewed. It proves the Riemann Hypothe
 
 ## Files
 
-- `a_proof_rh.pdf`: the paper (59 pages). Source `src/a_short_proof.tex`.
+- `a_proof_rh.pdf`: the paper (61 pages). Source `src/a_short_proof.tex`.
 - `statement/`: a note, *The Weakened Depth Inequality (M♭)* (6 pages, PDF and LaTeX): the statement of the one cited input in full, in what sense its data exist, what the twisted Chebyshev inequality does, and the status of the reduction of (M♭) to the remaining inputs.
 - `src/`: the LaTeX sources. `a_short_proof.tex` inputs `matching_min.tex` (Section 6), `depth_min.tex` (Section 7) and `deep_family.tex` (Section 8); compile with pdflatex, twice.
 - `lean/`: seven Lean 4 files built on Mathlib, and their compile output. `ShortProof.lean` and `Bridge.lean` check the deduction of the Riemann Hypothesis from (M♭) and compile against the readable edition of grh-lean at commit 72fead1 and its Mathlib, with the compile outputs `ShortProof_compile_output.txt` and `Bridge_compile_output.txt`. `GramSqueeze.lean` checks the Gram squeeze and Proposition c:squeeze of the paper from its covolume bound; `RamanujanSystem.lean`, `SharedBudget.lean`, `SevenPoints.lean` and `BoundaryCircle.lean` check algebraic and finite steps of results on the chain of CM lifts over Q(i) that are in Volume III of the book (`compile_output.txt`). All compile with Lean v4.35.0 and Mathlib commit 56a00585, and `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound`. Not formalised: Theorem A on windows, Lemma heat, case (W), Theorem c:weak, Propositions anyq, elemtwist and anyqdense (the good prime is taken from the edition), the means with k ≥ 1, and the input (M) itself, which is taken from the edition and has not been refereed; the continuation of the transform of R_d with its residues (Lemma rand (iii), (iv)) and Landau's theorem are lemmas of the edition. To check one file, run `lake env lean FILE.lean` in a Lean project with that Mathlib (for `ShortProof.lean` and `Bridge.lean`, inside the readable edition).
+
+## Version 97
+
+Built on version 96. New: the companion chapter proves three pieces relative to named published inputs, to readings of the edition and to lemmas of the (unrefereed) exposition of Y. Li, each checked by two readers on 15 December 2026: (CM), jet conjugation with its bound (Corollary cm:main); the surjectivity of the restriction r of (C1) with the vanishing at deep level (Proposition deepr), relative to the inputs (D1) to (D9), among them, in (D7), (Sq) for one character; and pieces of (Sq), listed in Table B, with the K type step of Lemma 12.13 of Li derived in its normalisation, so that (Sq) rests on named lemmas of Li, among them Lemma 12.16, and on one hypothesis. The statement of each is still read against the edition's: the (C2) row takes the statement of (CM) as a reading, no longer (CM) as mathematics, and no row leaves Table B. (M) is stated for every multiple q0 of 18480 and every prime d = q0/2 - 1 mod q0, and Rubinstein's outline is cited among the other accounts. The seven Lean files of this directory are unchanged from version 96.
 
 ## Version 96
 
@@ -57,4 +61,4 @@ Text, PDF and Lean files: Creative Commons Attribution 4.0 International (see `L
 
 ## Citation
 
-N. G. Polson and V. Sokolov, A Proof of the Riemann Hypothesis, version 96, Zenodo, 2026, doi:10.5281/zenodo.25206417.
+N. G. Polson and V. Sokolov, A Proof of the Riemann Hypothesis, version 97, Zenodo, 2026, doi:10.5281/zenodo.25250079.
