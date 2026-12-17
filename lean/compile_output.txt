@@ -1,60 +1,441 @@
-# Compile on Hopper, 2026-12-08 (job 4322156, misc/tools/hopper_lean.sh -n v92lean), lake env lean in the readable edition of grh-lean, commit 72fead1, Lean v4.35.0, Mathlib 56a00585; no errors, no warnings
-===== GramSqueeze.lean
-'GramSqueeze.prod_norm_embeddings' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GramSqueeze.log_sum_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GramSqueeze.gram_squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GramSqueeze.twisted_chebyshev_in_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+(Hopper job v104cd, 15 Dec 2026: Bridge.lean, with cd_real and the type_of% check of Landau's statement.)
+===== Bridge.lean
+'New.ShortProof.Bridge.mflat_of_edition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.robust_paper_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.lamd_eq_lambdaKResidueClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.Z_eq_mul_prod_LFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.Zd_eq_prod_LFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.mZ_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.mZd_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.cd_eq_re_logDerivMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.cd_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.Rd_eq_primeRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.Rd_le_Rd_add_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.means_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.exists_good_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.anyQ_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Anyq.zero_density_quadTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.liuform_half_of_anyq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.liuform_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.LFunction_ne_zero_of_EHalfP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.eHalfP_of_mflatNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.riemannHypothesis_of_mflatNumbers_via_means' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'New.ShortProof.Bridge.riemannHypothesis_of_mflat_via_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.riemannHypothesis_short_proof_via_means' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'New.ShortProof.Bridge.LFunction_ne_zero_of_mflatNumbers_via_means' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'New.ShortProof.Bridge.LFunction_ne_zero_of_mflat_via_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.LFunction_ne_zero_short_proof_via_means' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'New.ShortProof.Landau.landau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Rand.isPolar_primeRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Rand.entireL_orderNat_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Rand.entireL_ne_zero_of_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Pnt.eventually_abs_primeRemainder_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Pnt.eventually_abs_primeRemainder_exp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Bridge.q0_dvd_and_not_dvd' depends on axioms: [propext, Quot.sound]
+New.ShortProof.Bridge.means_i avoids all 7 named declarations (80256 constants in its closure)
+New.ShortProof.Bridge.riemannHypothesis_short_proof_via_means: uses []; does not use [New.IsPolar.landau,
+ New.exists_Ioi_subset_integrableExpSet,
+ New.exists_Ioi_subset_integrableExpSet_of_analyticAt,
+ New.mem_integrableExpSet_of_summable_taylor,
+ New.exists_mul_exp_le,
+ New.exists_measure_laplace_eq,
+ New.eventuallyEq_of_eq_far_right,
+ New.LFunction_ne_zero_of_primeRemainder_le]
+New.ShortProof.Landau.landau avoids all 4 named declarations (63274 constants in its closure)
+New.ShortProof.Bridge.liuform_half_of_anyq avoids all 3 named declarations (80476 constants in its closure)
+New.ShortProof.Bridge.riemannHypothesis_short_proof_via_means: uses []; does not use [New.exists_entireL_quadTwist_ne_zero,
+ New.zero_density_quadTwist,
+ New.isPolar_primeRemainder]
+New.ShortProof.Rand.isPolar_primeRemainder avoids all 13 named declarations (80066 constants in its closure)
+New.ShortProof.Bridge.means_i avoids all 7 named declarations (80256 constants in its closure)
+New.ShortProof.Bridge.riemannHypothesis_short_proof_via_means avoids all 2 named declarations (220093 constants in its closure)
+New.ShortProof.Bridge.exists_good_prime avoids all 2 named declarations (72911 constants in its closure)
+New.ShortProof.Landau.landau: 62 constants of the edition in the closure; used directly by this file (6): [New.Floors.Place.toIsTopologicalRing,
+ New.Floors.Place.toPolishSpace,
+ New.Floors.complexPlace,
+ New.IsPolar,
+ New.IsPolar._proof_1,
+ New.instContinuousAddComplex_lib]
+New.ShortProof.Rand.isPolar_primeRemainder: 95 constants of the edition in the closure; used directly by this file (26): [New.Floors.Place.toIsTopologicalRing,
+ New.Floors.Place.toPolishSpace,
+ New.Floors.complexPlace,
+ New.IsPolar,
+ New.IsPolar._proof_1,
+ New.ValuativeArc.toIsDomain,
+ New.chiK,
+ New.chiK._proof_1,
+ New.entireL,
+ New.entireL.eq_1,
+ New.instContinuousAddComplex_lib,
+ New.instValuativeArcComplex,
+ New.lambdaKResidueClass,
+ New.lambdaKResidueClass.eq_1,
+ New.lambdaKSum,
+ New.lambdaKSum.eq_1,
+ New.logDerivMean,
+ New.logDerivMean._proof_1,
+ New.logDerivMean._proof_2,
+ New.logDerivMean.eq_1,
+ New.primeRemainder,
+ New.primeRemainder.eq_1,
+ New.quadTwist,
+ New.quadTwist._proof_1,
+ New.quadTwist._proof_2,
+ New.quadTwist.eq_1]
+New.ShortProof.Bridge.exists_good_prime: 21 constants of the edition in the closure; used directly by this file (4): [New.ValuativeArc.toIsDomain,
+ New.entireL,
+ New.instValuativeArcComplex,
+ New.quadTwist]
+New.ShortProof.Bridge.anyQ_proved: 83 constants of the edition in the closure; used directly by this file (13): [New.Floors.Place.toIsTopologicalRing,
+ New.Floors.Place.toPolishSpace,
+ New.Floors.complexPlace,
+ New.ValuativeArc.toIsDomain,
+ New.chiK,
+ New.entireL,
+ New.entireL.eq_1,
+ New.instContinuousAddComplex_lib,
+ New.instValuativeArcComplex,
+ New.quadTwist,
+ New.quadTwist._proof_1,
+ New.quadTwist._proof_2,
+ New.quadTwist.eq_1]
+New.ShortProof.Bridge.means_i: 95 constants of the edition in the closure; used directly by this file (26): [New.Floors.Place.toIsTopologicalRing,
+ New.Floors.Place.toPolishSpace,
+ New.Floors.complexPlace,
+ New.IsPolar,
+ New.IsPolar._proof_1,
+ New.ValuativeArc.toIsDomain,
+ New.chiK,
+ New.chiK._proof_1,
+ New.entireL,
+ New.entireL.eq_1,
+ New.instContinuousAddComplex_lib,
+ New.instValuativeArcComplex,
+ New.lambdaKResidueClass,
+ New.lambdaKResidueClass.eq_1,
+ New.lambdaKSum,
+ New.lambdaKSum.eq_1,
+ New.logDerivMean,
+ New.logDerivMean._proof_1,
+ New.logDerivMean._proof_2,
+ New.logDerivMean.eq_1,
+ New.primeRemainder,
+ New.primeRemainder.eq_1,
+ New.quadTwist,
+ New.quadTwist._proof_1,
+ New.quadTwist._proof_2,
+ New.quadTwist.eq_1]
+New.ShortProof.Bridge.liuform_half: 96 constants of the edition in the closure; used directly by this file (27): [New.Floors.Place.toIsTopologicalRing,
+ New.Floors.Place.toPolishSpace,
+ New.Floors.complexPlace,
+ New.IsPolar,
+ New.IsPolar._proof_1,
+ New.ValuativeArc.toIsDomain,
+ New.chiK,
+ New.chiK._proof_1,
+ New.entireL,
+ New.entireL.eq_1,
+ New.instContinuousAddComplex_lib,
+ New.instFactPrimeValNat_lib,
+ New.instValuativeArcComplex,
+ New.lambdaKResidueClass,
+ New.lambdaKResidueClass.eq_1,
+ New.lambdaKSum,
+ New.lambdaKSum.eq_1,
+ New.logDerivMean,
+ New.logDerivMean._proof_1,
+ New.logDerivMean._proof_2,
+ New.logDerivMean.eq_1,
+ New.primeRemainder,
+ New.primeRemainder.eq_1,
+ New.quadTwist,
+ New.quadTwist._proof_1,
+ New.quadTwist._proof_2,
+ New.quadTwist.eq_1]
+New.ShortProof.Bridge.riemannHypothesis_of_mflatNumbers_via_means: 98 constants of the edition in the closure; used directly by this file (29): [New.Floors.Place.toIsTopologicalRing,
+ New.Floors.Place.toPolishSpace,
+ New.Floors.complexPlace,
+ New.IsPolar,
+ New.IsPolar._proof_1,
+ New.ValuativeArc.toIsDomain,
+ New.chiK,
+ New.chiK._proof_1,
+ New.entireL,
+ New.entireL.congr_simp,
+ New.entireL.eq_1,
+ New.instContinuousAddComplex_lib,
+ New.instFactPrimeValNat_lib,
+ New.instValuativeArcComplex,
+ New.lambdaKResidueClass,
+ New.lambdaKResidueClass.congr_simp,
+ New.lambdaKResidueClass.eq_1,
+ New.lambdaKSum,
+ New.lambdaKSum.eq_1,
+ New.logDerivMean,
+ New.logDerivMean._proof_1,
+ New.logDerivMean._proof_2,
+ New.logDerivMean.eq_1,
+ New.primeRemainder,
+ New.primeRemainder.eq_1,
+ New.quadTwist,
+ New.quadTwist._proof_1,
+ New.quadTwist._proof_2,
+ New.quadTwist.eq_1]
+New.ShortProof.Bridge.riemannHypothesis_short_proof_via_means: 47601 constants of the edition in the closure; used directly by this file (67): [New.Data,
+ New.Data.E,
+ New.Data.HasLogBound.pos,
+ New.Data.a,
+ New.Data.aPlaces,
+ New.Data.bPlaces,
+ New.Data.card_aPlaces,
+ New.Data.f,
+ New.Data.f_eq_card_aPlaces_mul,
+ New.Data.instHasLogBoundCastRealAHAddLogBLogX,
+ New.Data.instHasLogBoundCastRealMHAddHDivLogXOfNatIteEqBoolTrue,
+ New.Data.instHasLogBoundCastRealTowerDegTowerExpHAddHMulOfNatLogXIteEqBoolTrueHDivLogLogB,
+ New.Data.instHasLogBoundLogBLog,
+ New.Data.instNumberFieldE,
+ New.Data.logB,
+ New.Data.logX,
+ New.Data.logX₁,
+ New.Data.logX₁_pow_le_logB,
+ New.Data.m,
+ New.Data.totalRemainder,
+ New.Data.totalRemainder_eq,
+ New.Data.towerDeg_le_card_bPlaces_mul,
+ New.Data.towerExp,
+ New.Data.x,
+ New.Data.x₁,
+ New.Data.Φ,
+ New.Floors.Place.toIsTopologicalRing,
+ New.Floors.Place.toPolishSpace,
+ New.Floors.complexPlace,
+ New.IsPolar,
+ New.IsPolar._proof_1,
+ New.Parameters,
+ New.Parameters.d,
+ New.Parameters.instFieldE,
+ New.Parameters.instNeZeroNatQ₀,
+ New.Parameters.instPrimeSevenModEight,
+ New.Parameters.mk,
+ New.Parameters.q₀,
+ New.Parameters.Φ,
+ New.PrimeSevenModEight.toFact,
+ New.ValuativeArc.toIsDomain,
+ New.chiK,
+ New.chiK._proof_1,
+ New.entireL,
+ New.entireL.congr_simp,
+ New.entireL.eq_1,
+ New.eventually_exists_data_scales,
+ New.instContinuousAddComplex_lib,
+ New.instFactPrimeValNat_lib,
+ New.instValuativeArcComplex,
+ New.lambdaKResidueClass,
+ New.lambdaKResidueClass.congr_simp,
+ New.lambdaKResidueClass.eq_1,
+ New.lambdaKSum,
+ New.lambdaKSum.eq_1,
+ New.logDerivMean,
+ New.logDerivMean._proof_1,
+ New.logDerivMean._proof_2,
+ New.logDerivMean.eq_1,
+ New.primeRemainder,
+ New.primeRemainder.eq_1,
+ New.quadTwist,
+ New.quadTwist._proof_1,
+ New.quadTwist._proof_2,
+ New.quadTwist.eq_1,
+ New.star_inequality,
+ New.towerDeg]
+New.ShortProof.Pnt.eventually_abs_primeRemainder_exp_le avoids all 18 named declarations (80159 constants in its closure)
+New.ShortProof.Bridge.riemannHypothesis_short_proof_via_means: uses [New.entireL_ne_zero,
+ New.analyticAt_entireL]; does not use [New.eventually_abs_primeRemainder_exp_le,
+ New.eventually_abs_primeRemainder_le,
+ New.dvd_two_mul_succ_and_not_dvd_succ,
+ New.eventually_norm_logDeriv_entireL_le,
+ New.integral_primeRemainder]
+New.ShortProof.Bridge.robust_paper_form avoids all 3 named declarations (80188 constants in its closure)
+New.ShortProof.Pnt.eventually_abs_primeRemainder_exp_le: 95 constants of the edition in the closure; used directly by this file (26): [New.Floors.Place.toIsTopologicalRing,
+ New.Floors.Place.toPolishSpace,
+ New.Floors.complexPlace,
+ New.ValuativeArc.toIsDomain,
+ New.chiK,
+ New.chiK._proof_1,
+ New.entireL,
+ New.entireL.congr_simp,
+ New.entireL.eq_1,
+ New.instContinuousAddComplex_lib,
+ New.instValuativeArcComplex,
+ New.lambdaKResidueClass,
+ New.lambdaKResidueClass.congr_simp,
+ New.lambdaKResidueClass.eq_1,
+ New.lambdaKSum,
+ New.lambdaKSum.eq_1,
+ New.logDerivMean,
+ New.logDerivMean._proof_1,
+ New.logDerivMean._proof_2,
+ New.logDerivMean.eq_1,
+ New.primeRemainder,
+ New.primeRemainder.eq_1,
+ New.quadTwist,
+ New.quadTwist._proof_1,
+ New.quadTwist._proof_2,
+ New.quadTwist.eq_1]
+New.ShortProof.Bridge.robust_paper_form: 95 constants of the edition in the closure; used directly by this file (26): [New.Floors.Place.toIsTopologicalRing,
+ New.Floors.Place.toPolishSpace,
+ New.Floors.complexPlace,
+ New.ValuativeArc.toIsDomain,
+ New.chiK,
+ New.chiK._proof_1,
+ New.entireL,
+ New.entireL.congr_simp,
+ New.entireL.eq_1,
+ New.instContinuousAddComplex_lib,
+ New.instValuativeArcComplex,
+ New.lambdaKResidueClass,
+ New.lambdaKResidueClass.congr_simp,
+ New.lambdaKResidueClass.eq_1,
+ New.lambdaKSum,
+ New.lambdaKSum.eq_1,
+ New.logDerivMean,
+ New.logDerivMean._proof_1,
+ New.logDerivMean._proof_2,
+ New.logDerivMean.eq_1,
+ New.primeRemainder,
+ New.primeRemainder.eq_1,
+ New.quadTwist,
+ New.quadTwist._proof_1,
+ New.quadTwist._proof_2,
+ New.quadTwist.eq_1]
+New.ShortProof.Anyq.zero_density_quadTwist avoids all 14 named declarations (77660 constants in its closure)
+New.ShortProof.Bridge.riemannHypothesis_short_proof_via_means avoids all 9 named declarations (220093 constants in its closure)
+New.ShortProof.Anyq.zero_density_quadTwist: theorems of edition modules used directly by this file (7): [New.Floors.Place.toIsTopologicalRing,
+ New.Floors.Place.toPolishSpace,
+ New.ValuativeArc.toIsDomain,
+ New.instContinuousAddComplex_lib,
+ New.quadTwist._proof_1,
+ New.quadTwist._proof_2,
+ New.quadTwist.eq_1]
+New.ShortProof.Anyq.zero_density_quadTwist: 81 constants of the edition in the closure; used directly by this file (11): [New.Floors.Place.toIsTopologicalRing,
+ New.Floors.Place.toPolishSpace,
+ New.Floors.complexPlace,
+ New.ValuativeArc.toIsDomain,
+ New.chiK,
+ New.instContinuousAddComplex_lib,
+ New.instValuativeArcComplex,
+ New.quadTwist,
+ New.quadTwist._proof_1,
+ New.quadTwist._proof_2,
+ New.quadTwist.eq_1]
+New.ShortProof.Bridge.riemannHypothesis_short_proof_via_means: theorems of edition modules used directly by this file (35): [New.Data.HasLogBound.pos,
+ New.Data.card_aPlaces,
+ New.Data.f_eq_card_aPlaces_mul,
+ New.Data.instHasLogBoundCastRealAHAddLogBLogX,
+ New.Data.instHasLogBoundCastRealMHAddHDivLogXOfNatIteEqBoolTrue,
+ New.Data.instHasLogBoundCastRealTowerDegTowerExpHAddHMulOfNatLogXIteEqBoolTrueHDivLogLogB,
+ New.Data.instHasLogBoundLogBLog,
+ New.Data.instNumberFieldE,
+ New.Data.logX₁_pow_le_logB,
+ New.Data.totalRemainder_eq,
+ New.Data.towerDeg_le_card_bPlaces_mul,
+ New.Floors.Place.toIsTopologicalRing,
+ New.Floors.Place.toPolishSpace,
+ New.IsPolar._proof_1,
+ New.Parameters.instNeZeroNatQ₀,
+ New.Parameters.instPrimeSevenModEight,
+ New.PrimeSevenModEight.toFact,
+ New.ValuativeArc.toIsDomain,
+ New.chiK._proof_1,
+ New.entireL.congr_simp,
+ New.entireL.eq_1,
+ New.eventually_exists_data_scales,
+ New.instContinuousAddComplex_lib,
+ New.instFactPrimeValNat_lib,
+ New.lambdaKResidueClass.congr_simp,
+ New.lambdaKResidueClass.eq_1,
+ New.lambdaKSum.eq_1,
+ New.logDerivMean._proof_1,
+ New.logDerivMean._proof_2,
+ New.logDerivMean.eq_1,
+ New.primeRemainder.eq_1,
+ New.quadTwist._proof_1,
+ New.quadTwist._proof_2,
+ New.quadTwist.eq_1,
+ New.star_inequality]
 LEAN_EXIT=0
-===== RamanujanSystem.lean
-'RamanujanSystem.rc_first' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RamanujanSystem.rc_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RamanujanSystem.rc_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RamanujanSystem.rc_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RamanujanSystem.rc_recover_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RamanujanSystem.rc_recover_Z_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RamanujanSystem.chazy' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RamanujanSystem.mob_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RamanujanSystem.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+(Anyq.lean is unchanged since job v103final; its output from that job follows.)
+===== Anyq.lean
+'New.ShortProof.Anyq.zero_density_quadTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+New.ShortProof.Anyq.zero_density_quadTwist: theorems of edition modules used directly by this file (3): [New.quadTwist._proof_1,
+ New.quadTwist._proof_2,
+ New.quadTwist.eq_1]
 LEAN_EXIT=0
-===== SharedBudget.lean
-'abs_sum_cos_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-'sin4_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'gaussian_power_off_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
-'one_le_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
-'sin_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+(Pnt.lean is unchanged since job v102pnt1; its output from that job follows.)
+===== Pnt.lean
+'New.ShortProof.Pnt.eventually_abs_primeRemainder_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Pnt.eventually_abs_primeRemainder_exp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Pnt.eventually_norm_logDeriv_entireL_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Pnt.eventually_abs_le_inv_pow_of_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+New.ShortProof.Pnt.eventually_abs_primeRemainder_exp_le: 20 constants of the edition in the closure; used directly by this file (20): [New.chiK,
+ New.chiK._proof_1,
+ New.entireL,
+ New.entireL.congr_simp,
+ New.entireL.eq_1,
+ New.lambdaKResidueClass,
+ New.lambdaKResidueClass.congr_simp,
+ New.lambdaKResidueClass.eq_1,
+ New.lambdaKSum,
+ New.lambdaKSum.eq_1,
+ New.logDerivMean,
+ New.logDerivMean._proof_1,
+ New.logDerivMean._proof_2,
+ New.logDerivMean.eq_1,
+ New.primeRemainder,
+ New.primeRemainder.eq_1,
+ New.quadTwist,
+ New.quadTwist._proof_1,
+ New.quadTwist._proof_2,
+ New.quadTwist.eq_1]
 LEAN_EXIT=0
-===== SevenPoints.lean
-'SevenPoints.all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SevenPoints.cover_all' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SevenPoints.fact_7' depends on axioms: [propext]
-'SevenPoints.fact_8' depends on axioms: [propext]
-'SevenPoints.fact_11' depends on axioms: [propext]
-'SevenPoints.fact_19' depends on axioms: [propext]
-'SevenPoints.fact_43' depends on axioms: [propext]
-'SevenPoints.fact_67' depends on axioms: [propext]
-'SevenPoints.fact_163' depends on axioms: [propext]
+
+(Rand.lean and Landau.lean are unchanged since job v101bridge4; their output from that job follows.)
+===== Rand.lean
+'New.ShortProof.Rand.isPolar_primeRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Rand.entireL_orderNat_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.ShortProof.Rand.entireL_ne_zero_of_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+New.ShortProof.Rand.isPolar_primeRemainder avoids all 9 named declarations (69767 constants in its closure)
+New.ShortProof.Rand.isPolar_primeRemainder: 20 constants of the edition in the closure; used directly by this file (20): [New.IsPolar,
+ New.IsPolar._proof_1,
+ New.chiK,
+ New.chiK._proof_1,
+ New.entireL,
+ New.entireL.eq_1,
+ New.lambdaKResidueClass,
+ New.lambdaKResidueClass.eq_1,
+ New.lambdaKSum,
+ New.lambdaKSum.eq_1,
+ New.logDerivMean,
+ New.logDerivMean._proof_1,
+ New.logDerivMean._proof_2,
+ New.logDerivMean.eq_1,
+ New.primeRemainder,
+ New.primeRemainder.eq_1,
+ New.quadTwist,
+ New.quadTwist._proof_1,
+ New.quadTwist._proof_2,
+ New.quadTwist.eq_1]
 LEAN_EXIT=0
-===== BoundaryCircle.lean
-'BoundaryCircle.pow_eq_neg_of_mod_four_eq_three' depends on axioms: [propext, Quot.sound]
-'BoundaryCircle.pow_eq_self_of_mod_four_eq_one' depends on axioms: [propext, Quot.sound]
-'BoundaryCircle.pow_eq_sq_of_mod_three_eq_two' depends on axioms: [propext, Quot.sound]
-'BoundaryCircle.pow_eq_self_of_mod_three_eq_one' depends on axioms: [propext, Quot.sound]
-'BoundaryCircle.aut_on_curve' depends on axioms: [propext, Quot.sound]
-'BoundaryCircle.conj_aut_on_curve' depends on axioms: [propext, Quot.sound]
-'BoundaryCircle.frob_aut_twist' depends on axioms: [propext]
-'BoundaryCircle.frob_aut_twist_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BoundaryCircle.frob_on_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BoundaryCircle.inert_no_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BoundaryCircle.inert_i_not_in_Fp' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BoundaryCircle.tsum_ne_zero_of_dominant' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BoundaryCircle.newton_dominant' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BoundaryCircle.newton_dominant_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BoundaryCircle.newton_dominant_inv_p' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BoundaryCircle.newton_dominant_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BoundaryCircle.card_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BoundaryCircle.inv_neg_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BoundaryCircle.card_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BoundaryCircle.sigma_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BoundaryCircle.orbit_count_inert' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BoundaryCircle.orbit_count_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Landau.lean
+'LandauMathlib.landau' depends on axioms: [propext, Classical.choice, Quot.sound]
 LEAN_EXIT=0

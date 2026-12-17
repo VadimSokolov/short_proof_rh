@@ -10,9 +10,9 @@ authors:
     given-names: Vadim
     affiliation: "Department of Systems Engineering and Operations Research, George Mason University"
     orcid: "https://orcid.org/0000-0002-6618-2965"
-version: "99"
-date-released: "2026-12-15"
-doi: "10.5281/zenodo.25260038"
+version: "100"
+date-released: "2026-12-17"
+doi: "10.5281/zenodo.25321344"
 license: CC-BY-4.0
 repository-code: "https://github.com/VadimSokolov/short_proof_rh"
 keywords:
